@@ -42,15 +42,15 @@
       const title = esc(json.title || "共享文档");
       const body = json.content || "";
       document.body.innerHTML =
-        '<div class="share-view"><div class="share-header"><a class="app-brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#16231E"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#F7F4EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#D37A4D"/></svg><span>MDHUB</span></a><span>只读分享 · 无需登录</span></div><article class="share-card"><h1>' +
+        '<div class="share-view"><div class="share-header"><a class="app-brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span></a><span>只读分享 · 无需登录</span></div><article class="share-card"><h1>' +
         title +
         '</h1><div class="share-meta">由 MDHUB 分享 · 演示版分享链接只包含当前正文内容</div><div class="share-body">' +
         body +
-        '</div></article><p style="text-align:center;margin-top:18px;font-size:12px;color:#8A958E">想协作编辑、查看版本与审阅？<a href="../index.html" style="color:#0F5C52">了解 MDHUB →</a></p></div>';
+        '</div></article><p style="text-align:center;margin-top:18px;font-size:12px;color:#8e959f">想协作编辑、查看版本与审阅？<a href="../index.html" style="color:#8ab4ff;text-decoration:none">了解 MDHUB →</a></p></div>';
       document.body.style.overflow = "auto";
     } catch (e) {
       document.body.innerHTML =
-        '<div class="share-view"><div class="share-card"><h1>分享链接无效</h1><p style="color:#59675F">这个分享链接可能不完整或已损坏。<a href="../index.html" style="color:#0F5C52">返回 MDHUB 首页 →</a></p></div></div>';
+        '<div class="share-view"><div class="share-card"><h1>分享链接无效</h1><p style="color:#8e959f">这个分享链接可能不完整或已损坏。<a href="../index.html" style="color:#8ab4ff;text-decoration:none">返回 MDHUB 首页 →</a></p></div></div>';
       document.body.style.overflow = "auto";
     }
   }

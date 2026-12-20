@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MDHUB — 不懂 Git，也可以拥有版本管理</title>
 <meta name="description" content="MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：像在线文档一样写，自动留版本、审阅后发布，AI 回答必须给出原文出处。">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://mdhub.md/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MDHUB">
@@ -22,7 +22,7 @@
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="9" fill="#1F6FEB"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#3FB950"/></svg><span>MDHUB</span><span class="brand-ver">MVP</span></a>
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
     <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="app/">在线体验</a>
@@ -33,11 +33,12 @@
 </header>
 <main id="main">
 <section class="hero">
-  <div class="container hero-grid">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="container hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow">给没有 GitHub 账号的团队</span>
-      <h1>不懂 Git，<br>也可以拥有<em>版本管理</em></h1>
-      <p class="lead">MDHUB 是给业务团队用的 AI 知识库。像在线文档一样写，改动自动留版本，重要内容审阅后才能发布；AI 回答必须附上原文出处。没有命令行，也不用先学分支。</p>
+      <span class="hero-kicker"><span class="blue-sq"></span>给没有 GitHub 账号的团队</span>
+      <h1>不懂 Git，<br>也可以拥有<br><span class="chrome-text">版本管理</span></h1>
+      <p class="lead">像在线文档一样写，改动自动留版本，审阅通过才能发布。AI 回答必须附上原文出处，没有命令行，也不用先学分支。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="app/">打开在线 Demo →</a>
         <a class="btn btn-ghost" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
@@ -55,8 +56,31 @@
         <span><b>REALTIME</b> SSE</span>
         <span><b>LICENSE</b> MITNC-1.0</span>
       </div>
+      <div class="hero-footline"><span class="blue-sq"></span><span>mdhub.md / workspace</span><span class="sep">·</span><span>MVP 2026</span></div>
     </div>
-    <div class="hero-visual"><div class="mock-shell" aria-label="MDHUB 产品界面示意">
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-glow"></div>
+    <canvas id="chromeCanvas"></canvas>
+    <div class="chrome-fallback"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="已实现的能力">
+  <div class="container trust-inner">
+    <span>// 已实现的能力</span>
+    <div class="trust-items"><span>富文本 + 自动版本</span><span>审阅单 + 发布</span><span>AI 回答带引用</span><span>PDF / Office 导入导出</span><span>MITNC-1.0 许可</span></div>
+  </div>
+</section>
+
+<section class="section showcase" id="preview">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">// 工作台预览</span>
+      <h2>一个窗口，装下文档、版本、审阅和 AI</h2>
+      <p class="lead">左侧目录，中间正文，右侧审阅 / 版本 / 评论 / AI 面板。下面是可交互的界面示意，点右侧标签可以切换。</p>
+    </div>
+    <div class="showcase-frame reveal"><div class="mock-shell" aria-label="MDHUB 产品界面示意">
   <div class="mock-glow"></div>
   <div class="mock-top">
     <div class="dots"><i></i><i></i><i></i></div>
@@ -125,13 +149,6 @@
   </div>
   <div class="mock-status" aria-hidden="true"><span>● main</span><span>v12</span><span>UTF-8</span><span class="spacer"></span><span>Ctrl K 搜索</span><span>SSE 已连接</span></div>
 </div></div>
-  </div>
-</section>
-
-<section class="trust-strip" aria-label="已实现的能力">
-  <div class="container trust-inner">
-    <span>// 已实现的能力</span>
-    <div class="trust-items"><span>富文本 + 自动版本</span><span>审阅单 + 发布</span><span>AI 回答带引用</span><span>PDF / Office 导入导出</span><span>MITNC-1.0 许可</span></div>
   </div>
 </section>
 
@@ -252,7 +269,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="9" fill="#1F6FEB"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#3FB950"/></svg><span>MDHUB</span></a>
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
         <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
       </div>
       <div class="footer-col">
@@ -286,6 +303,7 @@
     </div>
   </div>
 </footer>
+<script src="assets/chrome.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
