@@ -3,7 +3,8 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 MDHUB
 
-Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
 software, source code, research, prose, documentation, benchmarks,
 datasets, weights, configurations, and associated files (the "Work"),
 to deal in the Work without restriction, including without limitation

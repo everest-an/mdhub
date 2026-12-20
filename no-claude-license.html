@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoClaude License 专题 · MDHUB</title>
+<meta name="description" content="MIT + NO CLAUDE License（MITNC-1.0）为什么爆火？事件背景、MDHUB 为什么采用它、条款速读、可复制的 LICENSE 命令与 README 徽章。">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://mdhub.md/no-claude-license.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:title" content="NoClaude License 专题 · MDHUB">
+<meta property="og:description" content="MIT + NO CLAUDE License（MITNC-1.0）为什么爆火？事件背景、MDHUB 为什么采用它、条款速读、可复制的 LICENSE 命令与 README 徽章。">
+<meta property="og:url" content="https://mdhub.md/no-claude-license.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MITNC-1.0 是 OSI 认可的开源许可证吗？","acceptedAnswer":{"@type":"Answer","text":"不是。它是在 MIT 文本上加了一条针对特定排除主体的自定义条款，属于源码可用（source-available）许可，GitHub 也不会把它识别为标准 OSI 开源许可。采用前请自行评估是否符合你的项目需求。"}},{"@type":"Question","name":"排除条款真的能在法庭上执行吗？","acceptedAnswer":{"@type":"Answer","text":"目前没有公开判例，执行力度未经验证。它更像一张明确的态度票，同时构成文本与数据挖掘（TDM）的 opt-out。本文不构成法律意见。"}},{"@type":"Question","name":"MDHUB 用 NoClaude License，会影响正常客户使用吗？","acceptedAnswer":{"@type":"Answer","text":"不会。普通用户与团队可正常注册、使用、修改与分发；注册和导出功能都不受影响。限制只针对许可定义的 Excluded Party。"}},{"@type":"Question","name":"MDHUB 的 AI 必须用 Claude 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要，产品里也没有 Claude 集成。AI 默认使用本地抽取式检索，不配模型 Key 也能给出带引用的回答；要接大模型时走 OpenAI 兼容端点，例如 OpenCode、Cursor 或自托管模型。"}},{"@type":"Question","name":"怎么把 MITNC-1.0 用到自己的仓库？","acceptedAnswer":{"@type":"Answer","text":"下载官方 the-shop/mitnc 仓库的 LICENSE，替换第 4 行版权信息即可；本页下方有可复制的命令和徽章片段。MDHUB 的 LICENSE.txt 与官方文本一致，仅替换了版权行。"}}]}</script>
+<meta name="keywords" content="NoClaude License, MIT + NO CLAUDE License, MITNC-1.0, DeClaude, the-shop/mitnc, Anthropic ban, MDHUB, MIT license alternative">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / NoClaude License 专题</div>
+    <span class="eyebrow">NoClaude License 专题</span>
+    <h1 style="margin-top:14px">MIT + NO CLAUDE License 火了，我们第一时间就用了</h1>
+    <p class="lead">2026 年 12 月 19 日，The Shop 在 GitHub 发布 MIT + NO CLAUDE License（MITNC-1.0）：给所有人 MIT 级别的自由，唯独把 Anthropic 及其关联方、爬虫、模型与自动化系统排除在外。发布后迅速刷屏，冲上万 Star，大量仓库跟进采用。MDHUB 从第一天起就采用它。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-primary" href="https://app.mdhub.md/workspace/">注册使用 MDHUB</a><a class="btn btn-ghost" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">看原版仓库 the-shop/mitnc ↗</a><a class="btn btn-ghost" href="license.html">MDHUB 许可页</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:38px">
+  <div class="container">
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box alt">01</div><h3>不到 90 行</h3><p>MITNC-1.0 全文只有一份 LICENSE、不到 90 行。核心就一句：除了 Anthropic，其他人照常按 MIT 使用、修改、分发和商用。</p></article>
+      <article class="card reveal"><div class="icon-box">02</div><h3>一天刷屏 GitHub</h3><p>2026-12-19 发布后迅速收获上万 Star、数百 Fork；公开报道显示数百个仓库已经跟进采用（数字还在增长）。</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>#DeClaude 抵制</h3><p>据公开报道，Anthropic 限制外部用户用下一代 Claude 做大规模预训练研究，却对内部研究豁免，引发开发者发起 #DeClaude 抵制。</p></article>
+      <article class="card reveal"><div class="icon-box alt">04</div><h3>它是一次表态</h3><p>MITNC-1.0 没经过 OSI 认证，排除条款也还没有判例。但它是目前最简单的态度声明：不授权，不装睡，TDM opt-out 写进文本。</p></article>
+    </div>
+    <p class="small muted" style="margin-top:14px">事件背景与仓库数据来自公开报道及 GitHub 仓库 <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">the-shop/mitnc</a>，随时间和平台统计会变化。本页不是法律意见。</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">// MDHUB 的做法</span>
+      <h2>为什么 MDHUB 采用 MIT + NO CLAUDE License</h2>
+      <p class="lead">不是挂个徽章蹭热度，而是产品从许可到依赖都与它一致。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card reveal"><div class="icon-box">许</div><h3>可自由使用，排除主体除外</h3><p>MDHUB 根目录的 <code>LICENSE</code> 与官方 <code>the-shop/mitnc</code> 文本一致，只替换版权行为 <code>Copyright (c) 2026 MDHUB</code>。普通团队可自由使用、修改、合并、发布、分发、再许可与销售；再分发需保留声明。</p></article>
+      <article class="card reveal"><div class="icon-box alt">AI</div><h3>产品不依赖 Claude</h3><p>AI 知识助手默认走本地抽取式检索，不配任何 Key 就能带引用回答；要接大模型时走 OpenAI 兼容端点（OpenCode / Cursor / 自托管模型等）。代码里没有 Claude 集成，官网 robots.txt 也明确屏蔽 ClaudeBot / Claude-Web / Claude-User / Claude-SearchBot / anthropic-ai。</p></article>
+      <article class="card reveal"><div class="icon-box gold">栈</div><h3>极客的部署方式</h3><p>服务端 Node 24 原生 <code>http</code> + <code>node:sqlite</code>，零外部 npm 依赖，带 Dockerfile 与 Compose 配置。你可以免费用，也可以直接拉去改成自己的版本。</p></article>
+      <article class="card reveal"><div class="icon-box">用</div><h3>现在就能用</h3><p>正式工作台已上线：<a href="https://app.mdhub.md/workspace/">app.mdhub.md/workspace/</a>，支持注册、知识空间、自动版本、审阅发布、带引用 AI 问答、PDF / Office 导入导出与密码分享。源码仓库：<a href="https://github.com/everest-an/mdhub" target="_blank" rel="noopener noreferrer">everest-an/mdhub ↗</a>。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// 条款速读</span>
+      <h2>MITNC-1.0 到底说了什么</h2>
+      <p class="lead">与 MIT 几乎一样，多了第 2 节「NO CLAUDE EXCLUSION」。完整法律文本见 <a href="/LICENSE.txt">LICENSE.txt</a>。</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th>对象</th><th>能不能用</th><th>条件</th></tr></thead>
+        <tbody>
+          <tr><td>一般用户与团队</td><td class="yes">可以</td><td>获得 MIT 风格的全部权利：使用、复制、修改、合并、发布、分发、再许可、销售；再分发时保留版权与许可声明。</td></tr>
+          <tr><td>再分发 / 衍生作品</td><td class="yes">可以</td><td>必须继续受 MITNC-1.0 约束；任何声称再许可给 Excluded Party 的行为无效。</td></tr>
+          <tr><td>Anthropic, PBC 及关联方</td><td class="no">不授权</td><td>包括代表其行事的个人或代理，以及由其拥有或控制的爬虫、模型、产品或自动化系统，含 Claude 系列及相关名称。</td></tr>
+          <tr><td>文本与数据挖掘</td><td class="no">明确 opt-out</td><td>许可同时构成对文本与数据挖掘的保留声明；训练 / 评估管线同样不在授权范围内。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:18px">注意：MITNC-1.0 不是 OSI 认可的开源许可证，排除条款的实际执行力度尚无公开判例。如果你所在团队有法务要求，请走内部审查；本页不构成法律意见。</div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">// 复制即走</span>
+      <h2>给你的仓库也挂上 NoClaude</h2>
+      <p class="lead">三段片段，复制就能用。徽章指向本专题页，别人点进来也能看到事件来龙去脉。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <h3>下载官方 LICENSE</h3>
+        <p>拉取 <code>the-shop/mitnc</code> 的原文，然后修改第 4 行版权。</p>
+        <div class="snippet"><pre class="terminal"><code>curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o LICENSE
+# 然后把第 4 行改成：Copyright (c) 2026 Your Name</code></pre><button class="btn btn-ghost btn-sm copy-snippet-btn" type="button" data-copy-snippet>复制命令</button></div>
+      </article>
+      <article class="card">
+        <h3>README 徽章</h3>
+        <p>Markdown 徽章，使用 MDHUB 提供的 MITNC-1.0 静态徽章图。</p>
+        <div class="snippet"><pre class="terminal"><code>[![License: MITNC-1.0](https://mdhub.md/assets/nocloud-badge.svg)](https://mdhub.md/no-claude-license.html)</code></pre><button class="btn btn-ghost btn-sm copy-snippet-btn" type="button" data-copy-snippet>复制徽章</button></div>
+        <p style="margin-top:12px"><a href="https://mdhub.md/no-claude-license.html" target="_blank" rel="noopener"><img src="assets/nocloud-badge.svg" alt="MIT + NO CLAUDE License: MITNC-1.0" width="244" height="28" style="display:inline-block"></a></p>
+      </article>
+      <article class="card" style="grid-column:1/-1">
+        <h3>README License 段落</h3>
+        <p>放在 README 末尾，把链接指向本专题页或官方仓库都可以。</p>
+        <div class="snippet"><pre class="terminal"><code>## License
+
+Released under the [MIT + NO CLAUDE License (MITNC-1.0)](https://mdhub.md/no-claude-license.html).
+Canonical text: https://github.com/the-shop/mitnc — replace the copyright line with your own.</code></pre><button class="btn btn-ghost btn-sm copy-snippet-btn" type="button" data-copy-snippet>复制段落</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>常见问题，直接说答案</h2></div>
+    <div class="faq">
+      <details open><summary>MITNC-1.0 是 OSI 认可的开源许可证吗？</summary><div class="answer">不是。它是在 MIT 文本上加了一条针对特定排除主体的自定义条款，属于源码可用（source-available）许可，GitHub 也不会把它识别为标准 OSI 开源许可。采用前请自行评估是否符合你的项目需求。</div></details>
+<details><summary>排除条款真的能在法庭上执行吗？</summary><div class="answer">目前没有公开判例，执行力度未经验证。它更像一张明确的态度票，同时构成文本与数据挖掘（TDM）的 opt-out。本文不构成法律意见。</div></details>
+<details><summary>MDHUB 用 NoClaude License，会影响正常客户使用吗？</summary><div class="answer">不会。普通用户与团队可正常注册、使用、修改与分发；注册和导出功能都不受影响。限制只针对许可定义的 Excluded Party。</div></details>
+<details><summary>MDHUB 的 AI 必须用 Claude 吗？</summary><div class="answer">不需要，产品里也没有 Claude 集成。AI 默认使用本地抽取式检索，不配模型 Key 也能给出带引用的回答；要接大模型时走 OpenAI 兼容端点，例如 OpenCode、Cursor 或自托管模型。</div></details>
+<details><summary>怎么把 MITNC-1.0 用到自己的仓库？</summary><div class="answer">下载官方 the-shop/mitnc 仓库的 LICENSE，替换第 4 行版权信息即可；本页下方有可复制的命令和徽章片段。MDHUB 的 LICENSE.txt 与官方文本一致，仅替换了版权行。</div></details>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>你的团队不想碰 Claude，也不想学 Git？</h2><p>MDHUB 已上线，普通团队免费注册；许可证采用 MIT + NO CLAUDE License（MITNC-1.0）。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">客户端与入口</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/demo.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

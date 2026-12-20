@@ -67,6 +67,13 @@ code{font-family:var(--font-mono);font-size:85%;background:rgba(255,255,255,.08)
 pre code{background:transparent;border:0;padding:0;font-size:inherit;color:inherit}
 .blue-sq{display:inline-block;width:8px;height:8px;background:#2f7bff;flex:none;border-radius:1px;box-shadow:0 0 14px rgba(47,123,255,.55)}
 
+/* Trending announcement bar */
+.announce{display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 16px;background:#050608;border-bottom:1px solid rgba(255,255,255,.08);font:500 11.5px/1.4 var(--font-mono);color:#a4abb5;text-decoration:none;position:relative;z-index:81;flex-wrap:wrap}
+.announce:hover{color:#fff}
+.announce-tag{background:#2f7bff;color:#fff;padding:2px 7px;border-radius:999px;font-size:9px;letter-spacing:.07em;font-weight:600}
+.announce-arrow{color:#8ab4ff;white-space:nowrap}
+.announce-short{display:none}
+
 /* Header */
 .site-header{position:sticky;top:0;z-index:80;background:rgba(0,0,0,.86);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav{display:flex;align-items:center;gap:18px;height:72px}
@@ -545,6 +552,10 @@ table.compare{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5
 .terminal{margin:16px 0 0;background:#020304;color:#c3c8d0;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 20px;font:12.5px/1.85 var(--font-mono);overflow:auto;position:relative}
 .terminal code{background:transparent;border:0;padding:0;font:inherit;color:inherit;white-space:pre}
 .terminal .t-prompt{color:#6ea8ff;font-weight:600}
+.snippet{position:relative;margin-top:14px}
+.snippet .terminal{margin:0;padding-right:98px}
+.copy-snippet-btn{position:absolute;top:12px;right:12px;height:30px;padding:0 12px;font-size:11.5px;background:#0b0c0f}
+.copy-snippet-btn:hover{background:rgba(255,255,255,.1)}
 
 /* Sub-page hero */
 .page-hero{padding:62px 0 52px;background:#000;background-image:radial-gradient(46% 120% at 86% 0%,rgba(47,123,255,.13),transparent 68%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,52px 52px,52px 52px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
@@ -636,6 +647,11 @@ table.compare{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5
   .doc-toc{position:static;display:flex;flex-wrap:wrap;gap:4px}
   .doc-toc h3{width:100%}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .announce{padding:7px 12px;font-size:10.5px;gap:6px}
+  .announce-long{display:none}
+  .announce-short{display:inline}
 }
 @media (max-width:820px){
   .brand-sub{display:none}

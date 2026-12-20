@@ -175,6 +175,39 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
+  // Copyable snippets (NoClaude License page)
+  document.querySelectorAll("[data-copy-snippet]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const code = btn.closest(".snippet") && btn.closest(".snippet").querySelector("code");
+      if (!code) return;
+      const text = code.innerText.replace(/\s+$/, "");
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "已复制";
+        toast("已复制到剪贴板");
+        setTimeout(() => (btn.textContent = old), 1800);
+      };
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          done();
+        } catch (e) {
+          toast("复制失败，请手动选择文本复制");
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else fallback();
+    });
+  });
+
   // License page: load full MITNC text
   const licBox = document.getElementById("license-text");
   if (licBox) {

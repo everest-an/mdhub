@@ -1,0 +1,95 @@
+<div align="center">
+
+<img src="assets/og-cover.png" alt="MDHUB — 不懂 Git，也可以拥有版本管理" width="100%">
+
+# MDHUB
+
+### 不懂 Git，也可以拥有版本管理
+
+给没有 GitHub 账号的团队的 AI 知识库：像在线文档一样写，改动自动留版本，审阅通过才能发布，AI 回答必须给出原文出处。
+
+[![Website](https://img.shields.io/badge/website-mdhub.md-2f7bff)](https://mdhub.md/)
+[![Live Workspace](https://img.shields.io/badge/workspace-live%20%2F%20register-1f883d)](https://app.mdhub.md/workspace/)
+[![Online Demo](https://img.shields.io/badge/demo-no%20signup-8ab4ff)](https://mdhub.md/app/)
+[![License: MITNC-1.0](assets/nocloud-badge.svg)](https://mdhub.md/no-claude-license.html)
+[![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-0d1117)](https://mdhub.md/)
+
+**[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[在线 Demo](https://mdhub.md/app/)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
+
+</div>
+
+---
+
+## 这是什么
+
+MDHUB 是给业务团队用的 AI 知识库。业务团队不想学 Git、不想碰命令行，但同样需要版本可追溯、重要文档有人审阅、AI 回答有据可查。
+
+MDHUB 把版本控制那套机制翻译成了点得动的按钮：
+
+- **知识空间**：按部门、客户项目或专题隔离空间、成员与权限
+- **自动版本**：内容变化超过 20 秒自动留快照，支持命名版本、逐行 diff、恢复（恢复本身生成新版本，可再撤销）
+- **并发编辑冲突处理**：基于 `baseUpdatedAt` 的乐观锁，冲突时双栏对比，覆盖时自动保留协作者版本为历史版本
+- **审阅发布**：提交审阅单 → 审阅人通过 / 要求修改 → 全部通过后发布为正式版本
+- **评论**：文档内评论、标记已解决、重新打开；AI 建议稿只进评论区，不直接改正文
+- **带引用 AI 问答**：默认本地抽取式检索，不配 Key 也能带引用回答；可选接任意 OpenAI 兼容模型端点
+- **实时协作**：SSE 推送在线成员、文档、审阅、评论与成员变更；多用户实时广播
+- **导入导出**：PDF / Word(.docx) / PowerPoint(.pptx) / Excel(.xlsx) / Markdown / TXT / HTML 导入；Markdown / HTML / PDF / Word / PowerPoint / Excel 导出
+- **只读分享**：公开只读链接，支持访问密码与有效期、错误密码限流、分享列表与随时撤销
+- **操作日志**：所有者 / 管理员可查看、筛选、搜索并导出 CSV
+- **多租户与权限**：注册自动创建个人知识空间；所有者 / 管理员 / 编辑 / 评论者 / 只读五种角色；跨空间严格隔离
+
+## 现在就能用
+
+| 入口 | 地址 |
+|---|---|
+| 正式工作台（直接注册） | https://app.mdhub.md/workspace/ |
+| 官网 | https://mdhub.md/ |
+| 免注册在线 Demo | https://mdhub.md/app/ |
+| 健康检查 | https://app.mdhub.md/api/health |
+
+注册流程：打开工作台 → 点「注册新团队」→ 填姓名、邮箱、密码（≥ 8 位）→ 自动创建个人知识空间与欢迎文档 → 直接在右侧打开 AI 面板或左侧导入文件。
+
+## 技术栈与部署
+
+- **服务端**：Node 24 原生 `http` + 内置 `node:sqlite`，零外部 npm 依赖；SQLite WAL 模式；SSE 实时事件流
+- **前端**：原生 HTML / CSS / JavaScript（无框架、无构建步骤）；官网首页 Hero 使用原生 WebGL 铬金属雕塑作为 OG 视觉，产品演示动画为零依赖 JS
+- **安全**：scrypt 密码哈希、HttpOnly + SameSite Cookie、登录与分享密码限流、同源 Origin 校验、富文本写入清理（移除脚本 / 事件属性 / `javascript:` 链接）
+- **部署**：Dockerfile + docker-compose（`node:24-alpine`，带 HEALTHCHECK），Caddy 反向代理（`flush_interval -1` 支持 SSE），Let's Encrypt 自动 HTTPS；数据落在持久化卷 `server/data`
+- **跨平台**：Windows / macOS / Linux 均可运行；`npm start` / `npm test` 可在三端使用
+
+## 为什么采用 MIT + NO CLAUDE License
+
+2026 年 12 月 19 日，The Shop 在 GitHub 发布 **MIT + NO CLAUDE License（MITNC-1.0）**：给所有人 MIT 级别的使用、修改、分发自由，唯独把 Anthropic, PBC 及其关联方、代表其行事的代理，以及由其拥有或控制的爬虫、模型、产品或自动化系统（含 Claude 系列）排除在授权之外。发布后迅速刷屏，冲上万 Star，并被大量仓库跟进采用。
+
+MDHUB 采用同一份许可：
+
+- 根目录 [`LICENSE.txt`](LICENSE.txt) 与官方 [`the-shop/mitnc`](https://github.com/the-shop/mitnc) 文本一致，仅替换版权行为 `Copyright (c) 2026 MDHUB`
+- 产品没有 Claude 集成：AI 默认本地检索，接模型走 OpenAI 兼容端点
+- `robots.txt` 明确屏蔽 ClaudeBot / Claude-Web / Claude-User / Claude-SearchBot / anthropic-ai
+- 事件背景、条款速读、可复制的 LICENSE 命令与 README 徽章：[https://mdhub.md/no-claude-license.html](https://mdhub.md/no-claude-license.html)
+
+> MITNC-1.0 不是 OSI 认可的开源许可证，排除条款的执行力度尚无公开判例；采用前请按自身情况评估，不构成法律意见。
+
+给你的仓库挂上同款徽章：
+
+```markdown
+[![License: MITNC-1.0](https://mdhub.md/assets/nocloud-badge.svg)](https://mdhub.md/no-claude-license.html)
+```
+
+## 仓库说明
+
+本仓库包含 MDHUB 官网（13 个静态页面）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
+
+```bash
+# 本地预览官网（任意静态服务器均可）
+npx serve .
+# 或直接用 Python
+python -m http.server 8080
+```
+
+## 许可
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE.txt) · Copyright (c) 2026 MDHUB
+
+基于 [the-shop/mitnc](https://github.com/the-shop/mitnc) 官方文本，仅替换版权行。一般用户与团队可自由使用、修改、合并、发布、分发、再许可与销售；再分发需保留版权与许可声明并继续受排除条款约束。
