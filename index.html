@@ -25,8 +25,9 @@
     <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
     <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
     <div class="nav-actions">
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
       <a class="btn btn-ghost btn-sm" href="app/">在线体验</a>
-      <a class="btn btn-primary btn-sm" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
+      <a class="btn btn-primary btn-sm" href="mailto:e@awareness.market?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
       <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -41,7 +42,7 @@
       <p class="lead">像在线文档一样写，改动自动留版本，审阅通过才能发布。AI 回答必须附上原文出处，没有命令行，也不用先学分支。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="app/">打开在线 Demo →</a>
-        <a class="btn btn-ghost" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
+        <a class="btn btn-ghost" href="mailto:e@awareness.market?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
       </div>
       <div class="hero-points">
         <span>不用装 Git</span>
@@ -59,11 +60,153 @@
       <div class="hero-footline"><span class="blue-sq"></span><span>mdhub.md / workspace</span><span class="sep">·</span><span>MVP 2026</span></div>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="art-glow"></div>
-    <canvas id="chromeCanvas"></canvas>
-    <div class="chrome-fallback"><i></i><i></i><i></i></div>
+  <div class="hero-demo-wrap"><div class="hero-demo" id="heroDemo" aria-label="MDHUB 产品界面演示">
+  <div class="demo-glow" aria-hidden="true"></div>
+  <div class="demo-frame">
+    <div class="demo-viewport" id="demoViewport">
+      <div class="demo-canvas" id="demoCanvas" data-scene="0">
+        <div class="demo-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="demo-url"><span class="demo-url-dot"></span>app.mdhub.md / workspace / <b id="demoCrumb">文档协作</b></div>
+          <span class="demo-live"><i></i>LIVE DEMO</span>
+        </div>
+        <div class="demo-body">
+          <aside class="demo-side">
+            <div class="d-space"><span></span>客户成功知识库</div>
+            <div class="d-side-label">文档</div>
+            <div class="d-doc active">2026 Q3 客户交付手册</div>
+            <div class="d-doc">实施 SOP 模板</div>
+            <div class="d-doc">常见问题 FAQ</div>
+            <div class="d-doc">项目复盘 2026 H1</div>
+            <div class="d-side-label">协作</div>
+            <div class="d-nav" data-side="1"><span>版本历史</span><b>v12</b></div>
+            <div class="d-nav" data-side="2"><span>审阅中心</span><b class="blue">1</b></div>
+            <div class="d-nav" data-side="3"><span>AI 知识助手</span><i>✦</i></div>
+            <div class="d-side-foot">
+              <div class="d-avatars"><i>林</i><i>陈</i><i>周</i></div>
+              <span>3 人在线</span>
+            </div>
+          </aside>
+          <div class="demo-main">
+            <!-- Scene 0: document collaboration -->
+            <section class="demo-scene active" data-scene-panel="0" aria-label="文档协作">
+              <div class="d-cols">
+                <div class="d-docmain">
+                  <div class="d-crumb">客户成功知识库 / 交付手册 <span class="d-chip blue">审阅中</span></div>
+                  <div class="d-doc-title">2026 Q3 客户交付手册<span class="d-caret"></span></div>
+                  <div class="d-meta"><span class="d-chip">版本 v12</span><span>林晓 · 刚刚</span><span class="d-cursor-tag">陈默 正在编辑</span></div>
+                  <div class="d-editor">
+                    <h4>一、交付范围</h4>
+                    <p>统一客户交付流程，覆盖初始化、培训、上线支持与验收。所有修改自动保留版本，重要更新需经审阅后发布。</p>
+                    <div class="d-quote">审阅意见（周宁）：建议在第 2 周里程碑补充“权限核对”，并注明回滚演练负责人。</div>
+                    <h4>二、关键里程碑</h4>
+                    <ul>
+                      <li>第 1 周：环境准备与权限模型确认</li>
+                      <li>第 2 周：数据迁移、权限核对与回滚演练</li>
+                      <li>第 3 周：关键用户培训与答疑</li>
+                      <li>第 4 周：试运行与验收</li>
+                    </ul>
+                    <div class="d-saving"><i></i>已自动保存 · 20 秒后生成版本快照</div>
+                  </div>
+                </div>
+                <div class="d-aside">
+                  <div class="d-panel-title">评论 <span>2</span></div>
+                  <div class="d-comment"><div class="d-comment-head"><i>陈</i><b>陈默</b><small>2 分钟前</small></div><p>回滚演练负责人已补上，@林晓 看一下。</p></div>
+                  <div class="d-comment"><div class="d-comment-head"><i>周</i><b>周宁</b><small>已解决 ✓</small></div><p>第 2 周里程碑描述已确认。</p></div>
+                  <div class="d-mini-card"><b>在线成员</b><div class="d-presence"><i>林</i><i>陈</i><i>周</i><span>3 人正在查看</span></div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Scene 1: version history & diff -->
+            <section class="demo-scene" data-scene-panel="1" aria-label="版本对比">
+              <div class="d-view-head">
+                <div><div class="d-kicker">VERSION HISTORY</div><div class="d-view-title">版本 v11 → v12</div></div>
+                <div class="d-head-actions"><span class="d-chip gray">自动版本</span><span class="d-btn-ghost">恢复到此版本</span></div>
+              </div>
+              <div class="d-cols d-versions">
+                <div class="d-timeline">
+                  <div class="d-v-item current"><span class="d-v-line"></span><b>v12 · 当前草稿</b><small>陈默 · 刚刚</small></div>
+                  <div class="d-v-item"><span class="d-v-line blue"></span><b>v11 · 已发布</b><small>林晓 · 昨天 16:20</small></div>
+                  <div class="d-v-item"><span class="d-v-line"></span><b>v10 · 自动快照</b><small>周宁 · 2 天前</small></div>
+                  <div class="d-v-item"><span class="d-v-line"></span><b>v9 · Q3 交付基线</b><small>命名版本</small></div>
+                </div>
+                <div class="d-diff">
+                  <div class="d-diff-bar"><span class="d-file">交付手册.md</span><span class="d-plus">+3</span><span class="d-minus">−1</span><span class="d-diff-hint">逐行对比</span></div>
+                  <div class="d-code">
+                    <span class="d-line same">## 二、关键里程碑</span>
+                    <span class="d-line same">- 第 1 周：环境准备与权限模型确认</span>
+                    <span class="d-line del">- 第 2 周：数据迁移</span>
+                    <span class="d-line add">+ 第 2 周：数据迁移、权限核对与回滚演练</span>
+                    <span class="d-line add">+ 由项目负责人在交付前确认</span>
+                    <span class="d-line add">+ 备份策略：每日增量 + 周度全量</span>
+                    <span class="d-line same">- 第 3 周：关键用户培训与答疑</span>
+                    <span class="d-line same">- 第 4 周：试运行与验收</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Scene 2: review & publish -->
+            <section class="demo-scene" data-scene-panel="2" aria-label="审阅发布">
+              <div class="d-view-head">
+                <div><div class="d-kicker">REVIEW &amp; PUBLISH</div><div class="d-view-title">审阅单 · 2026 Q3 客户交付手册</div></div>
+                <div class="d-flow"><span>草稿</span><i>→</i><span class="on">审阅中</span><i>→</i><span class="d-pub-step">已发布</span></div>
+              </div>
+              <div class="d-cols d-review">
+                <div class="d-review-main">
+                  <div class="d-review-msg"><b>陈默 提交审阅</b><p>补充了异常处理与回滚章节，请确认是否可以发布到 Q3 正式版。</p><small>修改 3 段 · 新增 1 节</small></div>
+                  <div class="d-reviewer"><div class="d-avatar">周</div><div><b>周宁</b><small>审阅人</small></div><span class="d-pill ok">已通过 ✓</span></div>
+                  <div class="d-reviewer"><div class="d-avatar">赵</div><div><b>赵琪</b><small>审阅人</small></div><span class="d-pill pending state-a">待审阅</span><span class="d-pill ok state-b">已通过 ✓</span></div>
+                  <div class="d-review-actions"><span class="d-btn">要求修改</span><span class="d-btn white state-a">通过</span><span class="d-btn white state-b">通过并发布</span><span class="d-btn done state-c">已发布 v13 ✓</span></div>
+                </div>
+                <div class="d-aside">
+                  <div class="d-panel-title">发布检查</div>
+                  <div class="d-check ok">✓ 必填字段完整</div>
+                  <div class="d-check ok">✓ 审阅人：周宁 已通过</div>
+                  <div class="d-check state-a">· 等待赵琪确认</div>
+                  <div class="d-check ok state-b">✓ 2 / 2 审阅人已确认</div>
+                  <div class="d-mini-card d-publish-card"><b class="state-a">全部通过后即可发布</b><b class="state-b">正式版本 v13 已发布</b><p>发布后自动留存版本与操作记录。</p></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Scene 3: AI Q&A with citations -->
+            <section class="demo-scene" data-scene-panel="3" aria-label="AI 引用问答">
+              <div class="d-view-head">
+                <div><div class="d-kicker">AI KNOWLEDGE ASSISTANT</div><div class="d-view-title">问知识库 · 带引用回答</div></div>
+                <span class="d-chip blue">本地检索 / 可接模型</span>
+              </div>
+              <div class="d-chat">
+                <div class="d-bubble user">交付前要完成哪些确认？</div>
+                <div class="d-thinking"><i></i><i></i><i></i><span>正在检索知识空间…</span></div>
+                <div class="d-answer">
+                  <div class="d-bubble ai">
+                    <div class="d-ai-head">✦ AI 回答 <span>基于 3 处引用</span></div>
+                    <p>交付前需要完成<strong>权限模型确认</strong>、<strong>数据备份</strong>与<strong>回滚演练</strong>，并由项目负责人最终签字。详见下方引用。</p>
+                    <div class="d-cites">
+                      <span><b>1</b><em>客户交付手册 · 第 2 节</em><small>“第 2 周：数据迁移、权限核对与回滚演练…”</small></span>
+                      <span><b>2</b><em>实施 SOP 模板 · 第 4 节</em><small>“备份恢复演练由项目负责人确认…”</small></span>
+                      <span><b>3</b><em>常见问题 FAQ · 第 7 条</em><small>“交付前检查清单与签字流程…”</small></span>
+                    </div>
+                    <div class="d-ai-foot"><span class="d-btn-ghost">生成 AI 修改建议稿</span><span class="d-chip amber">建议稿进评论区，不改正文</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="产品界面演示场景">
+          <button type="button" role="tab" class="active" data-demo-tab="0" aria-selected="true"><i>01</i>文档协作</button>
+          <button type="button" role="tab" data-demo-tab="1" aria-selected="false"><i>02</i>版本对比</button>
+          <button type="button" role="tab" data-demo-tab="2" aria-selected="false"><i>03</i>审阅发布</button>
+          <button type="button" role="tab" data-demo-tab="3" aria-selected="false"><i>04</i>AI 问答</button>
+          <div class="demo-progress"><i id="demoProgress"></i></div>
+        </div>
+      </div>
+    </div>
   </div>
+</div></div>
 </section>
 
 <section class="trust-strip" aria-label="已实现的能力">
@@ -248,7 +391,7 @@
     </div>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
       <a class="btn btn-primary" href="app/">先玩在线 Demo</a>
-      <a class="btn btn-ghost" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
+      <a class="btn btn-ghost" href="mailto:e@awareness.market?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
       <a class="btn btn-ghost" href="docs.html">读使用指南</a>
     </div>
   </div>
@@ -258,8 +401,8 @@
     <div class="cta-band reveal">
       <div><h2>准备把“最终版_v7”送进历史了吗？</h2><p>内测预约中。发邮件说说你的团队规模和最头疼的文档乱象，1–2 个工作日内回复。不合适我们也会直说。</p></div>
       <div class="cta-actions">
-        <a class="btn btn-light" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:contact@mdhub.md?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+        <a class="btn btn-light" href="mailto:e@awareness.market?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
       </div>
     </div>
   </div>
@@ -294,7 +437,8 @@
         <a href="privacy.html">隐私政策</a>
         <a href="terms.html">服务条款</a>
         <a href="license.html">许可 License</a>
-        <a href="mailto:contact@mdhub.md">contact@mdhub.md</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -303,7 +447,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/chrome.js" defer></script>
+<script src="assets/demo.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
