@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDHUB — 不会 GitHub 也能用的团队 AI 知识库</title>
-<meta name="description" content="MDHUB 是给没有 GitHub 的团队使用的 AI 知识库：像在线文档一样协作，自动保留版本、审阅发布、权限管理，AI 回答必须带出处。">
+<title>MDHUB — 不懂 Git，也配拥有版本控制</title>
+<meta name="description" content="MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：像在线文档一样写，自动留版本、审阅后发布，AI 回答必须给出原文出处。">
 <meta name="theme-color" content="#0D1117">
 <link rel="canonical" href="https://mdhub.md/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MDHUB">
-<meta property="og:title" content="MDHUB — 不会 GitHub 也能用的团队 AI 知识库">
-<meta property="og:description" content="MDHUB 是给没有 GitHub 的团队使用的 AI 知识库：像在线文档一样协作，自动保留版本、审阅发布、权限管理，AI 回答必须带出处。">
+<meta property="og:title" content="MDHUB — 不懂 Git，也配拥有版本控制">
+<meta property="og:description" content="MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：像在线文档一样写，自动留版本、审阅后发布，AI 回答必须给出原文出处。">
 <meta property="og:url" content="https://mdhub.md/">
 <meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,8 +22,8 @@
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="9" fill="#1F6FEB"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#3FB950"/></svg><span>MDHUB</span></a>
-    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">解决方案</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="9" fill="#1F6FEB"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#3FB950"/></svg><span>MDHUB</span><span class="brand-ver">MVP</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="app/">在线体验</a>
       <a class="btn btn-primary btn-sm" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
@@ -35,18 +35,25 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">为没有 GitHub 的团队打造</span>
-      <h1>不会 GitHub，<br>也能拥有<em>可协作、有版本</em>的团队知识库</h1>
-      <p class="lead">MDHUB 是面向业务团队的 AI 知识库：像在线文档一样简单，自动保留每一次修改，支持审阅发布与权限协作；AI 回答必须带出处，可审核、可追溯。</p>
+      <span class="eyebrow">给没有 GitHub 账号的团队</span>
+      <h1>不懂 Git，<br>也配拥有<em>版本控制</em>。</h1>
+      <p class="lead">MDHUB 是给业务团队用的 AI 知识库。像在线文档一样写，改动自动留版本，重要内容审阅后才能发布；AI 回答必须附上原文出处。没有命令行，也不用先学分支。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="app/">在线体验 Demo →</a>
+        <a class="btn btn-primary" href="app/">打开在线 Demo →</a>
         <a class="btn btn-ghost" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
       </div>
       <div class="hero-points">
-        <span>无需 Git / 命令行</span>
-        <span>Web 即开即用</span>
-        <span>自动版本与一键恢复</span>
-        <span>企业可私有化</span>
+        <span>不用装 Git</span>
+        <span>浏览器即用</span>
+        <span>版本可回滚</span>
+        <span>Docker 可私有化</span>
+      </div>
+      <div class="hero-specs" aria-label="技术规格">
+        <span><b>RUNTIME</b> Node 24</span>
+        <span><b>DB</b> SQLite</span>
+        <span><b>DEPS</b> 0</span>
+        <span><b>REALTIME</b> SSE</span>
+        <span><b>LICENSE</b> MITNC-1.0</span>
       </div>
     </div>
     <div class="hero-visual"><div class="mock-shell" aria-label="MDHUB 产品界面示意">
@@ -111,34 +118,35 @@
       <div class="panel" data-panel="ai">
         <div class="panel-title">AI 知识助手</div>
         <div class="ai-box"><strong>问知识库</strong>回滚演练由谁负责？<div class="ai-cite">引用：客户交付手册 · 第 3 节</div></div>
-        <div class="ai-box"><strong>AI 建议稿</strong>发现 2 处过期流程描述，已生成审阅单供确认。<div class="ai-cite">查看建议稿 →</div></div>
-        <div class="comment"><strong>说明</strong><p>AI 不会直接覆盖正式文档，所有修改以建议稿进入审阅。</p></div>
+        <div class="ai-box"><strong>AI 建议稿</strong>发现 2 处过期流程描述，已写进评论待确认。<div class="ai-cite">查看建议稿 →</div></div>
+        <div class="comment"><strong>规则</strong><p>AI 不改正文。建议稿进评论区，人确认后才算数。</p></div>
       </div>
     </aside>
   </div>
+  <div class="mock-status" aria-hidden="true"><span>● main</span><span>v12</span><span>UTF-8</span><span class="spacer"></span><span>Ctrl K 搜索</span><span>SSE 已连接</span></div>
 </div></div>
   </div>
 </section>
 
-<section class="trust-strip" aria-label="产品特性一览">
+<section class="trust-strip" aria-label="已实现的能力">
   <div class="container trust-inner">
-    <span>为团队知识资产而设计</span>
-    <div class="trust-items"><span>协作像在线文档</span><span>版本像代码仓库</span><span>审阅发布有流程</span><span>AI 回答带引用</span><span>NoClaude License</span></div>
+    <span>// 已实现的能力</span>
+    <div class="trust-items"><span>富文本 + 自动版本</span><span>审阅单 + 发布</span><span>AI 回答带引用</span><span>PDF / Office 导入导出</span><span>MITNC-1.0 许可</span></div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">为什么是 MDHUB</span>
-      <h2>把开发者级别的版本与审阅能力，<br>变成每个团队都会用的按钮</h2>
-      <p class="lead">你不需要懂分支、提交或命令行。MDHUB 把协作、版本、审阅、发布做成业务团队熟悉的工作流。</p>
+      <span class="eyebrow">// 核心能力</span>
+      <h2>把版本控制那套东西，<br>做成谁都会点的按钮</h2>
+      <p class="lead">分支、提交、合并、回滚，这些词留给工程师。MDHUB 保留背后的机制，把界面换成业务团队看得懂的语言。</p>
     </div>
     <div class="grid g4">
-      <article class="card reveal"><div class="icon-box">协</div><h3>实时协作</h3><p>多人同时编辑、在线光标、评论、@ 提醒与任务分配，审阅意见直接落在相关段落。</p></article>
-      <article class="card reveal"><div class="icon-box alt">版</div><h3>自动版本</h3><p>每次保存与编辑会话自动生成版本；支持命名版本、时间线、逐段对比与一键恢复。</p></article>
-      <article class="card reveal"><div class="icon-box gold">审</div><h3>审阅发布</h3><p>草稿进入审阅单，指定审阅人通过或要求修改，发布后自动留存正式版本与操作记录。</p></article>
-      <article class="card reveal"><div class="icon-box">AI</div><h3>带出处的 AI</h3><p>问整个知识库，回答引用原文并跳转到出处；AI 修改以建议稿进入审阅，不直接覆盖文档。</p></article>
+      <article class="card reveal"><div class="icon-box">协</div><h3>像在线文档一样写</h3><p>多人编辑同一份文档，在线成员实时可见。别人保存了新版本会同步过来；你手上有没保存的修改时，不会硬盖。</p></article>
+      <article class="card reveal"><div class="icon-box alt">版</div><h3>每次改动都有底</h3><p>自动保存并留快照，重要节点可以起名字。任意版本能对比、能恢复；恢复本身也会生成新版本，手滑了还能再撤。</p></article>
+      <article class="card reveal"><div class="icon-box gold">审</div><h3>该审的，别跳过</h3><p>把文档丢进审阅单，指定审阅人。通过、打回、再发布，每一步都有记录，谁签的字查得到。</p></article>
+      <article class="card reveal"><div class="icon-box">AI</div><h3>AI 只答有据可查的</h3><p>先检索知识库再回答，附上引用来源。证据不够就直接说不知道；AI 的建议只进评论区，不改正文。</p></article>
     </div>
   </div>
 </section>
@@ -146,14 +154,14 @@
 <section class="section-tight">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">工作流</span>
-      <h2>四步完成一次团队知识更新</h2>
+      <span class="eyebrow">// 工作流</span>
+      <h2>一次知识更新，四步走完</h2>
     </div>
     <div class="steps">
-      <article class="step reveal"><h3>新建知识空间</h3><p>按团队、客户项目或业务主题创建知识库，用目录、标签和模板整理内容。</p></article>
-      <article class="step reveal"><h3>邀请成员协作</h3><p>设置编辑、评论、只读权限；文档里实时共编、评论、@ 同事和分配待办。</p></article>
-      <article class="step reveal"><h3>提交审阅</h3><p>重要修改自动收进审阅单，审阅人逐段查看改动并评论、通过或要求修改。</p></article>
-      <article class="step reveal"><h3>发布并留存版本</h3><p>通过后一键发布为正式版本；任何历史版本都能对比并恢复，恢复也可撤销。</p></article>
+      <article class="step reveal"><h3>新建知识空间</h3><p>按部门、客户项目或专题开空间。一个空间一套成员和权限，互不打扰。</p></article>
+      <article class="step reveal"><h3>拉人进来写</h3><p>给成员分配管理员、编辑、评论者或只读权限。写文档、留评论、提审阅，都在一个页面里。</p></article>
+      <article class="step reveal"><h3>提交审阅</h3><p>写完了就提审。审阅人看改动、给意见，通过或打回；不用在群里刷“帮我看一眼”。</p></article>
+      <article class="step reveal"><h3>发布，留档</h3><p>审阅通过后发布为正式版本。历史版本随时能翻、能对比、能恢复，误操作也救得回来。</p></article>
     </div>
   </div>
 </section>
@@ -161,17 +169,17 @@
 <section class="section">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">场景</span>
-      <h2>为这些团队的日常知识工作而做</h2>
-      <p class="lead">没有专职 IT，没有 Git 流程，但同样需要版本可靠、协作顺畅、知识可传承。</p>
+      <span class="eyebrow">// 适用场景</span>
+      <h2>文档已经乱成一锅粥的团队，优先考虑</h2>
+      <p class="lead">没有专职 IT，也没人想学 Git，但文档不能丢、版本不能乱、出了事得能查到人。</p>
     </div>
     <div class="grid g3">
-      <article class="card persona reveal"><span class="tag">咨询 / 客户交付</span><h3>项目知识库与交付手册</h3><p>每个客户项目一个知识空间；交付文档审阅后发布，客户通过只读链接查看，人员交接不再丢上下文。</p><a class="card-link" href="solutions.html#consulting">查看方案</a></article>
-      <article class="card persona reveal"><span class="tag">教育 / 培训</span><h3>教研资料与课程库</h3><p>课程大纲、教案、讲义协同编写；教研组审阅后发布，版本可追溯到每一学期。</p><a class="card-link" href="solutions.html#education">查看方案</a></article>
-      <article class="card persona reveal"><span class="tag">法务 / 制度</span><h3>制度文件与合规留痕</h3><p>关键制度受保护，只能通过审阅修改；谁在何时改了什么一目了然，审计日志可导出。</p><a class="card-link" href="solutions.html#legal">查看方案</a></article>
-      <article class="card persona reveal"><span class="tag">运营 / 市场</span><h3>SOP、模板与活动复盘</h3><p>把重复工作沉淀成可复用模板；AI 帮你找到旧活动经验与相关文档，避免重复踩坑。</p><a class="card-link" href="solutions.html#operations">查看方案</a></article>
-      <article class="card persona reveal"><span class="tag">销售 / 售前</span><h3>方案库与案例库</h3><p>标书、方案、案例统一版本管理；售前与交付共享同一份最新事实，快速生成客户可读文档。</p><a class="card-link" href="solutions.html#sales">查看方案</a></article>
-      <article class="card persona reveal"><span class="tag">中小企业</span><h3>零门槛的团队知识库</h3><p>浏览器打开即用，不需要安装 Git 或学习命令行；按席位订阅，也能私有化部署。</p><a class="card-link" href="pricing.html">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">咨询 / 客户交付</span><h3>客户交付手册</h3><p>每个项目一个知识空间。手册审阅后发布，客户拿只读链接看最新版；顾问换人，上下文还在。</p><a class="card-link" href="solutions.html#consulting">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">教育 / 培训</span><h3>课程与教研资料</h3><p>大纲、教案、讲义一起写。教研组审完再发，每学期改了什么，翻版本就知道。</p><a class="card-link" href="solutions.html#education">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">法务 / 制度</span><h3>制度与合同模板</h3><p>制度文件走完审阅才能发布。谁改的、改了哪句、谁批的，操作记录都在。</p><a class="card-link" href="solutions.html#legal">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">运营 / 市场</span><h3>SOP 与活动复盘</h3><p>把踩过的坑写成 SOP。下次做活动，先问 AI 要历史经验，答案带原文链接。</p><a class="card-link" href="solutions.html#operations">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">销售 / 售前</span><h3>方案库与案例库</h3><p>标书、方案、案例统一版本。售前和交付看的是同一份最新版，不再互传“最终版_v3”。</p><a class="card-link" href="solutions.html#sales">查看方案</a></article>
+      <article class="card persona reveal"><span class="tag">中小企业</span><h3>团队知识底座</h3><p>不用装客户端，浏览器打开就写。预算有限也能用；数据敏感就 Docker 私有化。</p><a class="card-link" href="pricing.html">查看方案</a></article>
     </div>
   </div>
 </section>
@@ -179,19 +187,19 @@
 <section class="section" style="padding-top:20px">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">对比</span>
-      <h2>不只是在线文档，也不要求你会 Git</h2>
+      <span class="eyebrow">// 对比</span>
+      <h2>普通文档少了点纪律，Git 又太不近人情</h2>
     </div>
     <div class="table-wrap reveal">
       <table class="compare">
         <thead><tr><th>团队常见需求</th><th>普通在线文档</th><th>网盘 / 共享文件夹</th><th>开发者 Git 工具</th><th class="us">MDHUB</th></tr></thead>
         <tbody>
-          <tr><td>多人实时协作、评论</td><td class="yes">支持</td><td class="no">弱</td><td class="no">弱</td><td class="us yes">原生支持</td></tr>
-          <tr><td>自动版本、任意恢复</td><td class="no">有限</td><td class="no">靠文件名</td><td class="yes">强但门槛高</td><td class="us yes">时间线 + 一键恢复</td></tr>
-          <tr><td>审阅单与发布流程</td><td class="no">通常没有</td><td class="no">没有</td><td class="yes">需要懂 PR</td><td class="us yes">业务化审阅单</td></tr>
-          <tr><td>AI 问答带原文引用</td><td class="no">多为黑盒</td><td class="no">无</td><td class="no">需自己接</td><td class="us yes">强制引用 + 可审核建议稿</td></tr>
-          <tr><td>无需 Git / 命令行</td><td class="yes">是</td><td class="yes">是</td><td class="no">否</td><td class="us yes">完全不需要</td></tr>
-          <tr><td>企业权限 / 审计 / 私有化</td><td class="no">按套餐</td><td class="no">弱</td><td class="yes">需自建</td><td class="us yes">内置并支持私有部署</td></tr>
+          <tr><td>多人协作、评论</td><td class="yes">支持</td><td class="no">弱</td><td class="no">弱</td><td class="us yes">支持 + 实时同步</td></tr>
+          <tr><td>自动版本、任意恢复</td><td class="no">有限</td><td class="no">靠文件名</td><td class="yes">强但门槛高</td><td class="us yes">自动快照 + 一键回滚</td></tr>
+          <tr><td>审阅单与发布</td><td class="no">基本没有</td><td class="no">没有</td><td class="yes">要懂 PR</td><td class="us yes">业务化审阅单</td></tr>
+          <tr><td>AI 问答带原文引用</td><td class="no">多为黑盒</td><td class="no">无</td><td class="no">自己接</td><td class="us yes">强制引用 + 建议稿审核</td></tr>
+          <tr><td>不用 Git / 命令行</td><td class="yes">是</td><td class="yes">是</td><td class="no">否</td><td class="us yes">是</td></tr>
+          <tr><td>权限 / 审计 / 私有化</td><td class="no">看套餐</td><td class="no">弱</td><td class="yes">要自建</td><td class="us yes">内置 + Docker 私有化</td></tr>
         </tbody>
       </table>
     </div>
@@ -201,15 +209,15 @@
 <section class="section section-ink">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">安全与合规</span>
-      <h2>知识资产，值得被认真对待</h2>
-      <p class="lead">从权限、审计到部署方式，MDHUB 按企业可用标准设计，也照顾小团队的轻量体验。</p>
+      <span class="eyebrow">// 安全与部署</span>
+      <h2>数据放哪，你说了算</h2>
+      <p class="lead">小团队可以直接用托管版；在意数据的团队，把整套服务搬进自己的服务器。</p>
     </div>
     <div class="grid g4">
-      <article class="card"><h3>细粒度权限</h3><p>组织、知识空间、目录、文档四级权限；外部分享支持密码、有效期与只读/可评论。</p></article>
-      <article class="card"><h3>完整审计</h3><p>记录人、时间、变更内容与 AI 操作；企业可导出操作日志用于合规与追踪。</p></article>
-      <article class="card"><h3>私有化可选</h3><p>SaaS 多租户开箱即用；也支持 Docker / K8s 私有部署与自有对象存储。</p></article>
-      <article class="card"><h3>MITNC-1.0 许可</h3><p>采用 MIT + NO CLAUDE License（NoClaude）；AI 模型可按企业要求配置与私有化。</p></article>
+      <article class="card"><h3>角色分得清</h3><p>所有者、管理员、编辑、评论者、只读。邀请、改角色、移除成员，都按知识空间隔离。</p></article>
+      <article class="card"><h3>操作有记录</h3><p>创建、改名、发布、恢复、导出、分享、改权限，关键动作都会写进操作日志。谁在什么时候干了什么，有据可查。</p></article>
+      <article class="card"><h3>能搬回自己家</h3><p>Node 24 原生 <code>http</code> + <code>node:sqlite</code>，零外部 npm 依赖。仓库自带 Dockerfile 和 Compose 配置，不用堆中间件。</p></article>
+      <article class="card"><h3>许可写明排除项</h3><p>MIT + NO CLAUDE License（MITNC-1.0）。常规使用、修改、分发都放行；排除主体和自动化系统明确不在授权范围。</p></article>
     </div>
   </div>
 </section>
@@ -217,21 +225,21 @@
 <section class="section-tight">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">产品状态</span>
-      <h2>正在内测预约中</h2>
-      <p class="lead">当前官网为产品预览与内测招募站；首批内测将开放知识空间、实时协作、自动版本、审阅发布与带引用 AI 问答。欢迎告诉我们你的团队场景。</p>
+      <span class="eyebrow">// 当前状态</span>
+      <h2>MVP 跑起来了，公网托管还在路上</h2>
+      <p class="lead">核心功能已经跑通并通过 60+ 项冒烟测试。公开站目前提供在线 Demo（纯前端，数据存浏览器）和内测预约；正式工作台要等托管服务器到位再开放。</p>
     </div>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="app/">立即在线体验 Demo</a>
+      <a class="btn btn-primary" href="app/">先玩在线 Demo</a>
       <a class="btn btn-ghost" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
-      <a class="btn btn-ghost" href="docs.html">先看使用指南</a>
+      <a class="btn btn-ghost" href="docs.html">读使用指南</a>
     </div>
   </div>
 </section>
 <section class="section-tight">
   <div class="container">
     <div class="cta-band reveal">
-      <div><h2>准备好把团队知识，变成可协作、可追溯的资产了吗？</h2><p>MDHUB 正在内测预约中。告诉我们你的团队规模与场景，我们会在 1–2 个工作日内回复。</p></div>
+      <div><h2>准备把“最终版_v7”送进历史了吗？</h2><p>内测预约中。发邮件说说你的团队规模和最头疼的文档乱象，1–2 个工作日内回复。不合适我们也会直说。</p></div>
       <div class="cta-actions">
         <a class="btn btn-light" href="mailto:contact@mdhub.md?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">预约内测</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:contact@mdhub.md?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
@@ -245,7 +253,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="9" fill="#1F6FEB"/><path d="M10 28V13.5l10 8.6 10-8.6V28" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.5" cy="11" r="3.2" fill="#3FB950"/></svg><span>MDHUB</span></a>
-        <p>给没有 GitHub 的团队使用的 AI 知识库：像在线文档一样协作，像仓库一样有版本、审阅与可追溯，AI 回答必须带出处。</p>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
       </div>
       <div class="footer-col">
         <h4>产品</h4>
@@ -256,7 +264,7 @@
         <a href="pricing.html">价格与方案</a>
       </div>
       <div class="footer-col">
-        <h4>解决方案</h4>
+        <h4>适用场景</h4>
         <a href="solutions.html#consulting">咨询与客户交付</a>
         <a href="solutions.html#education">教育与培训</a>
         <a href="solutions.html#legal">法务与制度</a>
