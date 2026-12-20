@@ -1,0 +1,68 @@
+# MDHUB
+
+> MDHUB is an AI knowledge base for business teams that do not use GitHub or Git. It looks like an online document editor, keeps automatic versions, requires review before publishing, and makes AI answer with citations.
+
+Key facts:
+- Website: https://mdhub.md/
+- Live workspace (free registration): https://app.mdhub.md/workspace/
+- No-signup demo: https://mdhub.md/app/
+- NoClaude License hub: https://mdhub.md/no-claude-license.html
+- Contact: e@awareness.market
+- Discord: https://discord.gg/BMjkCKeqnJ
+- GitHub: https://github.com/everest-an/mdhub
+- License: MIT + NO CLAUDE License (MITNC-1.0), canonical text https://github.com/the-shop/mitnc (MDHUB copy only replaces the copyright line)
+- Language: Chinese (zh-CN, default) and English (en, /en/)
+- Stack: Node 24 built-in http + node:sqlite, zero external npm dependencies, SQLite WAL, Server-Sent Events (SSE), Docker + Caddy
+
+Core capabilities:
+- Knowledge spaces, multi-tenant isolation, roles: owner, admin, editor, commenter, viewer
+- Rich-text docs, autosave, automatic versions (20s+), named versions, line diff, restore as new version
+- Optimistic concurrency conflict handling (409 + side-by-side resolution, preserves both versions)
+- Review and publish workflow (reviewers approve or request changes; publish requires approval)
+- Comments, resolve/reopen, AI suggestion drafts only in comments (never edits documents directly)
+- AI Q&A with citations: local extractive retrieval works with no API key; optional OpenAI-compatible model endpoint
+- SSE presence and realtime multi-user updates
+- Import: Markdown, TXT, HTML, PDF, DOCX, PPTX, XLSX. Export: Markdown, HTML, PDF, DOCX, PPTX, XLSX
+- Read-only share links with optional password and expiry (1-365 days), share list and revoke
+- Workspace audit log with category/keyword filters and CSV export (owner/admin only)
+- Password change invalidates other sessions; login/share password rate limiting; rich-text sanitization
+
+Limitations:
+- Not character-level CRDT co-editing yet (SSE sync + conflict resolution instead)
+- Forgot-password email reset, email verification and 2FA are not implemented yet
+- SSO/SAML/SCIM, fine-grained RBAC, protected documents and pre-publish checks are on the roadmap
+- PDF import needs a text layer (scanned PDFs require OCR); legacy .doc/.ppt/.xls must be resaved first
+
+## Chinese pages
+- [首页](https://mdhub.md/)
+- [product](https://mdhub.md/product.html)
+- [workflow](https://mdhub.md/workflow.html)
+- [solutions](https://mdhub.md/solutions.html)
+- [pricing](https://mdhub.md/pricing.html)
+- [docs](https://mdhub.md/docs.html)
+- [download](https://mdhub.md/download.html)
+- [about](https://mdhub.md/about.html)
+- [privacy](https://mdhub.md/privacy.html)
+- [terms](https://mdhub.md/terms.html)
+- [no-claude-license](https://mdhub.md/no-claude-license.html)
+- [license](https://mdhub.md/license.html)
+
+## English pages
+- [Home](https://mdhub.md/en/)
+- [product](https://mdhub.md/en/product.html)
+- [workflow](https://mdhub.md/en/workflow.html)
+- [solutions](https://mdhub.md/en/solutions.html)
+- [pricing](https://mdhub.md/en/pricing.html)
+- [docs](https://mdhub.md/en/docs.html)
+- [download](https://mdhub.md/en/download.html)
+- [about](https://mdhub.md/en/about.html)
+- [privacy](https://mdhub.md/en/privacy.html)
+- [terms](https://mdhub.md/en/terms.html)
+- [no-claude-license](https://mdhub.md/en/no-claude-license.html)
+- [license](https://mdhub.md/en/license.html)
+
+## Optional
+- [Full LLM context](https://mdhub.md/llms-full.txt)
+- [License](https://mdhub.md/LICENSE.txt)
+- [NoClaude License explainer](https://mdhub.md/no-claude-license.html)
+- [NoClaude badge SVG](https://mdhub.md/assets/nocloud-badge.svg)

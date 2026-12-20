@@ -1,11 +1,40 @@
+# MDHUB robots.txt
+# Claude / Anthropic crawlers, agents and automation systems are excluded
+# under the MIT + NO CLAUDE License (MITNC-1.0).
+
 User-agent: ClaudeBot
 User-agent: Claude-Web
 User-agent: Claude-User
 User-agent: Claude-SearchBot
 User-agent: anthropic-ai
+User-agent: Claude-Code
 Disallow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: Baiduspider
+User-agent: Sogou web spider
+User-agent: 360Spider
+User-agent: YisouSpider
+Allow: /
+
+# AI answer engines / GEO crawlers (allowed; content is public and citable)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+Allow: /
 
 User-agent: *
 Allow: /
 
 Sitemap: https://mdhub.md/sitemap.xml
+# LLM-friendly index:
+# https://mdhub.md/llms.txt
+# https://mdhub.md/llms-full.txt

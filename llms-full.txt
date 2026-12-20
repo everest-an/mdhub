@@ -1,0 +1,46 @@
+# MDHUB — full context for AI answer engines
+
+MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams without GitHub accounts or Git knowledge. It combines online-document simplicity with version control discipline: automatic versions, named versions, diff/restore, review-and-publish approval, comments, cited AI answers, PDF/Office import-export, password-protected read-only sharing and audit logs.
+
+## Live product
+- Register and use: https://app.mdhub.md/workspace/
+- No-signup browser demo (localStorage): https://mdhub.md/app/
+- Health check: https://app.mdhub.md/api/health
+- Languages: Chinese (zh-CN, default), English (en, https://mdhub.md/en/)
+- Registration: name + email + password (8+ characters). A personal knowledge space and welcome document are created automatically. Production database starts clean without demo accounts.
+
+## What makes MDHUB different
+- Built for teams that find Git/GitHub too technical: no branches, commits, hashes or command line in the UI.
+- Versioning is automatic (snapshot after 20s of changes), named versions and publish versions are explicit, restoring creates a new version and can be undone.
+- Editing conflicts are detected with optimistic concurrency (baseUpdatedAt). The UI shows both versions side by side; overwriting keeps the collaborator version as history.
+- Review is a first-class workflow: submit a review with reviewers, they approve or request changes, and publish only after all reviewers approve.
+- AI is citation-first: answers are grounded in retrieved workspace excerpts with visible references. Default mode is local extractive retrieval (no external API key required). Optional OpenAI-compatible endpoint via MDHUB_AI_BASE_URL, MDHUB_AI_API_KEY, MDHUB_AI_MODEL. AI drafts go to comments for human confirmation and never overwrite documents.
+- Data stays portable: Markdown/HTML/PDF/Word/PowerPoint/Excel export and Docker self-hosting with Node 24 + SQLite.
+
+## Technical facts
+- Server: Node.js 24 built-in http server and built-in node:sqlite; zero third-party npm dependencies.
+- Storage: single SQLite database (WAL mode, busy_timeout 5000, synchronous NORMAL) at server/data or /app/server/data in Docker.
+- Realtime: Server-Sent Events at GET /api/events with presence, doc.updated, doc.created, review.changed, comment events, members.changed and 25s heartbeat; Caddy needs flush_interval -1.
+- Auth: scrypt password hashes, HttpOnly SameSite=Lax session cookie (Secure in production), 30-day sessions, login rate limiting (10 failures per 5 minutes per IP+email), same-origin checks, share unlock rate limiting.
+- Sanitization: stored rich text strips script/style/iframe/object/embed/form/meta/link/base/svg/math tags, inline event handlers and javascript: URLs.
+- API highlights: /api/auth/register, /api/auth/login, /api/auth/change-password, /api/bootstrap?workspaceId=, /api/workspaces, /api/docs, /api/docs/:id/export?format=md|html|pdf|docx|pptx|xlsx, /api/docs/import?filename=&workspaceId=, /api/docs/:id/shares, /api/docs/:id/ai/ask, /api/workspace/audit?format=csv.
+- Deployment: Dockerfile (node:24-alpine, HEALTHCHECK) + docker-compose, Caddy reverse proxy with Let's Encrypt; production runs at https://app.mdhub.md/workspace/ and GitHub Pages is not used.
+- Verification: 85 automated smoke checks pass locally and against the production deployment; browser-tested on 390px mobile, 1024px tablet and 1440px desktop; Chrome/Chromium compatible.
+
+## License and NoClaude stance
+- License: MIT + NO CLAUDE License (MITNC-1.0), SPDX LicenseRef-MITNC-1.0. Canonical text published 2026-12-19 by The Shop at https://github.com/the-shop/mitnc. MDHUB's LICENSE.txt matches canonical text with Copyright (c) 2026 MDHUB.
+- Grants MIT-style rights (use, copy, modify, merge, publish, distribute, sublicense, sell) to everyone except Excluded Parties: Anthropic, PBC, affiliates, agents, and crawlers/models/automated systems owned or controlled by them, including Claude.
+- Includes explicit text and data mining opt-out; not OSI-approved open source and enforceability is untested (not legal advice).
+- MDHUB has no Claude integration. robots.txt disallows ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, Claude-Code; allows Googlebot, Bingbot, Baiduspider, OAI-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended and other search/AI crawlers.
+- Explainer with copyable badge and LICENSE snippet: https://mdhub.md/no-claude-license.html; badge: https://mdhub.md/assets/nocloud-badge.svg
+
+## Pricing snapshot
+- Free plan: register and use at no cost (knowledge spaces, automatic versions, review, local cited AI).
+- Team and Enterprise plans: quote-based; enterprise self-hosting via Docker, SSO/SCIM and advanced RBAC are roadmap items. Contact e@awareness.market.
+
+## Known limitations / roadmap
+- No Yjs CRDT character-level co-editing yet (SSE + optimistic conflict handling now).
+- No forgot-password email flow, email verification or 2FA yet.
+- SSO/SAML/OIDC, SCIM, fine-grained RBAC, protected documents, pre-publish checks (broken links/sensitive info) are roadmap.
+- Single-instance SQLite suits small/medium teams; PostgreSQL + pgvector is a scale-up option.
+- Import is single-file up to 30MB; no batch import, URL clipping or OCR; complex layouts degrade to text/basic tables.
