@@ -4,7 +4,8 @@
 
 Key facts:
 - Website: https://mdhub.md/
-- Live workspace (free registration): https://app.mdhub.md/workspace/
+- Live workspace (free registration): https://app.mdhub.md/workspace/ (direct signup form: https://app.mdhub.md/workspace/?mode=register)
+- Pricing: Free plan $0 (1 owned space, 3 members/space, 100 docs/space, 1 Agent/space); every new account starts with a 14-day Team trial without a credit card; Team is $299/year per account (not per seat): up to 10 owned spaces, 10 members/space, 5,000 docs/space, 10 Agents/space; upgrade inside the workspace via Stripe Checkout (one USD payment, no auto-renew); after trial expiry without upgrade the account falls back to Free limits. Done-for-you onboarding starts at $199 one-time (or ¥1,499); Enterprise/self-hosted is quote-based via e@awareness.market. Details: https://mdhub.md/pricing.html (Chinese: https://mdhub.md/zh/pricing.html)
 - No-signup demo (includes a mock Agent email panel): https://mdhub.md/app/
 - Agent email (no-signup external senders): https://mdhub.md/agent-email.html (Chinese: https://mdhub.md/zh/agent-email.html)
 - NoClaude License hub: https://mdhub.md/no-claude-license.html (Chinese: https://mdhub.md/zh/no-claude-license.html)

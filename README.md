@@ -51,12 +51,22 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 
 | 入口 | 地址 |
 |---|---|
-| 正式工作台（直接注册） | https://app.mdhub.md/workspace/ |
+| 正式工作台（直接打开注册） | https://app.mdhub.md/workspace/?mode=register |
 | 官网 | https://mdhub.md/ |
 | 免注册在线 Demo | https://mdhub.md/app/ |
 | 健康检查 | https://app.mdhub.md/api/health |
 
-注册流程：打开工作台 → 点「注册新团队」→ 填姓名、邮箱、密码（≥ 8 位）→ 自动创建个人知识空间与欢迎文档 → 直接在右侧打开 AI 面板或左侧导入文件。
+注册流程：打开工作台 → 填姓名、邮箱、密码（≥ 8 位）→ 自动创建个人知识空间与欢迎文档 → 直接在右侧打开 AI 面板或左侧导入文件。
+
+## 价格与试用
+
+- **免费版 $0**：1 个自己创建的知识空间；每个空间最多 3 名成员、100 篇文档、1 个 Agent
+- **新账号自动含 14 天团队版试用**，不用信用卡
+- **团队版 $299/年/账号**（不按席位）：最多 10 个知识空间；每个空间 10 名成员、5,000 篇文档、10 个 Agent
+- **代搭建服务 $199 / ¥1,499 一次**：迁移一个工作空间、配置审阅发布流程并做一次团队培训
+- **企业版 / 私有化**：按需报价，联系 `e@awareness.market`
+
+在正式工作台右上角点「套餐」→「升级团队版」，通过 Stripe Checkout 一次性支付美元年费（不自动续费）；试用到期未升级会自动回落到免费版配额。详细说明见 [https://mdhub.md/pricing.html](https://mdhub.md/pricing.html)（中文：[https://mdhub.md/zh/pricing.html](https://mdhub.md/zh/pricing.html)）。
 
 ## 技术栈与部署
 
