@@ -20,18 +20,19 @@ Core capabilities:
 - Optimistic concurrency conflict handling (409 + side-by-side resolution, preserves both versions)
 - Review and publish workflow (reviewers approve or request changes; publish requires approval)
 - Comments, resolve/reopen, AI suggestion drafts only in comments (never edits documents directly)
-- AI Q&A with citations: local extractive retrieval works with no API key; optional OpenAI-compatible model endpoint
+- AI Q&A with citations: local hybrid recall (BM25-style keyword scoring + character-bigram similarity) works with no API key; optional OpenAI-compatible model endpoint; "maybe related" document suggestions; save an AI answer as a new draft document
 - SSE presence and realtime multi-user updates
-- Import: Markdown, TXT, HTML, PDF, DOCX, PPTX, XLSX. Export: Markdown, HTML, PDF, DOCX, PPTX, XLSX
+- Import: single or batch upload of Markdown, TXT, HTML, PDF, DOCX, PPTX, XLSX, EPUB (30MB per file); capture a public web page by URL with SSRF protection; export Markdown, Marp slides, HTML, PDF, DOCX, PPTX, XLSX
+- API tokens (owner/admin) for Agent REST (/api/agent/search, /api/agent/docs, comments) and built-in MCP endpoint (POST /api/mcp: search_docs, list_docs, read_doc, create_doc, add_comment); zero-dependency CLI at tools/mdhub-cli.mjs. Agents cannot overwrite existing docs or publish
+- TOTP two-factor authentication with 10 single-use recovery codes; password change invalidates other sessions; login/share password rate limiting; rich-text sanitization
 - Read-only share links with optional password and expiry (1-365 days), share list and revoke
-- Workspace audit log with category/keyword filters and CSV export (owner/admin only)
-- Password change invalidates other sessions; login/share password rate limiting; rich-text sanitization
+- Workspace audit log with category/keyword filters and CSV export (owner/admin only); auth/2FA events included
 
 Limitations:
 - Not character-level CRDT co-editing yet (SSE sync + conflict resolution instead)
-- Forgot-password email reset, email verification and 2FA are not implemented yet
+- Forgot-password email reset and email verification are not implemented yet (2FA TOTP + recovery codes is available)
 - SSO/SAML/SCIM, fine-grained RBAC, protected documents and pre-publish checks are on the roadmap
-- PDF import needs a text layer (scanned PDFs require OCR); legacy .doc/.ppt/.xls must be resaved first
+- PDF import needs a text layer (scanned PDFs require OCR); legacy .doc/.ppt/.xls must be resaved first; EPUB/web capture simplify images and complex layouts
 
 ## English pages (default)
 - [Home](https://mdhub.md/)

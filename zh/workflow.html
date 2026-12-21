@@ -118,7 +118,7 @@
       <article class="card"><h3>自动版本，不靠记性</h3><p>内容变化超过 20 秒会自动留快照；命名版本随时手动打。任意版本能对比、能恢复，恢复动作本身也会生成新版本。</p></article>
       <article class="card"><h3>审阅单，不是群里喊一声</h3><p>提交审阅时指定审阅人和说明。审阅人通过或要求修改；全部通过后由有编辑权限的人发布为正式版本。</p></article>
       <article class="card"><h3>实时，但不互相覆盖</h3><p>SSE 推送在线成员、文档、审阅、评论和成员变更。手上有未保存内容时，远程更新不会硬盖，会提示你先处理。</p></article>
-      <article class="card"><h3>AI 回答，必须带证据</h3><p>先检索当前空间内的文档片段，再给出回答和引用。没配模型就走本地抽取式回答；配了 OpenAI 兼容端点就由模型生成，提示词强制引用。</p></article>
+      <article class="card"><h3>AI 回答，必须带证据</h3><p>先检索当前空间内的文档片段，再给出回答和引用；编辑时自动推荐“可能相关”文档，回答可存为新草稿。没配模型就走本地混合检索；配了 OpenAI 兼容端点就由模型生成，提示词强制引用。</p></article>
       <article class="card"><h3>权限和分享，收得住</h3><p>成员分五种角色；公开分享是只读 token，可以加访问密码和有效期。AI 建议稿进评论区，最终改不改由人决定。</p></article>
       <article class="card"><h3>能搬回自己家</h3><p>Node 24 原生 http + node:sqlite，零外部 npm 依赖。带 Dockerfile 与 Compose 配置，数据落在自己的磁盘目录里。</p></article>
     </div>

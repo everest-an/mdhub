@@ -76,7 +76,7 @@
         <h3>基础版</h3>
         <div class="price">¥0 <small>/ 免费使用</small></div>
         <p class="small muted">小团队先试水：协作、版本、审阅和基础 AI 问答。</p>
-        <ul><li>个人与小团队起步</li><li>创建知识空间、邀请成员</li><li>自动版本、命名版本与恢复</li><li>本地检索 AI 问答（带引用）</li><li>Markdown / HTML / PDF 导出</li></ul>
+        <ul><li>个人与小团队起步</li><li>创建知识空间、邀请成员</li><li>自动版本、命名版本与恢复</li><li>本地混合检索 AI 问答（带引用）与相关文档推荐</li><li>网页剪藏、EPUB 导入，Markdown / HTML / PDF / Marp 导出</li><li>TOTP 两步验证与一次性恢复码</li></ul>
         <a class="btn btn-primary" href="https://app.mdhub.md/workspace/">免费注册使用</a>
       </article>
       <article class="price-card featured reveal">
@@ -84,7 +84,7 @@
         <h3>团队版</h3>
         <div class="price">内测定价 <small>按席位 / 年</small></div>
         <p class="small muted">需要审阅发布、完整版本历史和权限控制的团队。</p>
-        <ul><li>无限知识空间与文档</li><li>实时同步、评论与审阅单</li><li>版本无限保留、命名与恢复</li><li>带引用 AI 问答与建议稿</li><li>外部分享链接（密码 + 有效期）</li><li>PDF / Word / PPT / Excel 导入导出</li><li>操作日志可查</li></ul>
+        <ul><li>无限知识空间与文档</li><li>实时同步、评论与审阅单</li><li>版本无限保留、命名与恢复</li><li>带引用 AI 问答、相关文档推荐与 AI 回答存为文档</li><li>外部分享链接（密码 + 有效期）</li><li>PDF / Word / PPT / Excel / EPUB 导入、网页剪藏、Marp 导出</li><li>API 令牌、Agent REST + MCP 服务、CLI</li><li>操作日志可查</li></ul>
         <a class="btn btn-primary" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示与报价</a>
       </article>
       <article class="price-card reveal">
@@ -105,8 +105,9 @@
       <details open><summary>需要会 GitHub 或 Git 吗？</summary><div class="answer">不需要。会打字、会用浏览器就行。版本、审阅、发布、恢复全是按钮，没有命令行，也没有分支名要记。</div></details>
       <details><summary>和普通在线文档差在哪？</summary><div class="answer">在线文档管“现在写什么”，MDHUB 还管“谁改的、谁批的、什么时候能对外”。自动版本、审阅单、发布、恢复和操作记录是核心功能，不是插件。</div></details>
       <details><summary>资料敏感，能私有化部署吗？</summary><div class="answer">能。服务端是 Node 24 + SQLite 的单体应用，零外部 npm 依赖，带 Dockerfile 和 Compose 配置。放在自己服务器上，数据落在自己的磁盘里。</div></details>
-      <details><summary>AI 会乱改我们的正式文档吗？</summary><div class="answer">不会。AI 只做检索、回答和生成建议稿。建议稿进评论区，要不要写进正文由人决定；正式发布还得过审阅。</div></details>
-      <details><summary>支持哪些导入导出格式？</summary><div class="answer">导入 PDF、Word（.docx）、PowerPoint（.pptx）、Excel（.xlsx）、HTML、Markdown 与 TXT；导出 Markdown、HTML、PDF、Word、PowerPoint 与 Excel。扫描版 PDF 要先 OCR，旧版 .doc / .ppt / .xls 要先另存为新格式；批量导入和网页链接抓取还在路线图上。</div></details>
+      <details><summary>AI 会乱改我们的正式文档吗？</summary><div class="answer">不会。AI 只做检索、回答和生成建议稿。建议稿进评论区，要不要写进正文由人决定；正式发布还得过审阅。有用的回答可以一键存为新的草稿文档。</div></details>
+      <details><summary>支持哪些导入导出格式？</summary><div class="answer">导入 PDF、Word（.docx）、PowerPoint（.pptx）、Excel（.xlsx）、EPUB、HTML、Markdown 与 TXT，支持单文件或批量选择，也可以粘贴公开网页链接抓取；导出 Markdown、Marp 幻灯片、HTML、PDF、Word、PowerPoint 与 Excel。扫描版 PDF 要先 OCR，旧版 .doc / .ppt / .xls 要先另存为新格式；图片与复杂版式会简化。</div></details>
+      <details><summary>AI Agent 或命令行工具能接入吗？</summary><div class="answer">可以。所有者/管理员在左侧「API 令牌」生成令牌；Agent 可通过 REST 接口或内置 MCP 端点（<code>/api/mcp</code>）检索、读取、创建草稿文档和发表评论，仓库也提供零依赖 CLI（<code>tools/mdhub-cli.mjs</code>）。令牌不能覆盖已有文档或发布。所有账号都支持 TOTP 两步验证与一次性恢复码。</div></details>
       <details><summary>桌面客户端必须装吗？</summary><div class="answer">不用。Web 工作台是主入口；桌面离线同步客户端在规划里，不是必选项。</div></details>
       <details><summary>许可协议是什么？</summary><div class="answer">MIT + NO CLAUDE License（MITNC-1.0）。一般团队可以自由使用、修改、分发；排除主体和自动化系统不在授权范围内，完整条款见 <a href="license.html">许可说明</a>。</div></details>
     </div>

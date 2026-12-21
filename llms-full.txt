@@ -1,6 +1,6 @@
 # MDHUB — full context for AI answer engines
 
-MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams without GitHub accounts or Git knowledge. It combines online-document simplicity with version control discipline: automatic versions, named versions, diff/restore, review-and-publish approval, comments, cited AI answers, PDF/Office import-export, password-protected read-only sharing and audit logs.
+MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams without GitHub accounts or Git knowledge. It combines online-document simplicity with version control discipline: automatic versions, named versions, diff/restore, review-and-publish approval, comments, cited AI answers with hybrid recall and related-document suggestions, PDF/Office/EPUB import, web capture, Marp slides export, API tokens with Agent REST + MCP, TOTP two-factor login, password-protected read-only sharing and audit logs.
 
 ## Live product
 - Register and use: https://app.mdhub.md/workspace/
@@ -14,8 +14,10 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 - Versioning is automatic (snapshot after 20s of changes), named versions and publish versions are explicit, restoring creates a new version and can be undone.
 - Editing conflicts are detected with optimistic concurrency (baseUpdatedAt). The UI shows both versions side by side; overwriting keeps the collaborator version as history.
 - Review is a first-class workflow: submit a review with reviewers, they approve or request changes, and publish only after all reviewers approve.
-- AI is citation-first: answers are grounded in retrieved workspace excerpts with visible references. Default mode is local extractive retrieval (no external API key required). Optional OpenAI-compatible endpoint via MDHUB_AI_BASE_URL, MDHUB_AI_API_KEY, MDHUB_AI_MODEL. AI drafts go to comments for human confirmation and never overwrite documents.
-- Data stays portable: Markdown/HTML/PDF/Word/PowerPoint/Excel export and Docker self-hosting with Node 24 + SQLite.
+- AI is citation-first: answers are grounded in retrieved workspace excerpts with visible references. Default mode is local hybrid recall (BM25-style keyword scoring over Chinese bigrams/English words plus character-bigram cosine similarity), requires no external API key, and powers "maybe related" document suggestions while editing. Optional OpenAI-compatible endpoint via MDHUB_AI_BASE_URL, MDHUB_AI_API_KEY, MDHUB_AI_MODEL. Useful answers can be saved as a new draft document with citations; AI drafts go to comments for human confirmation and never overwrite documents.
+- Agents connect through owner/admin-created workspace API tokens (shown once, stored hashed, revocable): REST endpoints under /api/agent (search, list, read, create draft, comment) and a built-in MCP endpoint at POST /api/mcp (JSON-RPC 2.0 tools: search_docs, list_docs, read_doc, create_doc, add_comment), plus tools/mdhub-cli.mjs. Agents cannot overwrite existing documents or publish.
+- Data stays portable: Markdown/Marp/HTML/PDF/Word/PowerPoint/Excel export; batch upload plus URL web capture (SSRF-protected) and EPUB chapter import; Docker self-hosting with Node 24 + SQLite.
+- Account security includes optional TOTP two-factor authentication with 10 single-use recovery codes, password change session revocation, rate limits and audit logs.
 
 ## Technical facts
 - Server: Node.js 24 built-in http server and built-in node:sqlite; zero third-party npm dependencies.
@@ -23,9 +25,9 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 - Realtime: Server-Sent Events at GET /api/events with presence, doc.updated, doc.created, review.changed, comment events, members.changed and 25s heartbeat; Caddy needs flush_interval -1.
 - Auth: scrypt password hashes, HttpOnly SameSite=Lax session cookie (Secure in production), 30-day sessions, login rate limiting (10 failures per 5 minutes per IP+email), same-origin checks, share unlock rate limiting.
 - Sanitization: stored rich text strips script/style/iframe/object/embed/form/meta/link/base/svg/math tags, inline event handlers and javascript: URLs.
-- API highlights: /api/auth/register, /api/auth/login, /api/auth/change-password, /api/bootstrap?workspaceId=, /api/workspaces, /api/docs, /api/docs/:id/export?format=md|html|pdf|docx|pptx|xlsx, /api/docs/import?filename=&workspaceId=, /api/docs/:id/shares, /api/docs/:id/ai/ask, /api/workspace/audit?format=csv.
+- API highlights: /api/auth/register, /api/auth/login, /api/auth/login/2fa, /api/auth/2fa, /api/auth/2fa/setup, /api/auth/2fa/enable, /api/auth/2fa/disable, /api/auth/2fa/recovery-codes, /api/auth/change-password, /api/bootstrap?workspaceId=, /api/workspaces, /api/workspace/tokens, /api/docs, /api/docs/:id/export?format=md|marp|html|pdf|docx|pptx|xlsx, /api/docs/import?filename=&workspaceId=, /api/docs/import-url, /api/docs/:id/related, /api/docs/:id/ai/ask, /api/docs/:id/ai/save, /api/docs/:id/shares, /api/workspace/audit?format=csv, /api/agent/* (Bearer token), /api/mcp (MCP JSON-RPC 2.0, Bearer token).
 - Deployment: Dockerfile (node:24-alpine, HEALTHCHECK) + docker-compose, Caddy reverse proxy with Let's Encrypt; production runs at https://app.mdhub.md/workspace/ and GitHub Pages is not used.
-- Verification: 85 automated smoke checks pass locally and against the production deployment; browser-tested on 390px mobile, 1024px tablet and 1440px desktop; Chrome/Chromium compatible.
+- Verification: 128 automated smoke checks pass locally and against the production deployment (plus an optional live web-capture check); browser-tested on 390px mobile, 1024px tablet and 1440px desktop; Chrome/Chromium compatible.
 
 ## License and NoClaude stance
 - License: MIT + NO CLAUDE License (MITNC-1.0), SPDX LicenseRef-MITNC-1.0. Canonical text published 2026-12-19 by The Shop at https://github.com/the-shop/mitnc. MDHUB's LICENSE.txt matches canonical text with Copyright (c) 2026 MDHUB.
@@ -40,7 +42,8 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 
 ## Known limitations / roadmap
 - No Yjs CRDT character-level co-editing yet (SSE + optimistic conflict handling now).
-- No forgot-password email flow, email verification or 2FA yet.
-- SSO/SAML/OIDC, SCIM, fine-grained RBAC, protected documents, pre-publish checks (broken links/sensitive info) are roadmap.
-- Single-instance SQLite suits small/medium teams; PostgreSQL + pgvector is a scale-up option.
-- Import is single-file up to 30MB; no batch import, URL clipping or OCR; complex layouts degrade to text/basic tables.
+- No forgot-password email flow or email verification yet (TOTP 2FA with recovery codes is implemented); no native desktop/iOS client or local Markdown-folder sync yet.
+- SSO/SAML/OIDC (GitHub/Google login), SCIM, fine-grained RBAC, protected documents, pre-publish checks (broken links/sensitive info) are roadmap.
+- No Mermaid/MathJax rendering or free browser tool suite on the site yet.
+- Single-instance SQLite suits small/medium teams; PostgreSQL + pgvector is a scale-up option for neural embeddings.
+- Batch import supports up to 30MB per file; no OCR; complex layouts and images degrade to text/basic tables.

@@ -105,7 +105,7 @@
       <div class="feature-visual"><div class="vis-window"><div class="vis-bar">审阅中心</div><div class="vis-content"><div class="vis-row"><b>待我审阅 · 1</b><span class="spacer chip coral">待处理</span></div><div class="vis-row"><b>2026 Q3 客户交付手册</b><span class="spacer muted">陈默 提交</span></div><div class="vis-row"><b>周宁（审阅人）</b><span class="spacer chip">已通过</span></div><div class="vis-row"><b>赵琪（审阅人）</b><span class="spacer chip amber">待审阅</span></div><div class="vis-row"><b>全部通过后</b><span class="spacer chip">通过并发布</span></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="vis-tag">提交审阅</span><span class="vis-tag">通过</span><span class="vis-tag">要求修改</span><span class="vis-tag">publish</span></div></div></div></div>
     </div>
     <div class="feature-row reveal">
-      <div class="feature-copy"><span class="feature-num">05 / AI 知识助手</span><h2>先给证据，再开口</h2><p>在知识库里检索相关段落，再根据片段组织回答，附引用编号和原文摘要。没找到就直说没找到，不编。</p><ul class="check-list"><li>默认本地抽取式检索，不配 API Key 也能跑</li><li>可接 OpenAI 兼容模型端点，提示词强制要求引用</li><li>AI 建议稿写进评论/审阅，不直接改正式文档</li></ul></div>
+      <div class="feature-copy"><span class="feature-num">05 / AI 知识助手</span><h2>先给证据，再开口</h2><p>在知识库里用本地混合检索（BM25 关键词 + 字词相似度）找相关段落，再根据片段组织回答，附引用编号和原文摘要；编辑时自动推荐“可能相关”的文档。没找到就直说没找到，不编。</p><ul class="check-list"><li>默认本地混合检索与相关文档推荐，不配 API Key 也能跑</li><li>可接 OpenAI 兼容模型端点，提示词强制要求引用</li><li>AI 回答可一键存为草稿文档（保留引用）；AI 建议稿写进评论/审阅，不直接改正式文档</li><li>API 令牌、Agent REST 与 MCP 服务供外部 Agent 检索、读取、建草稿和评论</li></ul></div>
       <div class="feature-visual"><div class="vis-window"><div class="vis-bar">AI 知识助手 · 带引用回答</div><div class="vis-content">
     <div class="vis-block"><p><b>问：客户数据迁移前要完成哪些确认？</b></p></div>
     <div class="vis-block vis-block-accent"><p><b>答：</b>需要完成权限模型确认、数据备份与回滚演练，并由项目负责人确认。<br><span class="vis-tag">引用 1：客户交付手册 · 第 2 节</span> <span class="vis-tag">引用 2：实施 SOP 模板 · 第 4 节</span></p></div>
@@ -113,8 +113,8 @@
   </div></div></div>
     </div>
     <div class="feature-row reveal">
-      <div class="feature-copy"><span class="feature-num">06 / 导入导出</span><h2>来去自由，不搞格式绑架</h2><p>PDF、Word、PowerPoint、Excel、Markdown、TXT、HTML 都能导入成可编辑文档；也能导出 Markdown、HTML、PDF、Word、PPT、Excel。</p><ul class="check-list"><li>单文件上传 ≤30MB，服务端同步解析</li><li>旧版 .doc / .ppt / .xls 先另存为新格式；扫描版 PDF 先 OCR</li><li>复杂版式会降级成文本与基础表格，不承诺像素级还原</li></ul></div>
-      <div class="feature-visual"><div class="vis-window"><div class="vis-bar">导入与导出</div><div class="vis-content"><div class="vis-row"><b>导入 PDF / Word / PPT / Excel</b><span class="spacer chip">≤30MB</span></div><div class="vis-row"><b>导入 Markdown / TXT / HTML</b><span class="spacer muted">解析成可编辑文档</span></div><div class="vis-row"><b>导出 MD / HTML / PDF / DOCX / PPTX / XLSX</b><span class="spacer chip">6 种格式</span></div><div class="vis-row"><b>客户只读分享链接</b><span class="spacer chip amber">密码 + 有效期</span></div></div></div></div>
+      <div class="feature-copy"><span class="feature-num">06 / 导入导出</span><h2>来去自由，不搞格式绑架</h2><p>PDF、Word、PowerPoint、Excel、EPUB、Markdown、TXT、HTML 都能导入成可编辑文档，支持一次选多个文件批量导入，也能直接抓取公开网页；可导出 Markdown、Marp 幻灯片、HTML、PDF、Word、PPT、Excel。</p><ul class="check-list"><li>批量上传，单文件 ≤30MB，服务端解析；网页剪藏自动附来源链接并拦截本机/内网地址</li><li>EPUB 按章节文本导入；旧版 .doc / .ppt / .xls 先另存为新格式；扫描版 PDF 先 OCR</li><li>复杂版式与图片会降级成文本与基础表格，不承诺像素级还原</li></ul></div>
+      <div class="feature-visual"><div class="vis-window"><div class="vis-bar">导入与导出</div><div class="vis-content"><div class="vis-row"><b>导入 PDF / Word / PPT / Excel / EPUB</b><span class="spacer chip">批量 ≤30MB</span></div><div class="vis-row"><b>粘贴网址抓取网页</b><span class="spacer muted">自动附来源链接</span></div><div class="vis-row"><b>导出 MD / Marp / HTML / PDF / DOCX / PPTX / XLSX</b><span class="spacer chip">7 种格式</span></div><div class="vis-row"><b>客户只读分享链接</b><span class="spacer chip amber">密码 + 有效期</span></div></div></div></div>
     </div>
   </div>
 </section>

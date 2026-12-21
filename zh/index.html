@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="../assets/logo.svg">
 <link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/#webpage","url":"https://mdhub.md/zh/","name":"MDHUB — 不懂 Git，也可以拥有版本管理","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：现已开放注册，像在线文档一样写，自动留版本、审阅后发布，AI 回答必须给出原文出处。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-21"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"Web, Windows, macOS, Linux (Docker)","url":"https://mdhub.md/","description":"给没有 GitHub 账号团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户","自动版本与命名版本","版本 diff 与恢复","并发编辑冲突处理","审阅单与发布","带引用 AI 问答","PDF / Word / PowerPoint / Excel 导入导出","只读分享密码与有效期","操作日志与 CSV 导出","SSE 实时多用户同步"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","url":"https://app.mdhub.md/workspace/","availability":"https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"Web, Windows, macOS, Linux (Docker)","url":"https://mdhub.md/","description":"给没有 GitHub 账号团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户","自动版本与命名版本","版本 diff 与恢复","并发编辑冲突处理","审阅单与发布","带引用 AI 问答、混合召回与相关文档推荐","AI 回答保存为草稿文档","PDF / Word / PowerPoint / Excel / EPUB 批量导入导出","网页剪藏（URL 抓取）","Marp 幻灯片导出","只读分享密码与有效期","操作日志与 CSV 导出","API 令牌、Agent REST 与 MCP 服务","TOTP 两步验证","SSE 实时多用户同步"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","url":"https://app.mdhub.md/workspace/","availability":"https://schema.org/InStock"}}</script>
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -239,7 +239,7 @@
 <section class="trust-strip" aria-label="已实现的能力">
   <div class="container trust-inner">
     <span>// 已实现的能力</span>
-    <div class="trust-items"><span>富文本 + 自动版本</span><span>审阅单 + 发布</span><span>AI 回答带引用</span><span>PDF / Office 导入导出</span><span>MITNC-1.0 许可</span></div>
+    <div class="trust-items"><span>富文本 + 自动版本</span><span>审阅单 + 发布</span><span>混合召回 AI + 引用</span><span>网页剪藏 / EPUB / Marp</span><span>API 令牌 + MCP</span><span>MITNC-1.0 许可</span></div>
   </div>
 </section>
 
@@ -401,7 +401,7 @@
       <p class="lead">小团队可以直接用托管版；在意数据的团队，把整套服务搬进自己的服务器。</p>
     </div>
     <div class="grid g4">
-      <article class="card"><h3>角色分得清</h3><p>所有者、管理员、编辑、评论者、只读。邀请、改角色、移除成员，都按知识空间隔离。</p></article>
+      <article class="card"><h3>角色分得清 + 两步验证</h3><p>所有者、管理员、编辑、评论者、只读。邀请、改角色、移除成员，都按知识空间隔离。支持 TOTP 两步验证与一次性恢复码。</p></article>
       <article class="card"><h3>操作有记录</h3><p>创建、改名、发布、恢复、导出、分享、改权限，关键动作都会写进操作日志。谁在什么时候干了什么，有据可查。</p></article>
       <article class="card"><h3>能搬回自己家</h3><p>Node 24 原生 <code>http</code> + <code>node:sqlite</code>，零外部 npm 依赖。仓库自带 Dockerfile 和 Compose 配置，不用堆中间件。</p></article>
       <article class="card"><h3>许可写明排除项</h3><p>MIT + NO CLAUDE License（MITNC-1.0）。常规使用、修改、分发都放行；排除主体和自动化系统明确不在授权范围。</p><a class="card-link" href="no-claude-license.html">看 NoClaude License 专题</a></article>
@@ -414,7 +414,7 @@
     <div class="section-head center">
       <span class="eyebrow">// 正式上线</span>
       <h2>正式工作台已上线，注册就能用</h2>
-      <p class="lead">核心功能通过 85 项自动化测试，正式工作台部署在 app.mdhub.md/workspace/。注册新团队后自动获得个人知识空间与欢迎文档；AI 默认本地检索即可带引用回答。也可以先玩免注册的在线 Demo。</p>
+      <p class="lead">核心功能通过 128 项自动化测试，正式工作台部署在 app.mdhub.md/workspace/。注册新团队后自动获得个人知识空间与欢迎文档；AI 默认使用本地混合检索（BM25 + 相似度）并推荐“可能相关”文档，回答带引用；支持网页剪藏、EPUB 批量导入、Marp 导出，以及 API 令牌 / MCP 接入 Agent。也可以先玩免注册的在线 Demo。</p>
     </div>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
       <a class="btn btn-primary" href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
