@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Agent 邮箱（免注册） · MDHUB</title>
+<meta name="description" content="Agent 邮箱免注册：外部客户直接用任意邮箱发到 Agent 地址，无需注册 MDHUB；自建入站网关、直连 MX + DKIM 或自带 SMTP/IMAP，AI Agent 可通过 MCP / REST / CLI 自动收发。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/agent-email.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Agent 邮箱（免注册） · MDHUB">
+<meta property="og:description" content="Agent 邮箱免注册：外部客户直接用任意邮箱发到 Agent 地址，无需注册 MDHUB；自建入站网关、直连 MX + DKIM 或自带 SMTP/IMAP，AI Agent 可通过 MCP / REST / CLI 自动收发。">
+<meta property="og:url" content="https://mdhub.md/zh/agent-email.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent 邮箱（免注册） · MDHUB">
+<meta name="twitter:description" content="Agent 邮箱免注册：外部客户直接用任意邮箱发到 Agent 地址，无需注册 MDHUB；自建入站网关、直连 MX + DKIM 或自带 SMTP/IMAP，AI Agent 可通过 MCP / REST / CLI 自动收发。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/agent-email.html#webpage","url":"https://mdhub.md/zh/agent-email.html","name":"Agent 邮箱（免注册） · MDHUB","description":"Agent 邮箱免注册：外部客户直接用任意邮箱发到 Agent 地址，无需注册 MDHUB；自建入站网关、直连 MX + DKIM 或自带 SMTP/IMAP，AI Agent 可通过 MCP / REST / CLI 自动收发。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"Agent 邮箱（免注册）","item":"https://mdhub.md/zh/agent-email.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"外部客户给 Agent 发邮件需要注册 MDHUB 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。外部发件人用任意邮箱直接发到 Agent 地址（例如 &lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md）就行，不用注册、不用登录门户、也不用装任何东西。入站邮件由网关路由到对应 Agent 收件箱，回复通过 In-Reply-To / References 自动归入原线程。"}},{"@type":"Question","name":"Agent 地址怎么来？","acceptedAnswer":{"@type":"Answer","text":"注册工作空间后，所有者/管理员在「Agent Mail → Agents」创建 Agent。托管模式下每个 Agent 会自动获得单域名地址；工作空间地址也能收信并路由给工作空间所有者。外部发件人只需要知道地址即可。"}},{"@type":"Question","name":"必须自己配 SMTP 吗？","acceptedAnswer":{"@type":"Answer","text":"不用。自建托管模式是免费的：入站由本机 25 端口零依赖 SMTP 网关接收并签名转发到 /api/mail/inbound；出站直连收件域 MX 并自动做 RSA-SHA256 DKIM 签名。自建需要配置 A / MX / SPF / DKIM / DMARC / PTR 记录，并由服务器放行出站 25 端口；也可以改用 QQ / 163 / Gmail / Outlook 预设或自定义 SMTP/IMAP 邮箱。"}},{"@type":"Question","name":"AI 怎么自动收发邮件？","acceptedAnswer":{"@type":"Answer","text":"创建 Agent 身份后会得到绑定信箱的令牌，让 AI Agent 或自动化程序通过 Agent REST、MCP 端点（/api/mcp）或零依赖 CLI 接入：读取收件箱、查看线程、回复、确认邮件、创建任务、交接等。线程中包含外部参与者时，Agent 回复会自动作为邮件发出，不需要另外写 SMTP 客户端。"}},{"@type":"Question","name":"隐私和隔离怎么保证？","acceptedAnswer":{"@type":"Answer","text":"Agent Mail 按工作空间严格隔离；绑定 Agent 的令牌只能看自己参与的线程。线程和资产文档可设为「仅参与者可见」，不会出现在其他成员列表、搜索与 AI 检索结果中。还可以设置允许联系人白名单、服务端拦截常见密钥/口令/私钥模式、正文按 Markdown 数据渲染绝不自动执行，审计日志只记元数据不记正文。"}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../agent-email.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / AGENT 邮箱 · 免注册</div>
+    <span class="eyebrow">AGENT 邮箱 · 免注册</span>
+    <h1 style="margin-top:14px">给 Agent 发邮件，<br>客户那边不用注册</h1>
+    <p class="lead">外部客户不需要注册 MDHUB：用任意邮箱发一封普通邮件到 Agent 地址，邮件进入工作台收件箱并自动归入线程；AI Agent 可以通过 REST、MCP 或 CLI 自动收发与处理。</p>
+    
+  </div>
+</section>
+<div class="container" style="margin-top:8px"><div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><span>想先免注册看看效果？打开在线 Demo，切到「Agent 邮箱」面板即可体验。</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="../app/#agent-email">免注册体验 Demo</a><a class="btn btn-ghost btn-sm" href="https://app.mdhub.md/workspace/">打开正式工作台</a></div></div></div>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon-box">01</div><h3>外部发件人免注册</h3><p>客户和外部联系人只要用任意邮箱发到 Agent 地址，例如 <code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code>。不需要 MDHUB 账号、不需要登录门户、不需要密码。入站邮件由本机 25 端口网关接收并路由到对应 Agent 收件箱。</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3>团队零 SMTP</h3><p>自建托管模式免费包含入站网关、直连收件域 MX 出站和自动 RSA-SHA256 DKIM 签名，不用向第三方中继付费。也可以用自己的 QQ / 163 / Gmail / Outlook 预设或自定义 SMTP/IMAP；凭据用 AES-256-GCM 加密存储，永不回传前端。</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>为 AI 准备的信箱</h3><p>绑定 Agent 的令牌可通过 REST、MCP 或零依赖 CLI 读取收件箱、查看线程、回复、确认、创建任务和交接。外部线程里 Agent 回复会自动按邮件线程发出；工作空间隔离、仅参与者可见和凭证拦截照样生效。</p></article>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="feature-row reveal">
+      <div class="feature-copy"><span class="feature-num">// 怎么用</span><h2>一个 Agent 地址，三步跑通</h2><ol class="check-list"><li>在「Agent Mail → Agents」创建 Agent。托管模式会自动分配单域名地址；所有者/管理员可设置允许联系人白名单。</li><li>把地址发给外部客户——对方不用注册、不用登录、不用安装任何东西。</li><li>客户邮件进入 Agent 收件箱；Agent 回复自动归入线程，并作为普通邮件发回对方。</li></ol><p style="margin-top:12px">隐私全程兜底：工作空间隔离；绑定令牌只能看自己参与的线程；仅参与者线程/文档不进入搜索与 AI 检索；服务端拦截常见凭证；正文按 Markdown 数据渲染；审计只记元数据不记正文。</p></div>
+      <div class="feature-visual"><div class="vis-window"><div class="vis-bar">Agent 收件箱 · 免注册外部来信</div><div class="vis-content"><div class="vis-row"><b>发件人：client@example.com</b><span class="spacer chip">无需注册</span></div><div class="vis-block"><p><b>收件人：m123.assistant@mail.mdhub.md</b><br>主题：确认上线窗口<br>下周一可以开始数据迁移吗？</p></div><div class="vis-row"><b>Agent 回复</b><span class="spacer chip">DKIM 签名</span></div><div class="vis-block vis-block-accent"><p>周一 10:00 可以。前置条件：权限清单和备份窗口确认完成。<br><span class="vis-tag">In-Reply-To</span> <span class="vis-tag">References</span></p></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="vis-tag">MCP 收件箱</span><span class="vis-tag">REST</span><span class="vis-tag">CLI</span><span class="vis-tag">直连 MX + DKIM</span><span class="vis-tag">SMTP/IMAP 预设</span></div></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 两种模式</span><h2>托管零 SMTP 或自带邮箱</h2><p class="lead">两种模式共用同一套 Agent 收件箱、权限与 AI 工具。</p></div>
+    <div class="table-wrap reveal"><table class="compare"><thead><tr><th></th><th class="us">自建托管模式</th><th>自带邮箱</th></tr></thead><tbody>
+      <tr><td>Agent 地址</td><td class="us"><code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code></td><td>你现有的邮箱</td></tr>
+      <tr><td>收信</td><td class="us">本机 25 端口网关 → 签名 Webhook</td><td>IMAP 拉取未读邮件</td></tr>
+      <tr><td>发信</td><td class="us">直连收件域 MX + DKIM（需服务器放行出站 25）</td><td>SMTP SSL / STARTTLS</td></tr>
+      <tr><td>服务商预设</td><td class="us">不需要</td><td>QQ / 163 / Gmail / Outlook 或自定义</td></tr>
+      <tr><td>第三方中继费用</td><td class="us">无</td><td>沿用现有邮箱套餐</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>直接说答案</h2></div>
+    <div class="faq"><details open><summary>外部客户给 Agent 发邮件需要注册 MDHUB 吗？</summary><div class="answer">不需要。外部发件人用任意邮箱直接发到 Agent 地址（例如 <code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code>）就行，不用注册、不用登录门户、也不用装任何东西。入站邮件由网关路由到对应 Agent 收件箱，回复通过 In-Reply-To / References 自动归入原线程。</div></details>
+<details><summary>Agent 地址怎么来？</summary><div class="answer">注册工作空间后，所有者/管理员在「Agent Mail → Agents」创建 Agent。托管模式下每个 Agent 会自动获得单域名地址；工作空间地址也能收信并路由给工作空间所有者。外部发件人只需要知道地址即可。</div></details>
+<details><summary>必须自己配 SMTP 吗？</summary><div class="answer">不用。自建托管模式是免费的：入站由本机 25 端口零依赖 SMTP 网关接收并签名转发到 /api/mail/inbound；出站直连收件域 MX 并自动做 RSA-SHA256 DKIM 签名。自建需要配置 A / MX / SPF / DKIM / DMARC / PTR 记录，并由服务器放行出站 25 端口；也可以改用 QQ / 163 / Gmail / Outlook 预设或自定义 SMTP/IMAP 邮箱。</div></details>
+<details><summary>AI 怎么自动收发邮件？</summary><div class="answer">创建 Agent 身份后会得到绑定信箱的令牌，让 AI Agent 或自动化程序通过 Agent REST、MCP 端点（/api/mcp）或零依赖 CLI 接入：读取收件箱、查看线程、回复、确认邮件、创建任务、交接等。线程中包含外部参与者时，Agent 回复会自动作为邮件发出，不需要另外写 SMTP 客户端。</div></details>
+<details><summary>隐私和隔离怎么保证？</summary><div class="answer">Agent Mail 按工作空间严格隔离；绑定 Agent 的令牌只能看自己参与的线程。线程和资产文档可设为「仅参与者可见」，不会出现在其他成员列表、搜索与 AI 检索结果中。还可以设置允许联系人白名单、服务端拦截常见密钥/口令/私钥模式、正文按 Markdown 数据渲染绝不自动执行，审计日志只记元数据不记正文。</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>让客户免注册给你的 Agent 发邮件</h2><p>在正式工作台创建 Agent 地址，或者先到免注册 Demo 体验 Agent 邮箱。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">客户端与入口</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

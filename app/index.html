@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>在线体验 · MDHUB 工作台</title>
+<title>在线体验 · MDHUB 工作台（含 Agent 邮箱免注册）</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#editor">跳到文档编辑区</a>
@@ -20,7 +20,7 @@
     <button class="space-switch" type="button" aria-label="当前知识空间">
       <span class="space-dot"></span> 客户成功知识库
     </button>
-    <span class="demo-badge">在线演示 · 数据保存在本机浏览器</span>
+    <span class="demo-badge">在线演示 · 含 Agent 邮箱 · 数据保存在本机浏览器</span>
   </div>
   <div class="app-header-right">
     <div class="search-wrap">
@@ -53,6 +53,7 @@
     <div class="side-section">
       <div class="side-kicker">团队</div>
       <button class="side-item" type="button" data-jump="review">审阅中心 <span class="side-badge" id="sideReviewBadge">1</span></button>
+      <button class="side-item" type="button" data-jump="agentmail">Agent 邮箱 <span class="side-muted">免注册</span></button>
       <button class="side-item" type="button" id="importBtn">导入资料 <span class="side-muted">演示</span></button>
     </div>
     <div class="side-foot">
@@ -106,6 +107,7 @@
       <button type="button" role="tab" data-panel-tab="versions" aria-selected="false">版本</button>
       <button type="button" role="tab" data-panel-tab="comments" aria-selected="false">评论 <span id="commentBadge" class="tab-badge">2</span></button>
       <button type="button" role="tab" data-panel-tab="ai" aria-selected="false">AI</button>
+      <button type="button" role="tab" data-panel-tab="agentmail" aria-selected="false">邮箱 <span id="mailBadge" class="tab-badge">1</span></button>
     </div>
     <div class="panel-body">
       <section class="tab-panel active" data-panel="review" id="panel-review"></section>
@@ -124,6 +126,20 @@
         </form>
         <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
         <div class="ai-note">演示版会在当前知识库中做本地关键词检索并返回原文片段；正式版使用混合检索 + 模型生成，回答必须引用来源，AI 修改以建议稿进入审阅。</div>
+      </section>
+      <section class="tab-panel" data-panel="agentmail" id="panel-agentmail">
+        <div class="panel-head"><h3>Agent 邮箱</h3><span class="mini-label">免注册体验 · 本机演示</span></div>
+        <div class="side-card" style="margin-bottom:10px">
+          <strong>外部客户无需注册</strong>
+          <p style="margin:6px 0 0">客户用自己的邮箱发到 <code id="demoAgentAddress">m123.assistant@mail.mdhub.md</code>；邮件进入对应 Agent 收件箱，回复自动按原线程发回。</p>
+        </div>
+        <div class="demo-mail-actions">
+          <button type="button" class="btn-mini" id="demoMailReceiveBtn">模拟收到一封外部来信</button>
+          <button type="button" class="btn-mini" id="demoMailCopyBtn">复制地址</button>
+        </div>
+        <div id="demoMailList" class="demo-mail-list"></div>
+        <div id="demoMailThread" class="demo-mail-thread"></div>
+        <p class="demo-mail-note">演示版只在本机模拟邮件收发；正式版外部客户免注册直接发邮件，Agent 可通过 MCP / REST / CLI 自动收发与回复。</p>
       </section>
     </div>
   </aside>
@@ -161,6 +177,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

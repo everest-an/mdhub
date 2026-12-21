@@ -163,6 +163,53 @@
           audit: [{ time: seedTime - 7 * DAY, author: "林晓", text: "发布正式版本 v1" }],
         }),
       ],
+      agentMail: {
+        address: "m123.assistant@mail.mdhub.md",
+        selectedId: "mail1",
+        threads: [
+          {
+            id: "mail1",
+            fromName: "张先生（外部客户）",
+            fromEmail: "zhang@client-example.com",
+            subject: "确认下周一数据迁移窗口",
+            time: seedTime - 18 * 60000,
+            unread: true,
+            messages: [
+              {
+                role: "external",
+                name: "张先生（外部客户）",
+                email: "zhang@client-example.com",
+                time: seedTime - 18 * 60000,
+                text: "你好，我们下周一上午可以开始数据迁移吗？需要提前准备什么资料？",
+              },
+            ],
+          },
+          {
+            id: "mail2",
+            fromName: "Lisa · Northwind",
+            fromEmail: "lisa@northwind.example",
+            subject: "Re: 培训材料最新版",
+            time: seedTime - 2 * HOUR,
+            unread: false,
+            messages: [
+              {
+                role: "external",
+                name: "Lisa · Northwind",
+                email: "lisa@northwind.example",
+                time: seedTime - 3 * HOUR,
+                text: "能否发一份最新的关键用户培训材料？上次的版本好像少了一页。",
+              },
+              {
+                role: "agent",
+                name: "林晓（Agent）",
+                email: "m123.assistant@mail.mdhub.md",
+                time: seedTime - 2 * HOUR,
+                text: "已把最新版培训材料发给你，重点补充了常见异常处理流程。收到请确认。",
+              },
+            ],
+          },
+        ],
+      },
     };
   }
 
@@ -171,7 +218,10 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s && s.docs && s.docs.length) return s;
+        if (s && s.docs && s.docs.length) {
+          if (!s.agentMail) s.agentMail = seedState().agentMail;
+          return s;
+        }
       }
     } catch (e) {}
     return seedState();
@@ -262,6 +312,12 @@
     const unresolved = currentDoc().comments.filter((c) => !c.resolved).length;
     commentBadge.textContent = String(unresolved);
     commentBadge.style.display = unresolved ? "" : "none";
+    const mailBadge = $("#mailBadge");
+    if (mailBadge && state.agentMail) {
+      const unreadMail = state.agentMail.threads.filter((t) => t.unread).length;
+      mailBadge.textContent = String(unreadMail);
+      mailBadge.style.display = unreadMail ? "" : "none";
+    }
   }
 
   function renderDoc() {
@@ -734,9 +790,123 @@
   );
 
   // -------------------------------------------------------------------------
+  // Agent email demo (no-signup external senders)
+  // -------------------------------------------------------------------------
+  function fmtMailTime(ts) {
+    const diff = Date.now() - ts;
+    if (diff < 60000) return "刚刚";
+    if (diff < 3600000) return Math.round(diff / 60000) + " 分钟前";
+    if (diff < 86400000) return Math.round(diff / 3600000) + " 小时前";
+    return (new Date(ts).getMonth() + 1) + "月" + new Date(ts).getDate() + "日";
+  }
+  const demoMailList = $("#demoMailList");
+  const demoMailThread = $("#demoMailThread");
+  function renderMail() {
+    if (!demoMailList || !demoMailThread || !state.agentMail) return;
+    const mail = state.agentMail;
+    const addrEl = $("#demoAgentAddress");
+    if (addrEl) addrEl.textContent = mail.address;
+    demoMailList.innerHTML = mail.threads
+      .map((t) => {
+        const last = t.messages[t.messages.length - 1];
+        return `<button type="button" class="demo-mail-item${t.id === mail.selectedId ? " active" : ""}${t.unread ? " unread" : ""}" data-mail-id="${esc(t.id)}">
+          <span class="demo-mail-from">${esc(t.fromName)}${t.unread ? '<i class="demo-mail-dot"></i>' : ""}<span class="demo-mail-time">${esc(fmtMailTime(t.time))}</span></span>
+          <span class="demo-mail-subj">${esc(t.subject)}</span>
+          <span class="demo-mail-snippet">${esc(last ? last.text.slice(0, 56) : "")}</span>
+        </button>`;
+      })
+      .join("");
+    $$("[data-mail-id]", demoMailList).forEach((b) =>
+      b.addEventListener("click", () => {
+        const t = mail.threads.find((x) => x.id === b.dataset.mailId);
+        if (!t) return;
+        t.unread = false;
+        mail.selectedId = t.id;
+        saveState();
+        renderMail();
+        updateBadges();
+      })
+    );
+    const cur = mail.threads.find((t) => t.id === mail.selectedId) || mail.threads[0];
+    if (!cur) {
+      demoMailThread.innerHTML = "";
+      return;
+    }
+    demoMailThread.innerHTML = `<div class="demo-mail-thread-head"><strong>${esc(cur.subject)}</strong><span class="mini-label">${esc(cur.fromEmail)} → ${esc(mail.address)}</span></div>
+      ${cur.messages
+        .map(
+          (m) => `<div class="demo-mail-msg${m.role === "agent" ? " agent" : ""}"><div class="demo-mail-meta"><b>${esc(m.name)} · ${esc(m.email || (m.role === "agent" ? mail.address : cur.fromEmail))}</b><span>${esc(fmtMailTime(m.time))}</span></div><p>${esc(m.text)}</p></div>`
+        )
+        .join("")}
+      <form id="demoMailReplyForm" class="comment-form demo-mail-reply">
+        <textarea id="demoMailReply" rows="2" placeholder="以 Agent 身份回复（演示会模拟发送并归入原线程）…"></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn-mini primary" type="submit">发送回复</button></div>
+      </form>`;
+    const form = $("#demoMailReplyForm", demoMailThread);
+    if (form)
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = $("#demoMailReply", demoMailThread);
+        const text = input ? input.value.trim() : "";
+        if (!text) return;
+        cur.messages.push({ role: "agent", name: "林晓（Agent）", email: mail.address, time: Date.now(), text });
+        cur.time = Date.now();
+        cur.unread = false;
+        saveState();
+        renderMail();
+        updateBadges();
+        toast("演示回复已发出：正式版会通过邮件直接回到对方邮箱");
+      });
+  }
+  const demoMailReceiveBtn = $("#demoMailReceiveBtn");
+  if (demoMailReceiveBtn)
+    demoMailReceiveBtn.addEventListener("click", () => {
+      if (!state.agentMail) return;
+      const now = Date.now();
+      const id = "mail" + now;
+      const n = state.agentMail.threads.length + 1;
+      state.agentMail.threads.unshift({
+        id,
+        fromName: "新外部客户 " + n,
+        fromEmail: "client" + n + "@example.com",
+        subject: "免注册来信：想了解合作",
+        time: now,
+        unread: true,
+        messages: [
+          {
+            role: "external",
+            name: "新外部客户 " + n,
+            email: "client" + n + "@example.com",
+            time: now,
+            text: "我在官网看到 Agent 邮箱，不用注册就能直接发邮件联系你们，想确认一下下周是否可以安排演示？",
+          },
+        ],
+      });
+      state.agentMail.selectedId = id;
+      saveState();
+      renderMail();
+      updateBadges();
+      toast("已模拟收到一封外部来信（演示数据保存在本机浏览器）");
+    });
+  const demoMailCopyBtn = $("#demoMailCopyBtn");
+  if (demoMailCopyBtn)
+    demoMailCopyBtn.addEventListener("click", () => {
+      const addr = state.agentMail ? state.agentMail.address : "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(
+          () => toast("Agent 地址已复制"),
+          () => toast("复制失败，请手动复制")
+        );
+      } else {
+        toast("Agent 地址：" + addr);
+      }
+    });
+
+  // -------------------------------------------------------------------------
   // Tabs / panels
   // -------------------------------------------------------------------------
   function switchPanel(name) {
+    if (name === "agentmail") renderMail();
     $$(".panel-tabs button").forEach((b) =>
       b.setAttribute("aria-selected", String(b.dataset.panelTab === name))
     );
@@ -888,6 +1058,7 @@
     state = seedState();
     saveState();
     renderDoc();
+    renderMail();
     switchPanel("review");
     $("#aiAnswer").innerHTML = "";
     toast("演示数据已重置");
@@ -897,6 +1068,11 @@
   // Init
   // -------------------------------------------------------------------------
   renderDoc();
+  renderMail();
+  if (location.hash === "#agent-email" || location.hash === "#mail") switchPanel("agentmail");
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#agent-email" || location.hash === "#mail") switchPanel("agentmail");
+  });
   // prefill AI answer with a welcome card
   $("#aiAnswer").innerHTML =
     '<div class="side-card"><strong>试着问一个与知识库相关的问题</strong><p style="margin:6px 0 0">例如：「交付前要完成哪些确认？」回答会列出原文引用，点击可打开来源文档。</p></div>';

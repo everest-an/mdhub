@@ -37,6 +37,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/product.html"/>
   </url>
   <url>
+    <loc>https://mdhub.md/agent-email.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/agent-email.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html"/>
+  </url>
+  <url>
     <loc>https://mdhub.md/workflow.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>

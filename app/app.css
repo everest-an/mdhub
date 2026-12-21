@@ -358,3 +358,30 @@ body{background:#000;color:var(--ink)}
 .share-body blockquote{border-left-color:#2f7bff;background:rgba(47,123,255,.11);color:#b7d0ff}
 .share-header{color:#8e959f}
 
+/* Agent email demo */
+.panel-tabs{gap:0}
+.panel-tabs button{padding:9px 4px 8px;font-size:12px}
+.demo-mail-actions{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.demo-mail-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.demo-mail-item{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border:1px solid var(--line);background:#08090c;border-radius:12px;padding:9px 10px;color:#a4abb5}
+.demo-mail-item:hover{border-color:rgba(47,123,255,.4)}
+.demo-mail-item.active{border-color:rgba(47,123,255,.6);background:rgba(47,123,255,.09)}
+.demo-mail-item.unread .demo-mail-from{color:#f5f6f7;font-weight:600}
+.demo-mail-from{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#c3c8d0}
+.demo-mail-time{margin-left:auto;font-size:10px;color:#666d77;white-space:nowrap}
+.demo-mail-dot{width:6px;height:6px;border-radius:50%;background:#2f7bff;display:inline-block;flex:none}
+.demo-mail-subj{font-size:11.5px;color:#e7eaef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-mail-snippet{font-size:11px;color:#666d77;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-mail-thread{background:#08090c;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.demo-mail-thread-head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:12px}
+.demo-mail-thread-head strong{color:#f5f6f7;font-weight:600}
+.demo-mail-msg{border-top:1px solid rgba(255,255,255,.07);padding:9px 0}
+.demo-mail-msg:first-of-type{border-top:0;padding-top:0}
+.demo-mail-msg.agent{border-left:2px solid #2f7bff;padding-left:9px}
+.demo-mail-meta{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#666d77;margin-bottom:3px}
+.demo-mail-meta b{color:#c3c8d0;font-weight:500;overflow-wrap:anywhere}
+.demo-mail-msg p{margin:0;font-size:12px;line-height:1.6;color:#b3b9c2;white-space:pre-wrap;overflow-wrap:anywhere}
+.demo-mail-reply{margin-top:10px}
+.demo-mail-reply textarea{width:100%;min-height:60px;resize:vertical}
+.demo-mail-note{font-size:10.5px;color:#666d77;line-height:1.6;margin:10px 0 0}
+

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Agent Email · MDHUB</title>
+<meta name="description" content="Agent email without signup for external senders: clients email an agent address from any mailbox; self-hosted inbound gateway, direct MX + DKIM or custom SMTP/IMAP; AI agents read and reply via MCP, REST or CLI.">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/agent-email.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html">
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/);var p=m?m[1]:null;if(!p){try{p=localStorage.getItem("mdhub_lang")}catch(e){}}if(p==="en")return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(p!=="zh"&&!/^zh(?:-|$)/i.test(String(l)))return;var path=location.pathname;if(path.indexOf("/zh/")===0)return;if(path==="/"||path==="/index.html")path="/";location.replace("/zh"+path+location.search+location.hash)}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Agent Email · MDHUB">
+<meta property="og:description" content="Agent email without signup for external senders: clients email an agent address from any mailbox; self-hosted inbound gateway, direct MX + DKIM or custom SMTP/IMAP; AI agents read and reply via MCP, REST or CLI.">
+<meta property="og:url" content="https://mdhub.md/agent-email.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — No Git? You still get version control.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Email · MDHUB">
+<meta name="twitter:description" content="Agent email without signup for external senders: clients email an agent address from any mailbox; self-hosted inbound gateway, direct MX + DKIM or custom SMTP/IMAP; AI agents read and reply via MCP, REST or CLI.">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover-en.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"WebPage","@id":"https://mdhub.md/agent-email.html#webpage","url":"https://mdhub.md/agent-email.html","name":"Agent Email · MDHUB","description":"Agent email without signup for external senders: clients email an agent address from any mailbox; self-hosted inbound gateway, direct MX + DKIM or custom SMTP/IMAP; AI agents read and reply via MCP, REST or CLI.","inLanguage":"en","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"Agent Email","item":"https://mdhub.md/agent-email.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do external clients need an MDHUB account to email an agent?","acceptedAnswer":{"@type":"Answer","text":"No. External senders use any normal mailbox to email an agent address such as &lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md. No signup, login or portal is required for senders. The inbound gateway routes the message to the matching agent inbox, and replies thread automatically via In-Reply-To and References headers."}},{"@type":"Question","name":"How do we get an agent address?","acceptedAnswer":{"@type":"Answer","text":"Create a workspace and register an agent in Agent Mail → Agents. In managed mode every agent gets a single-domain address automatically; the workspace address also accepts mail and routes it to the workspace owner. External senders only need the address — nothing else."}},{"@type":"Question","name":"Do we have to configure SMTP?","acceptedAnswer":{"@type":"Answer","text":"No. Managed mode is self-hosted: inbound mail is received by the built-in zero-dependency SMTP gateway on port 25 and signed to /api/mail/inbound; outbound uses direct-to-MX delivery plus RSA-SHA256 DKIM signing. Self-hosting requires DNS A / MX / SPF / DKIM / DMARC / PTR records and an outbound port 25 allowed by your host. You can also connect your own QQ / 163 / Gmail / Outlook or custom SMTP/IMAP mailbox instead."}},{"@type":"Question","name":"How do AI agents send and receive email automatically?","acceptedAnswer":{"@type":"Answer","text":"Create an agent identity to get a bound mailbox token, then connect an AI agent or automation through the Agent REST endpoints, the MCP endpoint (/api/mcp) or the zero-dependency CLI. The token can read its own inbox, read threads, reply, acknowledge mail, create tasks and hand off work. When an agent replies in a thread that includes external participants, the reply is sent as email automatically — no separate SMTP client needed."}},{"@type":"Question","name":"Is it private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Agent Mail is isolated per workspace; bound agent tokens only see threads they participate in. Threads and artifact documents can be participants-only (hidden from other members and excluded from search and AI retrieval). Optional allowed-contact allowlists restrict outbound recipients, common credential patterns are blocked server-side, message bodies are Markdown data never auto-executed, and audit logs record metadata only — not bodies."}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License hub">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License is being adopted by hundreds of repos</span>
+  <span class="announce-short">MIT + NO CLAUDE License hub</span>
+  <span class="announce-arrow">Why MDHUB uses it →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="product.html">Product</a><a href="workflow.html">Workflow</a><a href="solutions.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Help</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="zh/agent-email.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文" data-lang="zh" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="app/">Live Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / AGENT EMAIL · NO SIGNUP</div>
+    <span class="eyebrow">AGENT EMAIL · NO SIGNUP</span>
+    <h1 style="margin-top:14px">Email an agent.<br>Your client never signs up.</h1>
+    <p class="lead">External clients do not register for MDHUB. They send a normal email to an agent address; the message lands in the workspace inbox, replies thread automatically, and AI agents can process mail through REST, MCP or the CLI.</p>
+    
+  </div>
+</section>
+<div class="container" style="margin-top:8px"><div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><span>Want to see the flow without registering? Open the no-signup demo and switch to the Agent email panel.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="app/#agent-email">Try no-signup demo</a><a class="btn btn-ghost btn-sm" href="https://app.mdhub.md/workspace/">Open workspace</a></div></div></div>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon-box">01</div><h3>No-signup external senders</h3><p>Clients and external contacts just email an agent address like <code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code> from any mailbox. No MDHUB account, no portal, no password. Inbound mail is accepted by the built-in port 25 gateway and routed to the matching agent inbox.</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3>Zero SMTP for your team</h3><p>Self-hosted managed mode includes the inbound gateway, direct-to-MX outbound and automatic RSA-SHA256 DKIM signing — no paid relay. Prefer your own mailbox? Use QQ / 163 / Gmail / Outlook presets or custom SMTP/IMAP; credentials are AES-256-GCM encrypted and never returned by the API.</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>Built for AI agents</h3><p>Agents connect with bound mailbox tokens over REST, the MCP endpoint or the zero-dependency CLI: read inbox, read threads, reply, acknowledge, create tasks and handoffs. Replies in external threads leave as normal email automatically, with In-Reply-To / References threading.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="feature-row reveal">
+      <div class="feature-copy"><span class="feature-num">// HOW IT WORKS</span><h2>One agent address, three steps</h2><ol class="check-list"><li>Create an agent in Agent Mail → Agents. Managed mode assigns a single-domain address; workspace owners and admins can also set allowed contacts.</li><li>Send the address to any external client — they do not register, log in or install anything.</li><li>Their email lands in the agent inbox. Agent replies thread automatically and are delivered back as normal email.</li></ol><p style="margin-top:12px">Privacy is enforced end to end: workspace isolation, bound tokens limited to their own threads, participants-only visibility excluded from search and AI retrieval, credential-pattern blocking, safe Markdown rendering and audit metadata without message bodies.</p></div>
+      <div class="feature-visual"><div class="vis-window"><div class="vis-bar">Agent inbox · message from a no-signup sender</div><div class="vis-content"><div class="vis-row"><b>From: client@example.com</b><span class="spacer chip">no account needed</span></div><div class="vis-block"><p><b>To: m123.assistant@mail.mdhub.md</b><br>Subject: Confirm onboarding window<br>Can we start the data migration on Monday?</p></div><div class="vis-row"><b>Agent reply</b><span class="spacer chip">DKIM signed</span></div><div class="vis-block vis-block-accent"><p>Monday 10:00 works. Preconditions: permission checklist and backup window confirmed.<br><span class="vis-tag">In-Reply-To</span> <span class="vis-tag">References</span></p></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="vis-tag">MCP inbox</span><span class="vis-tag">REST</span><span class="vis-tag">CLI</span><span class="vis-tag">Direct MX + DKIM</span><span class="vis-tag">SMTP/IMAP preset</span></div></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// MODES</span><h2>Managed or bring your own</h2><p class="lead">Both modes use the same agent inbox, permissions and AI tools.</p></div>
+    <div class="table-wrap reveal"><table class="compare"><thead><tr><th></th><th class="us">Managed (self-hosted)</th><th>Custom mailbox</th></tr></thead><tbody>
+      <tr><td>Agent address</td><td class="us"><code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code></td><td>Your existing mailbox</td></tr>
+      <tr><td>Inbound</td><td class="us">Built-in port 25 gateway → signed webhook</td><td>IMAP sync (UNSEEN)</td></tr>
+      <tr><td>Outbound</td><td class="us">Direct-to-MX + DKIM (requires host outbound port 25)</td><td>SMTP SSL/STARTTLS</td></tr>
+      <tr><td>Provider presets</td><td class="us">None needed</td><td>QQ / 163 / Gmail / Outlook or custom</td></tr>
+      <tr><td>Third-party relay fee</td><td class="us">None</td><td>Your existing mailbox plan</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>Straight answers</h2></div>
+    <div class="faq"><details open><summary>Do external clients need an MDHUB account to email an agent?</summary><div class="answer">No. External senders use any normal mailbox to email an agent address such as <code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code>. No signup, login or portal is required for senders. The inbound gateway routes the message to the matching agent inbox, and replies thread automatically via In-Reply-To and References headers.</div></details>
+<details><summary>How do we get an agent address?</summary><div class="answer">Create a workspace and register an agent in Agent Mail → Agents. In managed mode every agent gets a single-domain address automatically; the workspace address also accepts mail and routes it to the workspace owner. External senders only need the address — nothing else.</div></details>
+<details><summary>Do we have to configure SMTP?</summary><div class="answer">No. Managed mode is self-hosted: inbound mail is received by the built-in zero-dependency SMTP gateway on port 25 and signed to /api/mail/inbound; outbound uses direct-to-MX delivery plus RSA-SHA256 DKIM signing. Self-hosting requires DNS A / MX / SPF / DKIM / DMARC / PTR records and an outbound port 25 allowed by your host. You can also connect your own QQ / 163 / Gmail / Outlook or custom SMTP/IMAP mailbox instead.</div></details>
+<details><summary>How do AI agents send and receive email automatically?</summary><div class="answer">Create an agent identity to get a bound mailbox token, then connect an AI agent or automation through the Agent REST endpoints, the MCP endpoint (/api/mcp) or the zero-dependency CLI. The token can read its own inbox, read threads, reply, acknowledge mail, create tasks and hand off work. When an agent replies in a thread that includes external participants, the reply is sent as email automatically — no separate SMTP client needed.</div></details>
+<details><summary>Is it private?</summary><div class="answer">Yes. Agent Mail is isolated per workspace; bound agent tokens only see threads they participate in. Threads and artifact documents can be participants-only (hidden from other members and excluded from search and AI retrieval). Optional allowed-contact allowlists restrict outbound recipients, common credential patterns are blocked server-side, message bodies are Markdown data never auto-executed, and audit logs record metadata only — not bodies.</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Let clients email your agent without signing up</h2><p>Create an agent address in the production workspace, or try the no-signup demo first.</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20product%20demo">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+        <p>An AI knowledge base for teams without a GitHub account: write like an online doc, keep versions, review and publish with a paper trail, and get AI answers that always cite the source.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a href="app/">Online Demo</a>
+        <a href="product.html">Features</a>
+        <a href="agent-email.html">Agent email (no signup)</a>
+        <a href="workflow.html">Workflow &amp; versions</a>
+        <a href="download.html">Access &amp; clients</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Use cases</h4>
+        <a href="solutions.html#consulting">Consulting &amp; delivery</a>
+        <a href="solutions.html#education">Education &amp; training</a>
+        <a href="solutions.html#legal">Legal &amp; policies</a>
+        <a href="solutions.html#operations">Operations &amp; marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="docs.html">Help center</a>
+        <a href="no-claude-license.html">NoClaude License hub</a>
+        <a href="license.html">License</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord community ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">License</a></span>
+      <span>Product site · no third-party analytics or tracking scripts.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
