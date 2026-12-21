@@ -6,12 +6,12 @@ Key facts:
 - Website: https://mdhub.md/
 - Live workspace (free registration): https://app.mdhub.md/workspace/
 - No-signup demo: https://mdhub.md/app/
-- NoClaude License hub: https://mdhub.md/no-claude-license.html
+- NoClaude License hub: https://mdhub.md/no-claude-license.html (Chinese: https://mdhub.md/zh/no-claude-license.html)
 - Contact: e@awareness.market
 - Discord: https://discord.gg/BMjkCKeqnJ
 - GitHub: https://github.com/everest-an/mdhub
 - License: MIT + NO CLAUDE License (MITNC-1.0), canonical text https://github.com/the-shop/mitnc (MDHUB copy only replaces the copyright line)
-- Language: Chinese (zh-CN, default) and English (en, /en/)
+- Languages: English (default, https://mdhub.md/) and Chinese (zh-CN, https://mdhub.md/zh/). Chinese-primary browsers visiting / are redirected to /zh/ automatically; the EN / 中文 toggle stores the visitor's preference.
 - Stack: Node 24 built-in http + node:sqlite, zero external npm dependencies, SQLite WAL, Server-Sent Events (SSE), Docker + Caddy
 
 Core capabilities:
@@ -33,8 +33,8 @@ Limitations:
 - SSO/SAML/SCIM, fine-grained RBAC, protected documents and pre-publish checks are on the roadmap
 - PDF import needs a text layer (scanned PDFs require OCR); legacy .doc/.ppt/.xls must be resaved first
 
-## Chinese pages
-- [首页](https://mdhub.md/)
+## English pages (default)
+- [Home](https://mdhub.md/)
 - [product](https://mdhub.md/product.html)
 - [workflow](https://mdhub.md/workflow.html)
 - [solutions](https://mdhub.md/solutions.html)
@@ -47,22 +47,23 @@ Limitations:
 - [no-claude-license](https://mdhub.md/no-claude-license.html)
 - [license](https://mdhub.md/license.html)
 
-## English pages
-- [Home](https://mdhub.md/en/)
-- [product](https://mdhub.md/en/product.html)
-- [workflow](https://mdhub.md/en/workflow.html)
-- [solutions](https://mdhub.md/en/solutions.html)
-- [pricing](https://mdhub.md/en/pricing.html)
-- [docs](https://mdhub.md/en/docs.html)
-- [download](https://mdhub.md/en/download.html)
-- [about](https://mdhub.md/en/about.html)
-- [privacy](https://mdhub.md/en/privacy.html)
-- [terms](https://mdhub.md/en/terms.html)
-- [no-claude-license](https://mdhub.md/en/no-claude-license.html)
-- [license](https://mdhub.md/en/license.html)
+## Chinese pages (zh-CN)
+- [首页](https://mdhub.md/zh/)
+- [product](https://mdhub.md/zh/product.html)
+- [workflow](https://mdhub.md/zh/workflow.html)
+- [solutions](https://mdhub.md/zh/solutions.html)
+- [pricing](https://mdhub.md/zh/pricing.html)
+- [docs](https://mdhub.md/zh/docs.html)
+- [download](https://mdhub.md/zh/download.html)
+- [about](https://mdhub.md/zh/about.html)
+- [privacy](https://mdhub.md/zh/privacy.html)
+- [terms](https://mdhub.md/zh/terms.html)
+- [no-claude-license](https://mdhub.md/zh/no-claude-license.html)
+- [license](https://mdhub.md/zh/license.html)
 
 ## Optional
 - [Full LLM context](https://mdhub.md/llms-full.txt)
 - [License](https://mdhub.md/LICENSE.txt)
-- [NoClaude License explainer](https://mdhub.md/no-claude-license.html)
+- [NoClaude License explainer (English)](https://mdhub.md/no-claude-license.html)
+- [NoClaude License explainer (Chinese)](https://mdhub.md/zh/no-claude-license.html)
 - [NoClaude badge SVG](https://mdhub.md/assets/nocloud-badge.svg)

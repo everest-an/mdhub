@@ -1,136 +1,117 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>协作与版本 · MDHUB</title>
-<meta name="description" content="不用学 Git 也能用上版本控制：自动版本、命名版本、diff 对比、恢复、审阅单与发布，附概念对照与交互演示。">
+<title>Workflow & Versions · MDHUB</title>
+<meta name="description" content="Version control without learning Git: auto versions, named versions, diff, restore, review requests and publishing, with a concept map and mechanics.">
 <meta name="author" content="MDHUB">
 <meta name="application-name" content="MDHUB">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://mdhub.md/workflow.html">
-<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/workflow.html">
-<link rel="alternate" hreflang="en" href="https://mdhub.md/en/workflow.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/workflow.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/workflow.html">
 <link rel="alternate" hreflang="x-default" href="https://mdhub.md/workflow.html">
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/);var p=m?m[1]:null;if(!p){try{p=localStorage.getItem("mdhub_lang")}catch(e){}}if(p==="en")return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(p!=="zh"&&!/^zh(?:-|$)/i.test(String(l)))return;var path=location.pathname;if(path.indexOf("/zh/")===0)return;if(path==="/"||path==="/index.html")path="/";location.replace("/zh"+path+location.search+location.hash)}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MDHUB">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="协作与版本 · MDHUB">
-<meta property="og:description" content="不用学 Git 也能用上版本控制：自动版本、命名版本、diff 对比、恢复、审阅单与发布，附概念对照与交互演示。">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Workflow & Versions · MDHUB">
+<meta property="og:description" content="Version control without learning Git: auto versions, named versions, diff, restore, review requests and publishing, with a concept map and mechanics.">
 <meta property="og:url" content="https://mdhub.md/workflow.html">
-<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta property="og:image:alt" content="MDHUB — No Git? You still get version control.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="协作与版本 · MDHUB">
-<meta name="twitter:description" content="不用学 Git 也能用上版本控制：自动版本、命名版本、diff 对比、恢复、审阅单与发布，附概念对照与交互演示。">
-<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<meta name="twitter:title" content="Workflow & Versions · MDHUB">
+<meta name="twitter:description" content="Version control without learning Git: auto versions, named versions, diff, restore, review requests and publishing, with a concept map and mechanics.">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover-en.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"WebPage","@id":"https://mdhub.md/workflow.html#webpage","url":"https://mdhub.md/workflow.html","name":"协作与版本 · MDHUB","description":"不用学 Git 也能用上版本控制：自动版本、命名版本、diff 对比、恢复、审阅单与发布，附概念对照与交互演示。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"协作与版本","item":"https://mdhub.md/workflow.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"WebPage","@id":"https://mdhub.md/workflow.html#webpage","url":"https://mdhub.md/workflow.html","name":"Workflow & Versions · MDHUB","description":"Version control without learning Git: auto versions, named versions, diff, restore, review requests and publishing, with a concept map and mechanics.","inLanguage":"en","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-21"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"Workflow & Versions","item":"https://mdhub.md/workflow.html"}]}]}</script>
 
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">跳到主要内容</a>
-<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License hub">
   <span class="announce-tag">TRENDING</span>
-  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
-  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
-  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License is being adopted by hundreds of repos</span>
+  <span class="announce-short">MIT + NO CLAUDE License hub</span>
+  <span class="announce-arrow">Why MDHUB uses it →</span>
 </a>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
-    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html" aria-current="page">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="docs.html">帮助中心</a></nav>
+    <a class="brand" href="index.html" aria-label="MDHUB home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="product.html">Product</a><a href="workflow.html" aria-current="page">Workflow</a><a href="solutions.html">Use cases</a><a href="pricing.html">Pricing</a><a href="docs.html">Help</a></nav>
     <div class="nav-actions">
-      <a class="lang-switch" href="en/workflow.html" hreflang="en" lang="en" title="Switch to English">EN</a>
+      <a class="lang-switch" href="zh/workflow.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文" data-lang="zh" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
       <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a class="btn btn-ghost btn-sm" href="app/">在线 Demo</a>
-      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/">注册 / 登录</a>
-      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+      <a class="btn btn-ghost btn-sm" href="app/">Live Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 <main id="main">
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / 协作与版本</div>
-    <span class="eyebrow">协作与版本</span>
-    <h1 style="margin-top:14px">不用学 Git，也能用上版本控制的好东西</h1>
-    <p class="lead">开发者用 commit、pull request、merge 管理代码；MDHUB 把同样的机制翻译成业务团队的词：自动版本、审阅单、发布、恢复。<br>概念还在，命令行拿掉。</p>
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / WORKFLOW &amp; VERSIONS</div>
+    <span class="eyebrow">WORKFLOW &amp; VERSIONS</span>
+    <h1 style="margin-top:14px">Use version control without learning Git</h1>
+    <p class="lead">Developers manage code with commits, pull requests and merges. MDHUB translates the same mechanics into business language: auto versions, review requests, publishing and restore. The concepts stay; the command line goes.</p>
     
   </div>
 </section>
 <section class="section" style="padding-top:24px">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">// 概念对照</span><h2>底层是一回事，只是说人话</h2><p class="lead">懂 GitHub 的人一眼能看懂；没听过 GitHub 的同事也不用培训。表里只列真实状态，路线图上的东西会标明。</p></div>
+    <div class="section-head"><span class="eyebrow">// CONCEPT MAP</span><h2>Same mechanics, plain language</h2><p class="lead">GitHub users recognize it instantly; teammates who never heard of GitHub need no training. Only real statuses are listed — roadmap items are marked.</p></div>
     <div class="table-wrap reveal">
       <table class="compare">
-        <thead><tr><th>开发者概念</th><th>MDHUB 叫法</th><th>实际体验</th><th>状态</th></tr></thead>
+        <thead><tr><th>Developer concept</th><th>MDHUB name</th><th>What it feels like</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Repository</td><td>知识空间</td><td>像新建文件夹一样建库，成员与权限按空间隔离</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Commit</td><td>自动版本 / 命名版本</td><td>改动自动留快照，重要节点可以手动命名</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Pull Request</td><td>审阅单</td><td>指定审阅人，通过或要求修改，全部通过才能发布</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Merge</td><td>发布</td><td>审阅通过后发布为正式版本，同时生成发布记录</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Revert</td><td>恢复版本</td><td>回到任意历史版本；恢复本身也生成新版本，可再撤</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Issues</td><td>评论</td><td>文档内评论、标记已解决、重新打开</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Releases</td><td>命名版本 / 里程碑</td><td>比如“2026 Q3 对外版”，可随时回看或恢复</td><td><span class="chip">已实现</span></td></tr>
-          <tr><td>Protected Branch</td><td>受保护文档</td><td>关键文档必须走审阅才能发布，不能直接改正式版</td><td><span class="chip gray">路线图</span></td></tr>
-          <tr><td>Actions / CI</td><td>发布检查</td><td>自动检查坏链、敏感信息、必填字段与过期内容</td><td><span class="chip gray">路线图</span></td></tr>
-          <tr><td>Desktop Sync</td><td>桌面同步客户端</td><td>离线编辑与批量导入导出，联网后自动同步</td><td><span class="chip gray">路线图</span></td></tr>
+          <tr><td>Repository</td><td>Knowledge space</td><td>Create a space like a folder; members and permissions stay isolated</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Commit</td><td>Auto / named version</td><td>Snapshots on edit, manual names for milestones</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Pull Request</td><td>Review request</td><td>Pick reviewers, approve or request changes; publish needs approval</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Merge</td><td>Publish</td><td>Approved docs publish as an official version with a record</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Revert</td><td>Restore version</td><td>Jump back to any version; restore creates a new version, still undoable</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Issues</td><td>Comments</td><td>Inline doc comments, resolve and reopen</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Releases</td><td>Named version</td><td>Like “2026 Q3 public release”, always browsable and restorable</td><td><span class="chip">Shipped</span></td></tr>
+          <tr><td>Protected Branch</td><td>Protected documents</td><td>Key docs must pass review before publishing</td><td><span class="chip gray">Roadmap</span></td></tr>
+          <tr><td>Actions / CI</td><td>Publish checks</td><td>Broken links, sensitive data, required fields and stale content</td><td><span class="chip gray">Roadmap</span></td></tr>
+          <tr><td>Desktop Sync</td><td>Desktop client</td><td>Offline editing and batch import/export with sync</td><td><span class="chip gray">Roadmap</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
-
-<section class="section" style="padding-top:20px">
-  <div class="container">
-    <div class="section-head"><span class="eyebrow">// 版本时间线 Demo</span><h2>点一下，看看 diff 长什么样</h2><p class="lead">左侧选版本，右侧看改动。这是前端演示数据，正式工作台里也是这个逻辑。</p></div>
-    <div class="timeline-demo reveal">
-      <div class="version-list" role="group" aria-label="版本列表">
-        <button class="version-item" type="button" data-version="v1" aria-pressed="false"><strong>版本 v1 · 初稿 <span class="chip gray">已归档</span></strong><span>2 天前 · 林晓 创建</span></button>
-        <button class="version-item" type="button" data-version="v2" aria-pressed="false"><strong>版本 v2 · 运营补充 <span class="chip amber">草稿</span></strong><span>昨天 16:20 · 陈默 编辑</span></button>
-        <button class="version-item" type="button" data-version="v3" aria-pressed="true"><strong>版本 v3 · 审阅修改 <span class="chip coral">审阅中</span></strong><span>今天 10:05 · 周宁 在审阅单中修改</span></button>
-        <button class="version-item" type="button" data-version="v4" aria-pressed="false"><strong>版本 v4 · 正式发布 <span class="chip">已发布</span></strong><span>今天 11:30 · 审阅通过</span></button>
-      </div>
-      <div class="diff-panel" aria-live="polite">
-        <div class="diff-head"><strong data-diff-title>版本 v3 · 审阅修改</strong><span class="chip coral" data-diff-status>审阅中</span></div>
-        <div class="diff-view" data-diff-view></div>
-        <div class="diff-foot"><span class="small muted" data-diff-meta></span><button class="btn btn-primary btn-sm" type="button" data-diff-action>查看审阅单</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section section-ink">
   <div class="container">
-    <div class="section-head center"><span class="eyebrow">// 机制说明</span><h2>几个关键机制，说清楚</h2></div>
+    <div class="section-head center"><span class="eyebrow">// HOW IT WORKS</span><h2>Key mechanics, spelled out</h2></div>
     <div class="grid g3">
-      <article class="card"><h3>自动版本，不靠记性</h3><p>内容变化超过 20 秒会自动留快照；命名版本随时手动打。任意版本能对比、能恢复，恢复动作本身也会生成新版本。</p></article>
-      <article class="card"><h3>审阅单，不是群里喊一声</h3><p>提交审阅时指定审阅人和说明。审阅人通过或要求修改；全部通过后由有编辑权限的人发布为正式版本。</p></article>
-      <article class="card"><h3>实时，但不互相覆盖</h3><p>SSE 推送在线成员、文档、审阅、评论和成员变更。手上有未保存内容时，远程更新不会硬盖，会提示你先处理。</p></article>
-      <article class="card"><h3>AI 回答，必须带证据</h3><p>先检索当前空间内的文档片段，再给出回答和引用。没配模型就走本地抽取式回答；配了 OpenAI 兼容端点就由模型生成，提示词强制引用。</p></article>
-      <article class="card"><h3>权限和分享，收得住</h3><p>成员分五种角色；公开分享是只读 token，可以加访问密码和有效期。AI 建议稿进评论区，最终改不改由人决定。</p></article>
-      <article class="card"><h3>能搬回自己家</h3><p>Node 24 原生 http + node:sqlite，零外部 npm 依赖。带 Dockerfile 与 Compose 配置，数据落在自己的磁盘目录里。</p></article>
+      <article class="card"><h3>Auto versions, no memory needed</h3><p>Snapshots after 20 seconds of changed content; name important milestones manually. Diff and restore any version; restoring generates a new version.</p></article>
+      <article class="card"><h3>Reviews, not chat pings</h3><p>Pick reviewers and add a note. Reviewers approve or request changes; an editor publishes an official version after everyone approves.</p></article>
+      <article class="card"><h3>Realtime without clobbering</h3><p>SSE pushes presence, docs, reviews, comments and member changes. Unsaved local work is protected by optimistic concurrency and a side-by-side conflict dialog.</p></article>
+      <article class="card"><h3>AI answers with evidence</h3><p>Workspace passages are retrieved first, then answered with citations. Local retrieval is the default; an OpenAI-compatible endpoint can generate answers with citation-enforcing prompts.</p></article>
+      <article class="card"><h3>Permissions and sharing</h3><p>Five member roles; public share links are read-only tokens with optional password and expiry, listed and revocable at any time.</p></article>
+      <article class="card"><h3>Take it home</h3><p>Node 24 native http + node:sqlite, zero external npm dependencies. Dockerfile and Compose included; your data lives in your own SQLite directory.</p></article>
     </div>
   </div>
 </section>
 <section class="section-tight">
   <div class="container">
     <div class="cta-band reveal">
-      <div><h2>想摸一摸版本时间线？</h2><p>在线 Demo 里可以直接切版本、看 diff、恢复旧版。正式工作台已上线，注册就能创建团队空间。</p></div>
+      <div><h2>Want to feel the version timeline?</h2><p>The live demo lets you switch versions, inspect diffs and restore old ones. The production workspace is live — register to open your own team space.</p></div>
       <div class="cta-actions">
-        <a class="btn btn-light" href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
-        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20product%20demo">Book a demo</a>
       </div>
     </div>
   </div>
@@ -140,44 +121,43 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
-        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+        <p>An AI knowledge base for teams without a GitHub account: write like an online doc, keep versions, review and publish with a paper trail, and get AI answers that always cite the source.</p>
       </div>
       <div class="footer-col">
-        <h4>产品</h4>
-        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
-        <a href="app/">在线体验 Demo</a>
-        <a href="product.html">功能总览</a>
-        <a href="workflow.html">协作与版本</a>
-        <a href="download.html">客户端与入口</a>
-        <a href="pricing.html">价格与方案</a>
+        <h4>Product</h4>
+        <a href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a href="app/">Online Demo</a>
+        <a href="product.html">Features</a>
+        <a href="workflow.html">Workflow &amp; versions</a>
+        <a href="download.html">Access &amp; clients</a>
+        <a href="pricing.html">Pricing</a>
       </div>
       <div class="footer-col">
-        <h4>适用场景</h4>
-        <a href="solutions.html#consulting">咨询与客户交付</a>
-        <a href="solutions.html#education">教育与培训</a>
-        <a href="solutions.html#legal">法务与制度</a>
-        <a href="solutions.html#operations">运营与市场</a>
+        <h4>Use cases</h4>
+        <a href="solutions.html#consulting">Consulting &amp; delivery</a>
+        <a href="solutions.html#education">Education &amp; training</a>
+        <a href="solutions.html#legal">Legal &amp; policies</a>
+        <a href="solutions.html#operations">Operations &amp; marketing</a>
       </div>
       <div class="footer-col">
-        <h4>资源与公司</h4>
-        <a href="docs.html">帮助中心</a>
-        <a href="about.html">关于 MDHUB</a>
-        <a href="privacy.html">隐私政策</a>
-        <a href="terms.html">服务条款</a>
-        <a href="no-claude-license.html">NoClaude License 专题</a>
-        <a href="license.html">许可 License</a>
-        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <h4>Resources</h4>
+        <a href="docs.html">Help center</a>
+        <a href="no-claude-license.html">NoClaude License hub</a>
+        <a href="license.html">License</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord community ↗</a>
         <a href="mailto:e@awareness.market">e@awareness.market</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
-      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">License</a></span>
+      <span>Product site · no third-party analytics or tracking scripts.</span>
     </div>
   </div>
 </footer>
-<script src="assets/demo.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>

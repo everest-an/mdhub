@@ -8,7 +8,7 @@
 
 给没有 GitHub 账号的团队的 AI 知识库：像在线文档一样写，改动自动留版本，审阅通过才能发布，AI 回答必须给出原文出处。
 
-**Languages:** [中文](https://mdhub.md/) · [English](https://mdhub.md/en/) · [llms.txt](https://mdhub.md/llms.txt) · [llms-full.txt](https://mdhub.md/llms-full.txt)
+**Languages:** [English (default)](https://mdhub.md/) · [中文](https://mdhub.md/zh/) · [llms.txt](https://mdhub.md/llms.txt) · [llms-full.txt](https://mdhub.md/llms-full.txt)
 
 [![Website](https://img.shields.io/badge/website-mdhub.md-2f7bff)](https://mdhub.md/)
 [![Live Workspace](https://img.shields.io/badge/workspace-live%20%2F%20register-1f883d)](https://app.mdhub.md/workspace/)
