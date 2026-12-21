@@ -40,8 +40,10 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 - Explainer with copyable badge and LICENSE snippet: https://mdhub.md/no-claude-license.html; badge: https://mdhub.md/assets/nocloud-badge.svg
 
 ## Pricing snapshot
-- Free plan: register and use at no cost (knowledge spaces, automatic versions, review, local cited AI).
-- Team and Enterprise plans: quote-based; enterprise self-hosting via Docker, SSO/SCIM and advanced RBAC are roadmap items. Contact e@awareness.market.
+- Free plan: $0 — 1 owned knowledge space, 3 members/space, 100 docs/space, 1 Agent/space; core versions/review/AI/Agent Mail included.
+- Trial: every new account gets a 14-day Team trial without a credit card.
+- Team: $299/year per account (not per seat) — up to 10 owned spaces, 10 members/space, 5,000 docs/space, 10 Agents/space; audit CSV, Agent Mail + custom SMTP/IMAP, API/MCP/CLI. Upgrade inside workspace via Stripe Checkout (one USD payment, no auto-renew). FAQ/callout also lists done-for-you onboarding at $199 / ¥1,499 one-time.
+- Enterprise / self-hosted: quote-based via e@awareness.market; enterprise self-hosting via Docker, annual maintenance, SSO/SCIM and advanced RBAC are roadmap items.
 
 ## Known limitations / roadmap
 - No Yjs CRDT character-level co-editing yet (SSE + optimistic conflict handling now).
