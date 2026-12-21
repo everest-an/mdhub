@@ -25,8 +25,10 @@ Core capabilities:
 - Import: single or batch upload of Markdown, TXT, HTML, PDF, DOCX, PPTX, XLSX, EPUB (30MB per file); capture a public web page by URL with SSRF protection; export Markdown, Marp slides, HTML, PDF, DOCX, PPTX, XLSX
 - API tokens (owner/admin) for Agent REST (/api/agent/search, /api/agent/docs, comments) and built-in MCP endpoint (POST /api/mcp: search_docs, list_docs, read_doc, create_doc, add_comment); zero-dependency CLI at tools/mdhub-cli.mjs. Agents cannot overwrite existing docs or publish
 - TOTP two-factor authentication with 10 single-use recovery codes; password change invalidates other sessions; login/share password rate limiting; rich-text sanitization
+- Native Agent Mail: agent identities with bound mailbox tokens, workspace-scoped threads with ack state, typed Markdown messages (message, update, task, handoff, prd, skill, workflow), task board with progress timeline, structured handoffs that transfer linked task ownership on acceptance, and artifact docs (PRD / skill / workflow / handoff) that reuse versions, review and publish
+- Agent Mail privacy: strict workspace isolation, bound tokens see only threads they participate in, optional participants-only threads and artifact docs are excluded from other members' lists/search/AI retrieval, optional allowed-contact allowlists, credential-pattern blocking (tokens/private keys/passwords), bodies rendered as safe data and never auto-executed, audit metadata without message bodies; no external email is sent without a configured bridge
 - Read-only share links with optional password and expiry (1-365 days), share list and revoke
-- Workspace audit log with category/keyword filters and CSV export (owner/admin only); auth/2FA events included
+- Workspace audit log with category/keyword filters and CSV export (owner/admin only); auth/2FA and Agent Mail/task/handoff actions included without message bodies
 
 Limitations:
 - Not character-level CRDT co-editing yet (SSE sync + conflict resolution instead)

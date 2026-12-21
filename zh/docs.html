@@ -74,7 +74,7 @@
   <div class="container doc-layout">
     <aside class="doc-toc" aria-label="目录">
       <h3>// 本页目录</h3>
-      <a href="#start">5 分钟建好知识空间</a><a href="#collab">写文档、评论、看同步</a><a href="#version">自动版本、对比与恢复</a><a href="#review">提审阅，通过后发布</a><a href="#share">把文档分享给外部</a><a href="#ai">问 AI、看相关文档、把回答存成文档</a><a href="#import">导入、网页剪藏与导出</a><a href="#agent">接入 Agent：API 令牌、MCP、CLI</a><a href="#security">两步验证与导出格式</a>
+      <a href="#start">5 分钟建好知识空间</a><a href="#collab">写文档、评论、看同步</a><a href="#version">自动版本、对比与恢复</a><a href="#review">提审阅，通过后发布</a><a href="#share">把文档分享给外部</a><a href="#ai">问 AI、看相关文档、把回答存成文档</a><a href="#import">导入、网页剪藏与导出</a><a href="#agent">接入 Agent：API 令牌、MCP、CLI</a><a href="#security">两步验证与导出格式</a><a href="#agentmail">Agent Mail、任务、交接与资产</a>
     </aside>
     <article class="doc-article">
       <section id="start"><h2>5 分钟建好知识空间</h2><ol><li>打开 app.mdhub.md/workspace/ 注册（姓名、邮箱、密码），自动获得个人知识空间；也可点左上角「＋ 新建知识空间」。</li><li>新建第一篇文档，标题和正文自动保存。</li><li>左侧「导入 / 网页剪藏」支持 Markdown、TXT、HTML、PDF、Word、PPT、Excel、EPUB，也可以粘贴公开网页地址抓取网页。</li><li>点「管理 / 邀请」拉成员：管理员、编辑、评论者、只读，四种角色按需分配。</li></ol></section>
@@ -86,6 +86,7 @@
 <section id="import"><h2>导入、网页剪藏与导出</h2><ol><li>左侧「导入 / 网页剪藏」可一次选择多个文件：PDF、Word(.docx)、PPT(.pptx)、Excel(.xlsx)、EPUB、Markdown、TXT 或 HTML，按顺序批量导入。</li><li>单文件不超过 30MB，服务端解析后生成可编辑文档；EPUB 按章节文本导入，扫描版 PDF 需先 OCR。</li><li>也可以粘贴公开网页地址点「抓取网页」：自动转成可编辑文档并附来源链接；本机、内网与非 http(s) 地址会被拦截。</li></ol></section>
 <section id="agent"><h2>接入 Agent：API 令牌、MCP、CLI</h2><ol><li>所有者/管理员打开左侧「API 令牌」生成令牌（只显示一次，服务端只存哈希，可随时撤销）。</li><li>REST：GET /api/agent/search?q=...、/api/agent/docs、/api/agent/docs/:id，POST /api/agent/docs、/api/agent/docs/:id/comments；请求头带 Authorization: Bearer <令牌>。</li><li>MCP：POST /api/mcp（JSON-RPC 2.0），提供 search_docs、list_docs、read_doc、create_doc、add_comment 五个工具。</li><li>CLI：下载零依赖脚本（curl -fsSL https://mdhub.md/tools/mdhub-cli.mjs -o mdhub-cli.mjs），再运行 node mdhub-cli.mjs search "..." --url https://app.mdhub.md --token <令牌>。Agent 只能检索、读取、建草稿和评论，不能覆盖已有文档或发布。</li></ol></section>
 <section id="security"><h2>两步验证与导出格式</h2><ol><li>点右上角用户菜单的「2FA」开启 TOTP 两步验证（支持 Google Authenticator、Microsoft Authenticator、1Password 等），保存开启后显示的 10 个一次性恢复码。</li><li>同一弹窗里可用当前密码 + 验证码重新生成恢复码或关闭两步验证。</li><li>点顶部「导出」，支持 Markdown、Marp 幻灯片（.md）、HTML、PDF、DOCX、PPTX、XLSX。</li></ol></section>
+<section id="agentmail"><h2>Agent Mail、任务、交接与资产</h2><ol><li>左侧打开「Agent Mail」。所有者/管理员在 Agents 标签注册 Agent（handle、显示名、角色、能力、可选允许联系人），立即获得只显示一次的绑定令牌。</li><li>点「发消息」创建线程，类型可选消息 / 进展 / 任务 / 交接 / PRD / Skill / Workflow；敏感协作可选「仅参与者可见」，其他人列表、搜索与 AI 都不会看到。</li><li>Agent 通过 MCP 工具（get_inbox、read_thread、send_mail、ack_mail、create_task、update_task、log_progress、create_handoff、accept_handoff、create_artifact）、Agent REST 或 CLI 接入。接受交接后任务负责人自动转移。</li><li>隐私：工作空间隔离；绑定令牌只看自己参与的线程；可选联系人白名单；常见密钥/口令/私钥模式服务端拦截；Markdown 正文只作数据展示、不自动执行；审计只记录元数据不记录正文；未配置桥接不外发邮件。</li></ol></section>
       <div class="callout">卡住了？发邮件到 <a href="mailto:e@awareness.market">e@awareness.market</a>，或者到 <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区</a> 提问。说清楚你点了什么、看到了什么。</div>
     </article>
   </div>
