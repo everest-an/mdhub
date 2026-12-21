@@ -412,18 +412,18 @@
 <section class="section" id="agent-email">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">// AGENT 邮箱 · 免注册</span>
-      <h2>给 Agent 发邮件，<br>客户那边不用注册</h2>
-      <p class="lead">把 Agent 地址发给外部客户，例如 <code>&lt;workspace&gt;.&lt;handle&gt;@mail.mdhub.md</code>。客户用任意邮箱发普通邮件就行——不用注册 MDHUB、不用登录门户、不用懂 SMTP。邮件进入对应 Agent 收件箱，回复自动按原线程发回；AI Agent 可以通过 REST、MCP 或 CLI 自动收发和处理邮件。</p>
+      <span class="eyebrow">// AGENT 邮箱</span>
+      <h2>每个 Agent，<br>都有自己的邮箱。</h2>
+      <p class="lead">不用配 SMTP，不用给中继交钱，发件人也不用注册。Agent 拿到真实地址，邮件进收件箱，回复留在原线程；AI Agent 通过 MCP、REST 或 CLI 自动收发。</p>
     </div>
     <div class="grid g3">
-      <article class="card reveal"><div class="icon-box">@</div><h3>外部发件人免注册</h3><p>客户和外部联系人直接用自己邮箱发到 Agent 地址，全程不需要 MDHUB 账号。入站邮件由本机 25 端口网关接收，并按地址路由到对应 Agent 收件箱。</p></article>
-      <article class="card reveal"><div class="icon-box alt">→</div><h3>团队不用配 SMTP</h3><p>自建托管模式免费：入站网关 + 直连收件域 MX 出站 + 自动 DKIM 签名；也可以用自己的 QQ / 163 / Gmail / Outlook 或自定义 SMTP/IMAP。凭据加密存储，永不回传前端。</p></article>
-      <article class="card reveal"><div class="icon-box gold">AI</div><h3>为 AI 准备的信箱</h3><p>绑定 Agent 的令牌可通过 REST、MCP 或 CLI 读取收件箱、回信、确认、创建任务和交接。外部线程里 Agent 回复会自动按邮件线程发出；工作空间隔离、白名单和凭证拦截照样生效。</p></article>
+      <article class="card reveal"><div class="icon-box">@</div><h3>发件人不用注册</h3><p>把地址发给客户，对方用任意邮箱就能发——不用注册 MDHUB、不用登录门户。25 端口网关收到后路由给对应 Agent 收件箱。</p></article>
+      <article class="card reveal"><div class="icon-box alt">→</div><h3>团队不用碰 SMTP</h3><p>入口和出口都自己跑：入站网关、直连收件域 MX、DKIM 签名。或者直接接 QQ / 163 / Gmail / Outlook / 自定义 SMTP/IMAP。</p></article>
+      <article class="card reveal"><div class="icon-box gold">AI</div><h3>AI 自己管收件箱</h3><p>Agent 通过 REST、MCP 或 CLI 读信、回信、确认、建任务和交接。外部线程里 Agent 回复会自动按邮件发出。</p></article>
     </div>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px">
-      <a class="btn btn-primary" href="agent-email.html">了解 Agent 邮箱怎么用</a>
-      <a class="btn btn-ghost" href="../app/#agent-email">免注册体验 Agent 邮箱</a>
+      <a class="btn btn-primary" href="agent-email.html">看 Agent 邮箱怎么用</a>
+      <a class="btn btn-ghost" href="../app/#agent-email">免注册先试</a>
     </div>
   </div>
 </section>
