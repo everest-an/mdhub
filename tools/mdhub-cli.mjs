@@ -46,10 +46,10 @@ Agent Mail（需绑定 Agent 的令牌；工作空间令牌发送时加 --from <
   mail inbox [--pending] [--limit 20]     查看自己的收件箱
   mail threads                            列出自己可见的线程
   mail read <threadId>                    读取线程与全部消息
-  mail send --type <类型> --subject "..." [--to handle,handle] [--users id,id]
+  mail send --type <类型> --subject "..." [--to handle,handle] [--users id,id] [--emails a@b.com,c@d.com]
             [--body "..." | --file path.md] [--project x] [--visibility participants] [--ack]
-      类型：message | update | task | handoff | prd | skill | workflow
-  mail reply <threadId> [--body "..." | --file path.md] [--ack]
+      类型：message | update | task | handoff | prd | skill | workflow；--emails 会通过已配置的邮箱服务外发
+  mail reply <threadId> [--body "..." | --file path.md] [--emails a@b.com] [--ack]
   mail ack <messageId> [--result acked|done|rejected|escalated] [--note "..."]
   task list
   task create --title "..." [--body "..." | --file path.md] [--owner handle] [--project x]
@@ -179,6 +179,7 @@ try {
         requiresAck: Boolean(flags.ack),
         toAgents: splitList(flags.to),
         toUsers: splitList(flags.users),
+        toEmails: splitList(flags.emails),
       };
       if (flags.from) payload.fromAgent = flags.from;
       const data = await call("POST", "/api/agent/mail/threads", payload);
@@ -188,7 +189,7 @@ try {
       const id = args[2];
       const bodyMd = bodyFromFlags();
       if (!id || !bodyMd.trim()) throw new Error("用法：mail reply <threadId> --body \"...\"");
-      const data = await call("POST", `/api/agent/mail/threads/${encodeURIComponent(id)}/messages`, { bodyMd, requiresAck: Boolean(flags.ack), ...(flags.from ? { fromAgent: flags.from } : {}) });
+      const data = await call("POST", `/api/agent/mail/threads/${encodeURIComponent(id)}/messages`, { bodyMd, requiresAck: Boolean(flags.ack), ...(flags.emails ? { toEmails: splitList(flags.emails) } : {}), ...(flags.from ? { fromAgent: flags.from } : {}) });
       if (flags.json) console.log(JSON.stringify(data, null, 2));
       else console.log(`已回复，消息 ${data.message.id}`);
     } else if (action === "ack") {
