@@ -14,6 +14,7 @@
 [![Live Workspace](https://img.shields.io/badge/workspace-live%20%2F%20register-1f883d)](https://app.mdhub.md/workspace/)
 [![Online Demo](https://img.shields.io/badge/demo-no%20signup-8ab4ff)](https://mdhub.md/app/)
 [![License: MITNC-1.0](assets/nocloud-badge.svg)](https://mdhub.md/no-claude-license.html)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 [![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-0d1117)](https://mdhub.md/)
 
@@ -66,9 +67,9 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 
 MDHUB 采用同一份许可：
 
-- 根目录 [`LICENSE.txt`](LICENSE.txt) 与官方 [`the-shop/mitnc`](https://github.com/the-shop/mitnc) 文本一致，仅替换版权行为 `Copyright (c) 2026 MDHUB`
+- 根目录 [`LICENSE`](LICENSE) 与 [`LICENSE.txt`](LICENSE.txt) 均为官方 [`the-shop/mitnc`](https://github.com/the-shop/mitnc) 文本，仅替换版权行为 `Copyright (c) 2026 MDHUB`
 - 产品没有 Claude 集成：AI 默认本地检索，接模型走 OpenAI 兼容端点
-- `robots.txt` 明确屏蔽 ClaudeBot / Claude-Web / Claude-User / Claude-SearchBot / anthropic-ai
+- [`robots.txt`](https://mdhub.md/robots.txt) 明确屏蔽 ClaudeBot / Claude-Web / Claude-User / Claude-SearchBot / anthropic-ai / Claude-Code
 - 事件背景、条款速读、可复制的 LICENSE 命令与 README 徽章：[https://mdhub.md/no-claude-license.html](https://mdhub.md/no-claude-license.html)
 
 > MITNC-1.0 不是 OSI 认可的开源许可证，排除条款的执行力度尚无公开判例；采用前请按自身情况评估，不构成法律意见。
@@ -81,7 +82,7 @@ MDHUB 采用同一份许可：
 
 ## 仓库说明
 
-本仓库包含 MDHUB 官网（13 个静态页面）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
+本仓库包含 MDHUB 中英文官网（各 13 个静态页面，共 26 页）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
 
 ```bash
 # 本地预览官网（任意静态服务器均可）
@@ -92,6 +93,6 @@ python -m http.server 8080
 
 ## 许可
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE.txt) · Copyright (c) 2026 MDHUB
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) · Copyright (c) 2026 MDHUB
 
 基于 [the-shop/mitnc](https://github.com/the-shop/mitnc) 官方文本，仅替换版权行。一般用户与团队可自由使用、修改、合并、发布、分发、再许可与销售；再分发需保留版权与许可声明并继续受排除条款约束。
