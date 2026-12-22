@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>SOP 文档审批流程 · MDHUB</title>
+<meta name="description" content="不用 Git 的 SOP 文档审批流程：起草、指定审阅人、全部通过、发布、操作日志与只读分享。包含 5 分钟设置步骤与常见问题。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/approval-workflow.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/approval-workflow.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/approval-workflow.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/approval-workflow.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="SOP 文档审批流程 · MDHUB">
+<meta property="og:description" content="不用 Git 的 SOP 文档审批流程：起草、指定审阅人、全部通过、发布、操作日志与只读分享。包含 5 分钟设置步骤与常见问题。">
+<meta property="og:url" content="https://mdhub.md/zh/approval-workflow.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SOP 文档审批流程 · MDHUB">
+<meta name="twitter:description" content="不用 Git 的 SOP 文档审批流程：起草、指定审阅人、全部通过、发布、操作日志与只读分享。包含 5 分钟设置步骤与常见问题。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：自建零 SMTP 地址、直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/approval-workflow.html#webpage","url":"https://mdhub.md/zh/approval-workflow.html","name":"SOP 文档审批流程 · MDHUB","description":"不用 Git 的 SOP 文档审批流程：起草、指定审阅人、全部通过、发布、操作日志与只读分享。包含 5 分钟设置步骤与常见问题。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-23"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"SOP 文档审批流程","item":"https://mdhub.md/zh/approval-workflow.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么是文档审批流程？","acceptedAnswer":{"@type":"Answer","text":"文档审批流程是一条固定路径：作者起草文档，提交给指定审阅人，审阅人通过或要求修改，全部必审人通过后才能发布。MDHUB 在工作台里直接实现这条流程，并保留版本历史和操作记录。"}},{"@type":"Question","name":"怎么在 MDHUB 里设置 SOP 审批流程？","acceptedAnswer":{"@type":"Answer","text":"创建或打开 SOP，点右上角「提交审阅」，选择一名或多名审阅人并填写说明；等待全部审阅人通过后点「通过并发布」。下次修订时继续编辑文档并重新提交审阅；旧版本始终保留在版本历史中。"}},{"@type":"Question","name":"做审批流程需要会 Git 或 GitHub 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。MDHUB 把审阅和版本机制做成浏览器按钮：作者、审阅人、发布人都不需要看分支、commit、哈希或命令行。版本快照、逐行 diff、恢复和审阅状态都在工作台界面里。"}},{"@type":"Question","name":"谁可以审阅和发布文档？","acceptedAnswer":{"@type":"Answer","text":"工作空间所有者和管理员管理成员与角色（管理员、编辑、评论者、只读）。提交审阅时作者选择审阅人；全部审阅人通过才算通过。评论者和只读角色不能编辑文档，发布操作按工作台角色权限执行。"}},{"@type":"Question","name":"审阅人要求修改怎么办？","acceptedAnswer":{"@type":"Answer","text":"审阅单会标记为要求修改，作者继续编辑文档。文档保留自动版本和命名版本，作者可以对比版本、恢复旧状态，然后重新提交审阅；全部审阅人通过后才能发布。"}},{"@type":"Question","name":"有没有记录谁批准了哪个版本？","acceptedAnswer":{"@type":"Answer","text":"有。每个版本保存版本号、标签和作者；关键操作会写入操作日志（所有者/管理员可按分类、关键词筛选并导出 CSV）。审阅人的通过或要求修改状态保存在审阅单记录中。"}},{"@type":"Question","name":"已发布的 SOP 可以只读分享给客户吗？","acceptedAnswer":{"@type":"Answer","text":"可以。生成只读分享链接，可选访问密码和 1–365 天有效期；外部读者不需要登录 MDHUB，密码错误次数过多会限流，链接可随时撤销。"}},{"@type":"Question","name":"AI 回答可以使用已批准的 SOP 吗？","acceptedAnswer":{"@type":"Answer","text":"MDHUB 的 AI 会检索当前空间文档并返回带原文引用的抽取式回答，默认本地混合检索不配 API Key 也能用；可选接兼容 OpenAI 的模型端点生成回答文字。AI 不能编辑或发布文档：建议稿只进评论区由人确认。"}},{"@type":"Question","name":"审批过程能留下什么审计依据？","acceptedAnswer":{"@type":"Answer","text":"每篇文档都有版本时间线（快照与命名版本），审阅单记录审阅人决定，操作日志记录关键动作（所有者/管理员可筛选并导出 CSV）。是否满足你所在行业的合规要求需自行核对；MDHUB 不是合规认证产品。"}},{"@type":"Question","name":"MDHUB 的审批流程有哪些限制？","acceptedAnswer":{"@type":"Answer","text":"目前不支持多级条件审批链、电子签名、发布前链接/敏感信息检查，这些尚未实现。SSO/SAML/OIDC、SCIM 和细粒度 RBAC 在路线图中。流程刻意保持简单：作者 → 指定审阅人 → 全部通过 → 发布。"}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../approval-workflow.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / 文档审批流程</div>
+    <span class="eyebrow">文档审批流程</span>
+    <h1 style="margin-top:14px">不用 Git 的 SOP 审阅发布流程</h1>
+    <p class="lead">起草 → 指定审阅人 → 全部通过 → 发布。MDHUB 给业务团队一条明确的审批关卡，同时提供自动版本、恢复、操作日志和带引用 AI 回答，不用学分支和 Pull Request。最后更新：2026-12-23。</p>
+    
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g4" style="gap:12px">
+      <article class="card"><span class="eyebrow">第 1 步</span><h3 style="margin-top:10px">起草</h3><p class="small muted">浏览器里直接写；每次改动自动保存并留下自动版本。</p></article>
+      <article class="card"><span class="eyebrow">第 2 步</span><h3 style="margin-top:10px">提交审阅</h3><p class="small muted">选择指定审阅人，写清楚需要检查什么。</p></article>
+      <article class="card"><span class="eyebrow">第 3 步</span><h3 style="margin-top:10px">全部通过</h3><p class="small muted">审阅人通过或要求修改；全部通过后才能发布。</p></article>
+      <article class="card"><span class="eyebrow">第 4 步</span><h3 style="margin-top:10px">发布与分享</h3><p class="small muted">发布正式版本，生成只读链接，保留操作记录。</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// 流程</span><h2>每个阶段发生什么</h2></div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>阶段</th><th>谁操作</th><th>发生什么</th><th class="us">MDHUB 记录什么</th></tr></thead>
+      <tbody>
+        <tr><td>起草</td><td>作者（所有者 / 管理员 / 编辑）</td><td>编写或修改 SOP，自动保存保持最新</td><td class="us">内容变化 >20 秒自动快照；可手动保存命名版本</td></tr>
+        <tr><td>提交审阅</td><td>作者</td><td>选择一名或多名审阅人并填写审阅说明</td><td class="us">审阅单包含审阅人列表与待处理状态</td></tr>
+        <tr><td>审阅</td><td>指定审阅人</td><td>检查文档后通过或要求修改</td><td class="us">每个审阅人的状态（待处理 / 已通过 / 要求修改）</td></tr>
+        <tr><td>发布</td><td>作者或被授权角色</td><td>全部审阅人通过后才可发布</td><td class="us">文档历史中生成正式发布版本</td></tr>
+        <tr><td>分享 / 审计</td><td>所有者 / 管理员</td><td>分享只读链接或查看操作日志</td><td class="us">密码/有效期只读链接可撤销；操作日志支持 CSV 导出</td></tr>
+        <tr><td>修订</td><td>作者</td><td>继续编辑文档并重新提交审阅</td><td class="us">旧版本保留；恢复会生成新的可撤销版本</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:12px">角色：所有者、管理员、编辑、评论者、只读。流程刻意保持简单；目前没有内置多级条件审批和电子签名。</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="grid g2">
+      <article class="card reveal"><h3>5 分钟搭好 SOP 审批流程</h3><ol style="padding-left:20px;line-height:1.9"><li>在 <a href="https://app.mdhub.md/workspace/?mode=register">app.mdhub.md/workspace/?mode=register</a> 注册免费工作空间。</li><li>从 PDF、Word、Markdown、HTML 或公开网页导入 SOP，也可以直接新建文档。</li><li>按角色邀请作者、审阅人和读者。</li><li>点「提交审阅」，选择审阅人并写说明。</li><li>全部通过后点「通过并发布」；需要时生成只读分享链接。</li></ol></article>
+      <article class="card reveal"><h3>为什么比 Git 或群里口头确认更省事</h3><ul class="check-list" style="margin-top:14px"><li>不用学分支、PR 或命令行。</li><li>审批有明确状态，不是群里一句“看过了”。</li><li>自动版本与命名版本，支持逐行 diff 与恢复。</li><li>操作日志记录谁做了什么，Agent Mail 正文不写入审计。</li><li>客户只读链接支持密码、有效期和随时撤销。</li><li>AI 回答必须引用空间原文，且不会替你发布。</li></ul></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>审批流程常见问题，直接回答</h2></div>
+    <div class="faq">
+      <details open><summary>什么是文档审批流程？</summary><div class="answer">文档审批流程是一条固定路径：作者起草文档，提交给指定审阅人，审阅人通过或要求修改，全部必审人通过后才能发布。MDHUB 在工作台里直接实现这条流程，并保留版本历史和操作记录。</div></details>
+<details><summary>怎么在 MDHUB 里设置 SOP 审批流程？</summary><div class="answer">创建或打开 SOP，点右上角「提交审阅」，选择一名或多名审阅人并填写说明；等待全部审阅人通过后点「通过并发布」。下次修订时继续编辑文档并重新提交审阅；旧版本始终保留在版本历史中。</div></details>
+<details><summary>做审批流程需要会 Git 或 GitHub 吗？</summary><div class="answer">不需要。MDHUB 把审阅和版本机制做成浏览器按钮：作者、审阅人、发布人都不需要看分支、commit、哈希或命令行。版本快照、逐行 diff、恢复和审阅状态都在工作台界面里。</div></details>
+<details><summary>谁可以审阅和发布文档？</summary><div class="answer">工作空间所有者和管理员管理成员与角色（管理员、编辑、评论者、只读）。提交审阅时作者选择审阅人；全部审阅人通过才算通过。评论者和只读角色不能编辑文档，发布操作按工作台角色权限执行。</div></details>
+<details><summary>审阅人要求修改怎么办？</summary><div class="answer">审阅单会标记为要求修改，作者继续编辑文档。文档保留自动版本和命名版本，作者可以对比版本、恢复旧状态，然后重新提交审阅；全部审阅人通过后才能发布。</div></details>
+<details><summary>有没有记录谁批准了哪个版本？</summary><div class="answer">有。每个版本保存版本号、标签和作者；关键操作会写入操作日志（所有者/管理员可按分类、关键词筛选并导出 CSV）。审阅人的通过或要求修改状态保存在审阅单记录中。</div></details>
+<details><summary>已发布的 SOP 可以只读分享给客户吗？</summary><div class="answer">可以。生成只读分享链接，可选访问密码和 1–365 天有效期；外部读者不需要登录 MDHUB，密码错误次数过多会限流，链接可随时撤销。</div></details>
+<details><summary>AI 回答可以使用已批准的 SOP 吗？</summary><div class="answer">MDHUB 的 AI 会检索当前空间文档并返回带原文引用的抽取式回答，默认本地混合检索不配 API Key 也能用；可选接兼容 OpenAI 的模型端点生成回答文字。AI 不能编辑或发布文档：建议稿只进评论区由人确认。</div></details>
+<details><summary>审批过程能留下什么审计依据？</summary><div class="answer">每篇文档都有版本时间线（快照与命名版本），审阅单记录审阅人决定，操作日志记录关键动作（所有者/管理员可筛选并导出 CSV）。是否满足你所在行业的合规要求需自行核对；MDHUB 不是合规认证产品。</div></details>
+<details><summary>MDHUB 的审批流程有哪些限制？</summary><div class="answer">目前不支持多级条件审批链、电子签名、发布前链接/敏感信息检查，这些尚未实现。SSO/SAML/OIDC、SCIM 和细粒度 RBAC 在路线图中。流程刻意保持简单：作者 → 指定审阅人 → 全部通过 → 发布。</div></details>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>拿你们自己的 SOP 试一下审批流程</h2><p>免费注册并开启 14 天团队试用，不用信用卡；也可以先看和 Google Docs / Notion / Confluence 的对比。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>

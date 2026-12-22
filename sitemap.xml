@@ -145,6 +145,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare.html"/>
   </url>
   <url>
+    <loc>https://mdhub.md/approval-workflow.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/approval-workflow.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/approval-workflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/approval-workflow.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/approval-workflow.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/approval-workflow.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/approval-workflow.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/approval-workflow.html"/>
+  </url>
+  <url>
     <loc>https://mdhub.md/docs.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
