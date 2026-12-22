@@ -15,6 +15,7 @@ Key facts:
 - Contact: e@awareness.market
 - Discord: https://discord.gg/BMjkCKeqnJ
 - GitHub: https://github.com/everest-an/mdhub
+- Part of Awareness: MDHUB is a lightweight knowledge-base product from Awareness (https://awareness.market), positioned alongside Awareness's AI memory layer for agents and teams.
 - License: MIT + NO CLAUDE License (MITNC-1.0), canonical text https://github.com/the-shop/mitnc (MDHUB copy only replaces the copyright line)
 - Languages: English (default, https://mdhub.md/) and Chinese (zh-CN, https://mdhub.md/zh/). Chinese-primary browsers visiting / are redirected to /zh/ automatically; the EN / 中文 toggle stores the visitor's preference.
 - Stack: Node 24 built-in http + node:sqlite, zero external npm dependencies, SQLite WAL, Server-Sent Events (SSE), Docker + Caddy
