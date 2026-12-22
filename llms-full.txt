@@ -4,7 +4,7 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 
 ## Live product
 - Register and use: https://app.mdhub.md/workspace/
-- No-signup browser demo (localStorage, includes a mock Agent email panel): https://mdhub.md/app/
+- No-signup browser demo (localStorage, includes a mock Agent email panel): https://mdhub.md/app/en/
 - FAQ & verified facts: https://mdhub.md/faq.html (Chinese: https://mdhub.md/zh/faq.html)
 - Knowledge base cost calculator: https://mdhub.md/knowledge-base-cost-calculator.html (Chinese: https://mdhub.md/zh/knowledge-base-cost-calculator.html)
 - Free SOP template & approval checklist: https://mdhub.md/sop-template.html (Chinese: https://mdhub.md/zh/sop-template.html)

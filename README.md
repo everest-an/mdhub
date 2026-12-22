@@ -12,13 +12,13 @@
 
 [![Website](https://img.shields.io/badge/website-mdhub.md-2f7bff)](https://mdhub.md/)
 [![Live Workspace](https://img.shields.io/badge/workspace-live%20%2F%20register-1f883d)](https://app.mdhub.md/workspace/)
-[![Online Demo](https://img.shields.io/badge/demo-no%20signup-8ab4ff)](https://mdhub.md/app/)
+[![Online Demo](https://img.shields.io/badge/demo-no%20signup-8ab4ff)](https://mdhub.md/app/en/)
 [![License: MITNC-1.0](assets/nocloud-badge.svg)](https://mdhub.md/no-claude-license.html)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 [![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-0d1117)](https://mdhub.md/)
 
-**[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[在线 Demo](https://mdhub.md/app/)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
+**[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[English Demo](https://mdhub.md/app/en/)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
 
 **[Cost calculator](https://mdhub.md/knowledge-base-cost-calculator.html)** · **[Free SOP template](https://mdhub.md/sop-template.html)** · **[Compare 7 tools](https://mdhub.md/compare.html)** · **[Agent email](https://mdhub.md/agent-email.html)**
 
@@ -26,7 +26,7 @@
 
 MDHUB is an AI knowledge base for business teams without GitHub: write like an online doc, keep automatic versions, review before publishing, get AI answers with citations, and give each AI agent a real email address. **Free plan · Team $299/year per account, not per seat · 14-day trial · Docker self-hosting by quote.**
 
-**Public repo scope:** this repository contains the static website (EN / zh-CN), the browser demo, brand assets and the zero-dependency CLI at `tools/mdhub-cli.mjs`. The production server application source is not included. The workspace and demo UI are currently Chinese-first; English pages explain every feature.
+**Public repo scope:** this repository contains the static website (EN / zh-CN), the browser demo, brand assets and the zero-dependency CLI at `tools/mdhub-cli.mjs`. The production server application source is not included. The workspace UI is currently Chinese-first; the browser demo is available in English (/app/en/) and Chinese (/app/zh/). English pages explain every feature.
 
 </div>
 
@@ -61,7 +61,7 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 |---|---|
 | 正式工作台（直接打开注册） | https://app.mdhub.md/workspace/?mode=register |
 | 官网 | https://mdhub.md/ |
-| 免注册在线 Demo | https://mdhub.md/app/ |
+| 免注册在线 Demo（自动选择语言） | https://mdhub.md/app/ · English: https://mdhub.md/app/en/ · 中文: https://mdhub.md/app/zh/ |
 | 健康检查 | https://app.mdhub.md/api/health |
 
 注册流程：打开工作台 → 填姓名、邮箱、密码（≥ 8 位）→ 自动创建个人知识空间与欢迎文档 → 直接在右侧打开 AI 面板或左侧导入文件。
@@ -105,7 +105,7 @@ MDHUB 采用同一份许可：
 
 ## 仓库说明
 
-本仓库包含 MDHUB 中英文官网（各 40 个公开静态页面，共 80 个可索引 URL，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）、免费工具（知识库成本计算器、SOP 模板与审批清单下载）、7 款竞品的对比/替代/迁移页（共 42 页）以及完整品牌资产和零依赖 CLI（`tools/mdhub-cli.mjs`）。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；生产服务端应用源码不在本仓库中。工作台与 Demo 界面目前为中文优先。
+本仓库包含 MDHUB 中英文官网（各 40 个公开静态页面，共 80 个可索引 URL，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）、免费工具（知识库成本计算器、SOP 模板与审批清单下载）、7 款竞品的对比/替代/迁移页（共 42 页）以及完整品牌资产和零依赖 CLI（`tools/mdhub-cli.mjs`）。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；生产服务端应用源码不在本仓库中。工作台界面目前为中文优先；免注册 Demo 已提供英文（/app/en/）与中文（/app/zh/）两个版本，/app/ 会按语言自动跳转。
 
 ## ChatGPT / GEO（生成式引擎优化）
 
