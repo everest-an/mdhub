@@ -6,6 +6,7 @@ MDHUB (https://mdhub.md/) is a web-based AI knowledge base for business teams wi
 - Register and use: https://app.mdhub.md/workspace/
 - No-signup browser demo (localStorage, includes a mock Agent email panel): https://mdhub.md/app/
 - FAQ & verified facts: https://mdhub.md/faq.html (Chinese: https://mdhub.md/zh/faq.html)
+- Comparison (vs Google Docs, Notion, Confluence, Git): https://mdhub.md/compare.html (Chinese: https://mdhub.md/zh/compare.html)
 - Health check: https://app.mdhub.md/api/health
 - Languages: English (default, https://mdhub.md/), Chinese (zh-CN, https://mdhub.md/zh/). Chinese-primary browsers visiting / are redirected to /zh/ automatically; the EN / 中文 toggle stores the visitor's preference.
 - Registration: name + email + password (8+ characters). A personal knowledge space and welcome document are created automatically. Production database starts clean without demo accounts.

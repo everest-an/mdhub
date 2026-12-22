@@ -97,13 +97,13 @@ MDHUB 采用同一份许可：
 
 ## 仓库说明
 
-本仓库包含 MDHUB 中英文官网（各 14 个静态页面，共 28 页）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
+本仓库包含 MDHUB 中英文官网（各 15 个公开静态页面，共 30 页，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
 
 ## ChatGPT / GEO（生成式引擎优化）
 
 - **可抓取**：`robots.txt` 允许 `OAI-SearchBot`、`ChatGPT-User` 等 ChatGPT 搜索爬虫，以及 `GPTBot`（可按需改为 Disallow）；按 MITNC-1.0 屏蔽 Claude 系列爬虫。重要价格、配额、格式、限制与技术事实都写在 HTML 文本/表格里，不依赖图片或 PDF。
 - **结构化数据**：全站 JSON-LD 包含 `Organization`、`WebSite`、`SoftwareApplication`、`Product`、`WebPage`、`BreadcrumbList`；价格页、FAQ 页、Agent 邮箱页与 NoClaude 专题带 `FAQPage`。
-- **可引用内容**：[FAQ 与可核验事实](https://mdhub.md/faq.html)（中文：[常见问题与可核验事实](https://mdhub.md/zh/faq.html)）集中列出价格、免费/试用/团队版配额、支持格式、AI 行为、私有化、安全、已知限制与示例落地方案；`llms.txt` / `llms-full.txt` 提供 AI 友好的事实索引。
+- **可引用内容**：[FAQ 与可核验事实](https://mdhub.md/faq.html)（中文：[常见问题与可核验事实](https://mdhub.md/zh/faq.html)）集中列出价格、免费/试用/团队版配额、支持格式、AI 行为、私有化、安全、已知限制与示例落地方案；[方案对比](https://mdhub.md/compare.html)（中文：[方案对比](https://mdhub.md/zh/compare.html)）直接回答与 Google Docs / Notion / Confluence / Git 文档的差异；`llms.txt` / `llms-full.txt` 提供 AI 友好的事实索引。
 - **归因**：`assets/geo.js` 以第一方方式在浏览器会话中记录 `utm_source=chatgpt.com` 等 UTM 与来源域名，并把归因参数带给工作台注册；注册接口写入 `signup_attribution` 表（不设第三方追踪 Cookie）。`assets/geo.js` 内预留了可选的 GA4 衡量 ID。
 - **校准**：`tools/geo/chatgpt-geo-playbook.md` 提供英文/中文买家提问测试矩阵与每周校准流程；`npm run geo:check` 自动检查 robots、结构化数据、HTML 事实表与 llms 文件。
 

@@ -7,6 +7,7 @@ Key facts:
 - Live workspace (free registration): https://app.mdhub.md/workspace/ (direct signup form: https://app.mdhub.md/workspace/?mode=register)
 - Pricing: Free plan $0 (1 owned space, 3 members/space, 100 docs/space, 1 Agent/space); every new account starts with a 14-day Team trial without a credit card; Team is $299/year per account (not per seat): up to 10 owned spaces, 10 members/space, 5,000 docs/space, 10 Agents/space; upgrade inside the workspace via Stripe Checkout (one USD payment, no auto-renew); after trial expiry without upgrade the account falls back to Free limits. Done-for-you onboarding starts at $199 one-time (or ¥1,499); Enterprise/self-hosted is quote-based via e@awareness.market. Details: https://mdhub.md/pricing.html (Chinese: https://mdhub.md/zh/pricing.html)
 - FAQ & verified facts: https://mdhub.md/faq.html (Chinese: https://mdhub.md/zh/faq.html)
+- Comparison (vs Google Docs, Notion, Confluence, Git): https://mdhub.md/compare.html (Chinese: https://mdhub.md/zh/compare.html)
 - No-signup demo (includes a mock Agent email panel): https://mdhub.md/app/
 - Agent email (no-signup external senders): https://mdhub.md/agent-email.html (Chinese: https://mdhub.md/zh/agent-email.html)
 - NoClaude License hub: https://mdhub.md/no-claude-license.html (Chinese: https://mdhub.md/zh/no-claude-license.html)
@@ -18,13 +19,13 @@ Key facts:
 - Stack: Node 24 built-in http + node:sqlite, zero external npm dependencies, SQLite WAL, Server-Sent Events (SSE), Docker + Caddy
 - Agent email (no-signup external senders): external clients send normal email from any mailbox to <workspace>.<handle>@mail.mdhub.md — no MDHUB account or portal required. Self-hosted managed zero-SMTP addresses use the inbound port 25 gateway + direct MX outbound with DKIM (free), or connect customer SMTP/IMAP with QQ/163/Gmail/Outlook presets; AES-256-GCM encrypted credentials; inbound webhook or IMAP sync. AI agents read/reply via REST, MCP or CLI.
 
-Quick answers (verified 2026-12-22):
+Quick answers (verified 2026-12-23):
 - What is MDHUB? A web-based AI knowledge base for business teams without Git/GitHub: online-doc editing, automatic versions, review-and-publish approval, cited AI Q&A, Agent Mail, and real agent email addresses.
 - Who is it for? Consulting/delivery, education/training, legal/policy, operations/marketing, sales/presales and small teams. Not aimed at engineering teams needing code-level Git branches or teams requiring character-level real-time co-editing today.
 - AI behavior: default local hybrid retrieval produces extractive answers with citations and needs no API key; optional OpenAI-compatible endpoint; AI never edits or publishes official docs and drafts go to comments.
 - Self-hosting: Node.js 24 + built-in node:sqlite, zero external npm dependencies, Dockerfile and docker-compose.yml included; data and imports stay on your disk.
 - Known limitations: no CRDT character-level co-editing yet; no forgot-password email reset or email verification yet; SSO/SAML/OIDC, SCIM, fine-grained RBAC, protected documents, pre-publish checks and a desktop sync client are roadmap; scanned PDFs need OCR and legacy .doc/.ppt/.xls must be resaved.
-- Verification: 210 automated smoke checks (with live web capture + signed inbound webhook) and 36 billing checks pass as of 2026-12-22.
+- Verification: 210 automated smoke checks (with live web capture + signed inbound webhook) and 36 billing checks pass as of 2026-12-23.
 
 Core capabilities:
 - Knowledge spaces, multi-tenant isolation, roles: owner, admin, editor, commenter, viewer
@@ -57,6 +58,7 @@ Limitations:
 - [solutions](https://mdhub.md/solutions.html)
 - [pricing](https://mdhub.md/pricing.html)
 - [faq](https://mdhub.md/faq.html)
+- [compare](https://mdhub.md/compare.html)
 - [docs](https://mdhub.md/docs.html)
 - [download](https://mdhub.md/download.html)
 - [about](https://mdhub.md/about.html)
@@ -73,6 +75,7 @@ Limitations:
 - [solutions](https://mdhub.md/zh/solutions.html)
 - [pricing](https://mdhub.md/zh/pricing.html)
 - [faq](https://mdhub.md/zh/faq.html)
+- [compare](https://mdhub.md/zh/compare.html)
 - [docs](https://mdhub.md/zh/docs.html)
 - [download](https://mdhub.md/zh/download.html)
 - [about](https://mdhub.md/zh/about.html)
