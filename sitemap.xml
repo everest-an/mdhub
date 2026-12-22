@@ -397,6 +397,204 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-document360.html"/>
   </url>
   <url>
+    <loc>https://mdhub.md/compare-slite.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-slite.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-slite.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-slite.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/slite-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/slite-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/slite-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/slite-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/slite-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/slite-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/slite-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/slite-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-slite.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-slite.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-slite.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-slite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-slite.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/compare-outline.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-outline.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-outline.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-outline.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/outline-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/outline-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/outline-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/outline-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/outline-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/outline-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/outline-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/outline-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-outline.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-outline.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-outline.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-outline.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/compare-gitbook.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-gitbook.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-gitbook.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-gitbook.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/gitbook-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/gitbook-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/gitbook-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/gitbook-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/gitbook-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/gitbook-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/gitbook-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/gitbook-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-gitbook.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-gitbook.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-gitbook.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-gitbook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-gitbook.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/knowledge-base-cost-calculator.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/knowledge-base-cost-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/knowledge-base-cost-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/knowledge-base-cost-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/knowledge-base-cost-calculator.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/knowledge-base-cost-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/knowledge-base-cost-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/knowledge-base-cost-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/sop-template.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/sop-template.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/sop-template.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/sop-template.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/sop-template.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/sop-template.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/sop-template.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/sop-template.html"/>
+  </url>
+  <url>
     <loc>https://mdhub.md/docs.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>

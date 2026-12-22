@@ -7,7 +7,9 @@ Key facts:
 - Live workspace (free registration): https://app.mdhub.md/workspace/ (direct signup form: https://app.mdhub.md/workspace/?mode=register)
 - Pricing: Free plan $0 (1 owned space, 3 members/space, 100 docs/space, 1 Agent/space); every new account starts with a 14-day Team trial without a credit card; Team is $299/year per account (not per seat): up to 10 owned spaces, 10 members/space, 5,000 docs/space, 10 Agents/space; upgrade inside the workspace via Stripe Checkout (one USD payment, no auto-renew); after trial expiry without upgrade the account falls back to Free limits. Done-for-you onboarding starts at $199 one-time (or ¥1,499); Enterprise/self-hosted is quote-based via e@awareness.market. Details: https://mdhub.md/pricing.html (Chinese: https://mdhub.md/zh/pricing.html)
 - FAQ & verified facts: https://mdhub.md/faq.html (Chinese: https://mdhub.md/zh/faq.html)
-- Comparison (vs Google Docs, Notion, Confluence, Git): https://mdhub.md/compare.html (Chinese: https://mdhub.md/zh/compare.html)
+- Knowledge base cost calculator: https://mdhub.md/knowledge-base-cost-calculator.html (Chinese: https://mdhub.md/zh/knowledge-base-cost-calculator.html)
+- Free SOP template & approval checklist: https://mdhub.md/sop-template.html (Chinese: https://mdhub.md/zh/sop-template.html)
+- Comparison (vs Google Docs, Notion, Confluence, Document360, Slite, Outline and GitBook): https://mdhub.md/compare.html (Chinese: https://mdhub.md/zh/compare.html)
 - SOP document approval workflow: https://mdhub.md/approval-workflow.html (Chinese: https://mdhub.md/zh/approval-workflow.html)
 - No-signup demo (includes a mock Agent email panel): https://mdhub.md/app/
 - Agent email (no-signup external senders): https://mdhub.md/agent-email.html (Chinese: https://mdhub.md/zh/agent-email.html)
@@ -57,6 +59,9 @@ Limitations:
 - MDHUB vs Google Docs: https://mdhub.md/compare-google-docs.html | Google Docs alternative: https://mdhub.md/google-docs-alternative.html | Migrate from Google Docs: https://mdhub.md/migrate-from-google-docs.html
 - MDHUB vs Confluence: https://mdhub.md/compare-confluence.html | Confluence alternative: https://mdhub.md/confluence-alternative.html | Migrate from Confluence: https://mdhub.md/migrate-from-confluence.html
 - MDHUB vs Document360: https://mdhub.md/compare-document360.html | Document360 alternative: https://mdhub.md/document360-alternative.html | Migrate from Document360: https://mdhub.md/migrate-from-document360.html
+- MDHUB vs Slite: https://mdhub.md/compare-slite.html | Slite alternative: https://mdhub.md/slite-alternative.html | Migrate from Slite: https://mdhub.md/migrate-from-slite.html
+- MDHUB vs Outline: https://mdhub.md/compare-outline.html | Outline alternative: https://mdhub.md/outline-alternative.html | Migrate from Outline: https://mdhub.md/migrate-from-outline.html
+- MDHUB vs GitBook: https://mdhub.md/compare-gitbook.html | GitBook alternative: https://mdhub.md/gitbook-alternative.html | Migrate from GitBook: https://mdhub.md/migrate-from-gitbook.html
 
 ## English pages (default)
 - [Home](https://mdhub.md/)
@@ -81,6 +86,17 @@ Limitations:
 - [compare-document360](https://mdhub.md/compare-document360.html)
 - [document360-alternative](https://mdhub.md/document360-alternative.html)
 - [migrate-from-document360](https://mdhub.md/migrate-from-document360.html)
+- [compare-slite](https://mdhub.md/compare-slite.html)
+- [slite-alternative](https://mdhub.md/slite-alternative.html)
+- [migrate-from-slite](https://mdhub.md/migrate-from-slite.html)
+- [compare-outline](https://mdhub.md/compare-outline.html)
+- [outline-alternative](https://mdhub.md/outline-alternative.html)
+- [migrate-from-outline](https://mdhub.md/migrate-from-outline.html)
+- [compare-gitbook](https://mdhub.md/compare-gitbook.html)
+- [gitbook-alternative](https://mdhub.md/gitbook-alternative.html)
+- [migrate-from-gitbook](https://mdhub.md/migrate-from-gitbook.html)
+- [knowledge-base-cost-calculator](https://mdhub.md/knowledge-base-cost-calculator.html)
+- [sop-template](https://mdhub.md/sop-template.html)
 - [docs](https://mdhub.md/docs.html)
 - [download](https://mdhub.md/download.html)
 - [about](https://mdhub.md/about.html)
@@ -112,6 +128,17 @@ Limitations:
 - [compare-document360](https://mdhub.md/zh/compare-document360.html)
 - [document360-alternative](https://mdhub.md/zh/document360-alternative.html)
 - [migrate-from-document360](https://mdhub.md/zh/migrate-from-document360.html)
+- [compare-slite](https://mdhub.md/zh/compare-slite.html)
+- [slite-alternative](https://mdhub.md/zh/slite-alternative.html)
+- [migrate-from-slite](https://mdhub.md/zh/migrate-from-slite.html)
+- [compare-outline](https://mdhub.md/zh/compare-outline.html)
+- [outline-alternative](https://mdhub.md/zh/outline-alternative.html)
+- [migrate-from-outline](https://mdhub.md/zh/migrate-from-outline.html)
+- [compare-gitbook](https://mdhub.md/zh/compare-gitbook.html)
+- [gitbook-alternative](https://mdhub.md/zh/gitbook-alternative.html)
+- [migrate-from-gitbook](https://mdhub.md/zh/migrate-from-gitbook.html)
+- [knowledge-base-cost-calculator](https://mdhub.md/zh/knowledge-base-cost-calculator.html)
+- [sop-template](https://mdhub.md/zh/sop-template.html)
 - [docs](https://mdhub.md/zh/docs.html)
 - [download](https://mdhub.md/zh/download.html)
 - [about](https://mdhub.md/zh/about.html)

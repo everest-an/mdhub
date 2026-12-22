@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>MDHUB 对比 Outline · MDHUB</title>
+<meta name="description" content="对比 MDHUB 与 Outline 在 SOP、制度与内部知识管理上的差异：审阅发布、版本、AI 回答、Agent Mail、私有化与价格。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/compare-outline.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/compare-outline.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-outline.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-outline.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="MDHUB 对比 Outline · MDHUB">
+<meta property="og:description" content="对比 MDHUB 与 Outline 在 SOP、制度与内部知识管理上的差异：审阅发布、版本、AI 回答、Agent Mail、私有化与价格。">
+<meta property="og:url" content="https://mdhub.md/zh/compare-outline.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MDHUB 对比 Outline · MDHUB">
+<meta name="twitter:description" content="对比 MDHUB 与 Outline 在 SOP、制度与内部知识管理上的差异：审阅发布、版本、AI 回答、Agent Mail、私有化与价格。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：自建零 SMTP 地址、直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/compare-outline.html#webpage","url":"https://mdhub.md/zh/compare-outline.html","name":"MDHUB 对比 Outline · MDHUB","description":"对比 MDHUB 与 Outline 在 SOP、制度与内部知识管理上的差异：审阅发布、版本、AI 回答、Agent Mail、私有化与价格。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-23"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"MDHUB 对比 Outline","item":"https://mdhub.md/zh/compare-outline.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MDHUB 是 Outline 的替代方案吗？","acceptedAnswer":{"@type":"Answer","text":"对受控 SOP 与制度可以。Outline 是通用团队 Wiki，编辑器强且提供免费社区版私有化；MDHUB 更聚焦审阅通过才发布、操作日志、Agent Mail 与外部 Agent 邮箱。按你需要的是 Wiki 还是发布关卡来选。"}},{"@type":"Question","name":"Outline 支持审阅通过才发布吗？","acceptedAnswer":{"@type":"Answer","text":"Outline 提供编辑、评论与权限，审批语义取决于具体配置，请以 Outline 当前文档为准。MDHUB 强制执行发布关卡：指定审阅人全部通过后才能发布。"}},{"@type":"Question","name":"Outline 和 MDHUB 价格怎么比？","acceptedAnswer":{"@type":"Answer","text":"Outline 云版 Standard 为 $3/用户/月（$30/用户/年）、Business 为 $4/用户/月（$40/用户/年），含 30 天试用（2026-12）；社区版私有化免费。MDHUB 团队版为 $299/年/账号，不按席位，含 14 天试用。"}},{"@type":"Question","name":"可以同时使用 Outline 和 MDHUB 吗？","acceptedAnswer":{"@type":"Answer","text":"可以。保留 Outline 做通用团队文档，把需要正式审批记录的 SOP、制度与客户手册放到 MDHUB。"}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../compare-outline.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / 方案对比 · OUTLINE</div>
+    <span class="eyebrow">方案对比 · OUTLINE</span>
+    <h1 style="margin-top:14px">MDHUB 对比 Outline</h1>
+    <p class="lead">Outline 是精致快速的团队 Wiki，支持实时协作、版本历史、MCP 与免费社区版私有化；MDHUB 是面向业务团队的受控知识库，提供发布审批关卡、操作日志与 Agent 邮箱。</p>
+    
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="callout">最后更新：2026-12-23。MDHUB 一列对应线上产品；Outline 的功能与价格因套餐和版本而异，请以厂商当前官方文档与价格页为准。</div>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>能力</th><th>Outline：团队 Wiki</th><th class="us">MDHUB</th></tr></thead>
+      <tbody><tr><td>核心定位</td><td>团队 Wiki 与协作文档</td><td class="us">受控知识资产：SOP、制度、客户手册与 Agent 邮箱</td></tr><tr><td>审阅通过才发布</td><td>提供编辑、评论与权限；审批流程取决于配置，请以当前文档为准</td><td class="us">内置：指定审阅人，全部通过才能发布</td></tr><tr><td>版本历史</td><td>所有套餐包含修订历史</td><td class="us">内容变化 >20 秒自动快照、命名版本、逐行 diff、恢复为新版本</td></tr><tr><td>带引用 AI 回答</td><td>云版 Business 套餐提供 AI 问答；所有套餐提供 MCP 服务</td><td class="us">内置本地混合检索 + 原文引用；可选 OpenAI 兼容模型端点</td></tr><tr><td>Agent Mail 与 Agent 邮箱</td><td>MCP 供助手读取工作空间内容；无原生外部 Agent 邮箱地址</td><td class="us">原生线程、任务、交接、资产 + 外部可发信的 Agent 邮箱地址</td></tr><tr><td>私有化部署</td><td>云端或私有化；社区版免费但功能有限，付费本地版增加 AI 与支持</td><td class="us">托管，或 Docker 私有化单 Node.js 24 + SQLite 应用（部署与支持按需报价）</td></tr><tr><td>计价方式</td><td>云版 Standard $3/用户/月（$30/年）、Business $4/用户/月（$40/年）（2026-12）</td><td class="us">免费 $0；团队版 $299/年/账号，不按席位；14 天试用</td></tr></tbody>
+    </table></div>
+    <div class="grid g2" style="margin-top:20px">
+      <article class="card reveal"><span class="eyebrow">// 适合 OUTLINE</span><h3 style="margin-top:12px">什么时候 Outline 更合适</h3><p>如果你想要低单价云端的快速团队 Wiki、17 种语言界面，以及给技术团队的免费社区版私有化，优先看 Outline；套餐与私有化限制以 Outline 当前价格页为准。</p></article>
+      <article class="card reveal"><span class="eyebrow">// 适合 MDHUB</span><h3 style="margin-top:12px">什么时候 MDHUB 更合适</h3><p>如果你需要发布前明确的全员审批关卡、SOP 与制度的操作日志、不填 API Key 的带引用 AI、给 Agent 的真实外部邮箱，以及零依赖部署和按账号固定价格，选 MDHUB。</p></article>
+    </div>
+    <p class="small muted" style="margin-top:14px"><a href="outline-alternative.html">查看 Outline 替代方案指南 →</a> · <a href="migrate-from-outline.html">迁移指南 →</a> · <a href="compare.html">全部对比</a> · <a href="pricing.html">价格</a></p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>Outline 对比 MDHUB：直接回答</h2></div>
+    <div class="faq"><details open><summary>MDHUB 是 Outline 的替代方案吗？</summary><div class="answer">对受控 SOP 与制度可以。Outline 是通用团队 Wiki，编辑器强且提供免费社区版私有化；MDHUB 更聚焦审阅通过才发布、操作日志、Agent Mail 与外部 Agent 邮箱。按你需要的是 Wiki 还是发布关卡来选。</div></details>
+<details><summary>Outline 支持审阅通过才发布吗？</summary><div class="answer">Outline 提供编辑、评论与权限，审批语义取决于具体配置，请以 Outline 当前文档为准。MDHUB 强制执行发布关卡：指定审阅人全部通过后才能发布。</div></details>
+<details><summary>Outline 和 MDHUB 价格怎么比？</summary><div class="answer">Outline 云版 Standard 为 $3/用户/月（$30/用户/年）、Business 为 $4/用户/月（$40/用户/年），含 30 天试用（2026-12）；社区版私有化免费。MDHUB 团队版为 $299/年/账号，不按席位，含 14 天试用。</div></details>
+<details><summary>可以同时使用 Outline 和 MDHUB 吗？</summary><div class="answer">可以。保留 Outline 做通用团队文档，把需要正式审批记录的 SOP、制度与客户手册放到 MDHUB。</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>用你们自己的 Outline 文档试试 MDHUB</h2><p>免费注册并开启 14 天团队试用，不用信用卡；也可以先导入几篇文档亲自对比流程。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="ai-knowledge-base.html">AI 知识库</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence</a>
+        <a href="compare-notion.html">MDHUB 对比 Notion</a>
+        <a href="compare-google-docs.html">MDHUB 对比 Google Docs</a>
+        <a href="compare-confluence.html">MDHUB 对比 Confluence</a>
+        <a href="compare-document360.html">MDHUB 对比 Document360</a>
+        <a href="compare-slite.html">MDHUB 对比 Slite</a>
+        <a href="compare-outline.html">MDHUB 对比 Outline</a>
+        <a href="compare-gitbook.html">MDHUB 对比 GitBook</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="sop-template.html">免费 SOP 模板与审批清单</a>
+        <a href="knowledge-base-cost-calculator.html">知识库成本计算器</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>

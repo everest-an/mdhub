@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>免费 SOP 模板与审批清单 · MDHUB</title>
+<meta name="description" content="免费 Markdown SOP 模板与发布前审批清单：目的、范围、角色、步骤、异常、证据与修订历史。免费下载，无需邮箱。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/sop-template.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/sop-template.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/sop-template.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/sop-template.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="免费 SOP 模板与审批清单 · MDHUB">
+<meta property="og:description" content="免费 Markdown SOP 模板与发布前审批清单：目的、范围、角色、步骤、异常、证据与修订历史。免费下载，无需邮箱。">
+<meta property="og:url" content="https://mdhub.md/zh/sop-template.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="免费 SOP 模板与审批清单 · MDHUB">
+<meta name="twitter:description" content="免费 Markdown SOP 模板与发布前审批清单：目的、范围、角色、步骤、异常、证据与修订历史。免费下载，无需邮箱。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：自建零 SMTP 地址、直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/sop-template.html#webpage","url":"https://mdhub.md/zh/sop-template.html","name":"免费 SOP 模板与审批清单 · MDHUB","description":"免费 Markdown SOP 模板与发布前审批清单：目的、范围、角色、步骤、异常、证据与修订历史。免费下载，无需邮箱。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-23"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"免费 SOP 模板与审批清单","item":"https://mdhub.md/zh/sop-template.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个 SOP 模板真的免费吗？","acceptedAnswer":{"@type":"Answer","text":"是。下载 Markdown 文件后可以直接复制、修改给团队使用，不需要邮箱、账号或署名。如果想让模板带上版本、审阅与带引用 AI，可以导入免费的 MDHUB 工作空间。"}},{"@type":"Question","name":"一份标准 SOP 应该包含哪些章节？","acceptedAnswer":{"@type":"Answer","text":"一份实用的 SOP 包含目的、适用范围、角色与职责、操作步骤、异常与升级路径、记录与证据、关联文档和修订历史。模板包含这些章节，并附带一份独立的发布前审批清单。"}},{"@type":"Question","name":"怎么把模板导入 MDHUB？","acceptedAnswer":{"@type":"Answer","text":"下载 .md 文件，打开免费 MDHUB 工作空间，点「导入 / 网页剪藏」上传 Markdown 文件（单文件最大 30MB）。然后编辑内容、邀请审阅人、提交审阅，全部指定审阅人通过后再发布。"}},{"@type":"Question","name":"可以在 Notion、Google Docs 或 GitHub 里用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。模板是纯 Markdown 和纯文本，可以粘贴到任何编辑器，也可以继续放在 Git 里。很多团队在通用文档工具里起草，用 MDHUB 管正式版本与审批记录。"}},{"@type":"Question","name":"MDHUB 会自动执行这份审批清单吗？","acceptedAnswer":{"@type":"Answer","text":"清单是人工核对清单，不是自动检查器。MDHUB 强制执行的是它周围的流程：指定审阅人、全部通过才发布、自动版本与命名版本、逐行 diff、恢复与操作日志。发布前链接/敏感信息检查与电子签名目前尚未实现。"}}]}</script>
+<style>
+.sop-pre{margin:14px 0 0;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#050608;color:#d5dae2;font:12.5px/1.75 var(--font-mono);overflow:auto;white-space:pre;max-height:520px}
+.sop-steps{counter-reset:sop;display:grid;gap:10px;margin-top:16px}
+.sop-step{display:flex;gap:12px;align-items:flex-start;color:#c3c8d0;font-size:14px;line-height:1.65}
+.sop-step b{flex:none;width:24px;height:24px;border-radius:999px;background:rgba(47,123,255,.18);color:#9dc1ff;display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--font-mono)}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../sop-template.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / 免费模板 · 无需邮箱</div>
+    <span class="eyebrow">免费模板 · 无需邮箱</span>
+    <h1 style="margin-top:14px">为审阅与签核准备的免费 SOP 模板</h1>
+    <p class="lead">两个 Markdown 文件：一份完整的标准作业程序（SOP）模板，一份发布前审批清单。可以复制、下载，或直接导入 MDHUB。下载不需要注册。</p>
+    
+  </div>
+</section>
+<div class="container" style="margin-top:8px">
+  <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <span>可自由复制修改；纯 Markdown，适用于 MDHUB、Notion、Google Docs、Git 与任何文本编辑器。</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/downloads/sop-template-zh.md" download>下载 SOP 模板（.md）</a>
+      <a class="btn btn-ghost btn-sm" href="/downloads/sop-approval-checklist-zh.md" download>下载审批清单（.md）</a>
+    </div>
+  </div>
+</div>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon-box">01</div><h3>照结构写</h3><p>目的、范围、角色、编号步骤、异常处理、证据、关联文档与修订历史——审计或新人真正会看的内容。</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3>指定审阅人</h3><p>提交前用清单核对：负责人、审阅人、步骤可测试性、回滚路径、链接与版本标签，再进入签核。</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>全部通过再发布</h3><p>在 MDHUB 里，提交的审阅单需要每位指定审阅人通过才能发布；旧版本保留，可逐行 diff 与恢复。</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start">
+      <article class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div><span class="eyebrow">// 模板预览</span><h2 style="margin-top:8px;font-size:24px">SOP 标题</h2></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="sopCopyBtn">复制 Markdown</button>
+        </div>
+        <pre class="sop-pre" id="sopPreview"># SOP：[流程名称]
+
+| 字段 | 内容 |
+| --- | --- |
+| SOP 负责人 | [姓名 / 角色] |
+| 审阅人 | [姓名 / 角色] |
+| 已批准版本 | [v1.0] |
+| 生效日期 | [YYYY-MM-DD] |
+| 下次复核日期 | [YYYY-MM-DD] |
+
+## 1. 目的
+一两句话说明这个流程要达成什么、为什么存在。
+
+## 2. 适用范围
+适用于谁、哪些场景；以及明确不适用的范围。
+
+## 3. 角色与职责
+| 角色 | 职责 |
+| --- | --- |
+| 负责人 | 保持 SOP 准确并安排定期复核。 |
+| 执行人 | 按下面步骤操作。 |
+| 审阅人 | 发布前检查步骤、风险与证据。 |
+
+## 4. 操作步骤
+1. [第一个具体动作——写清工具、输入与预期结果。]
+2. [下一步动作。]
+3. [下一步动作。]
+
+## 5. 异常与升级
+- 如果出现 [条件]，立即停止并联系 [角色]。
+- 禁止 [动作]；应改为 [安全替代方案]。
+
+## 6. 记录与证据
+写清保存什么、存在哪里、保存多久（例如工单、审批记录、日志导出）。
+
+## 7. 关联文档
+- [相关制度] —— [链接]
+- [相关系统指南] —— [链接]
+
+## 8. 修订历史
+| 版本 | 日期 | 作者 | 变更内容 | 批准人 |
+| --- | --- | --- | --- | --- |
+| v1.0 | [YYYY-MM-DD] | [姓名] | 初始版本 | [审阅人] |</pre>
+        <p class="small muted" style="margin-top:10px">审批清单单独下载：<a href="/downloads/sop-approval-checklist-zh.md" download>sop-approval-checklist-zh.md</a>。</p>
+      </article>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <article class="card">
+          <span class="eyebrow">// 发布前清单</span>
+          <h2 style="margin-top:8px;font-size:22px">点发布之前先核对</h2>
+          <ul class="check-list" style="margin-top:12px">
+            <li>SOP 负责人与至少一位指定审阅人已明确。</li>
+            <li>目的与范围是一两段清晰文字，不是空泛开场。</li>
+            <li>每个步骤都写清工具、输入与预期结果。</li>
+            <li>异常、停止条件与升级联系人明确。</li>
+            <li>链接可打开；文档里没有粘贴密码、密钥或凭证。</li>
+            <li>签核前写明版本标签与复核日期。</li>
+            <li>所有审阅人通过，并记录已发布版本。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="eyebrow">// 在 MDHUB 里使用</span>
+          <h2 style="margin-top:8px;font-size:22px">5 步从模板到正式 SOP</h2>
+          <div class="sop-steps">
+            <div class="sop-step"><b>1</b><span>下载上面的 Markdown 模板。</span></div>
+            <div class="sop-step"><b>2</b><span><a href="https://app.mdhub.md/workspace/?mode=register">注册免费 MDHUB 工作空间</a>，导入 .md 文件（最大 30MB）。</span></div>
+            <div class="sop-step"><b>3</b><span>填写各章节，并邀请审阅人加入空间。</span></div>
+            <div class="sop-step"><b>4</b><span>点「提交审阅」，全部指定审阅人通过。</span></div>
+            <div class="sop-step"><b>5</b><span>发布正式版本，需要时生成只读分享链接。</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="grid g2">
+      <article class="card reveal"><h3>SOP 模板包含什么</h3><ul class="check-list" style="margin-top:12px"><li>表头信息：负责人、审阅人、已批准版本、生效日期、下次复核。</li><li>八个章节：目的、范围、角色、步骤、异常、记录、关联文档、修订历史。</li><li>Markdown 表格与编号步骤，可干净导入 MDHUB 或任何 Markdown 工具。</li></ul></article>
+      <article class="card reveal"><h3>相关指南</h3><ul class="check-list" style="margin-top:12px"><li><a href="approval-workflow.html">不用 Git 的 SOP 文档审批流程</a></li><li><a href="knowledge-base-cost-calculator.html">知识库成本计算器</a></li><li><a href="compare.html">对比 Google Docs、Notion、Confluence 等 7 款工具</a></li><li><a href="pricing.html">价格与套餐配额</a></li><li><a href="faq.html">常见问题与可核验事实</a></li></ul></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>关于 SOP 模板</h2></div>
+    <div class="faq"><details open><summary>这个 SOP 模板真的免费吗？</summary><div class="answer">是。下载 Markdown 文件后可以直接复制、修改给团队使用，不需要邮箱、账号或署名。如果想让模板带上版本、审阅与带引用 AI，可以导入免费的 MDHUB 工作空间。</div></details>
+<details><summary>一份标准 SOP 应该包含哪些章节？</summary><div class="answer">一份实用的 SOP 包含目的、适用范围、角色与职责、操作步骤、异常与升级路径、记录与证据、关联文档和修订历史。模板包含这些章节，并附带一份独立的发布前审批清单。</div></details>
+<details><summary>怎么把模板导入 MDHUB？</summary><div class="answer">下载 .md 文件，打开免费 MDHUB 工作空间，点「导入 / 网页剪藏」上传 Markdown 文件（单文件最大 30MB）。然后编辑内容、邀请审阅人、提交审阅，全部指定审阅人通过后再发布。</div></details>
+<details><summary>可以在 Notion、Google Docs 或 GitHub 里用吗？</summary><div class="answer">可以。模板是纯 Markdown 和纯文本，可以粘贴到任何编辑器，也可以继续放在 Git 里。很多团队在通用文档工具里起草，用 MDHUB 管正式版本与审批记录。</div></details>
+<details><summary>MDHUB 会自动执行这份审批清单吗？</summary><div class="answer">清单是人工核对清单，不是自动检查器。MDHUB 强制执行的是它周围的流程：指定审阅人、全部通过才发布、自动版本与命名版本、逐行 diff、恢复与操作日志。发布前链接/敏感信息检查与电子签名目前尚未实现。</div></details></div>
+  </div>
+</section>
+<script>
+(function () {
+  var btn = document.getElementById("sopCopyBtn");
+  var pre = document.getElementById("sopPreview");
+  if (!btn || !pre) return;
+  btn.addEventListener("click", function () {
+    var text = pre.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制 Markdown"; }, 1800); }, function () { btn.textContent = "复制失败"; });
+    }
+  });
+})();
+</script>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>把 SOP 变成受控文档</h2><p>免费注册并开启 14 天团队试用，不用信用卡；几秒钟就能导入模板。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="ai-knowledge-base.html">AI 知识库</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence</a>
+        <a href="compare-notion.html">MDHUB 对比 Notion</a>
+        <a href="compare-google-docs.html">MDHUB 对比 Google Docs</a>
+        <a href="compare-confluence.html">MDHUB 对比 Confluence</a>
+        <a href="compare-document360.html">MDHUB 对比 Document360</a>
+        <a href="compare-slite.html">MDHUB 对比 Slite</a>
+        <a href="compare-outline.html">MDHUB 对比 Outline</a>
+        <a href="compare-gitbook.html">MDHUB 对比 GitBook</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="sop-template.html">免费 SOP 模板与审批清单</a>
+        <a href="knowledge-base-cost-calculator.html">知识库成本计算器</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>

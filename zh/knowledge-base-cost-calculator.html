@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>知识库成本计算器 · MDHUB</title>
+<meta name="description" content="免费知识库成本计算器：对比按席位 Wiki 与文档工具价格和 MDHUB 团队版 $299/年/账号（不按席位）。无需注册或邮箱。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/knowledge-base-cost-calculator.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/knowledge-base-cost-calculator.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/knowledge-base-cost-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/knowledge-base-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="知识库成本计算器 · MDHUB">
+<meta property="og:description" content="免费知识库成本计算器：对比按席位 Wiki 与文档工具价格和 MDHUB 团队版 $299/年/账号（不按席位）。无需注册或邮箱。">
+<meta property="og:url" content="https://mdhub.md/zh/knowledge-base-cost-calculator.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="知识库成本计算器 · MDHUB">
+<meta name="twitter:description" content="免费知识库成本计算器：对比按席位 Wiki 与文档工具价格和 MDHUB 团队版 $299/年/账号（不按席位）。无需注册或邮箱。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：自建零 SMTP 地址、直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/knowledge-base-cost-calculator.html#webpage","url":"https://mdhub.md/zh/knowledge-base-cost-calculator.html","name":"知识库成本计算器 · MDHUB","description":"免费知识库成本计算器：对比按席位 Wiki 与文档工具价格和 MDHUB 团队版 $299/年/账号（不按席位）。无需注册或邮箱。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-23"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"知识库成本计算器","item":"https://mdhub.md/zh/knowledge-base-cost-calculator.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个计算器怎么算？","acceptedAnswer":{"@type":"Answer","text":"用你输入的团队人数 × 每人每月价格 × 12 个月，得到按席位工具的年费，再和 MDHUB 团队版 $299/年/账号（不按席位）比较。所有输入都可以改，数据不会发送到服务器。"}},{"@type":"Question","name":"MDHUB 团队版包含什么？","acceptedAnswer":{"@type":"Answer","text":"团队版 $299/年/账号（不按席位）：最多 10 个知识空间、每空间 10 名成员、5,000 篇文档、10 个 Agent，包含自动版本、审阅通过才发布、操作日志与 CSV 导出、带引用 AI 问答、Agent Mail 与 Agent 邮箱、API/MCP/CLI。新账号自动含 14 天团队试用，不用信用卡。"}},{"@type":"Question","name":"预设价格准确吗？","acceptedAnswer":{"@type":"Answer","text":"预设只用于快速估算，不是报价。Slite Basic（$10/成员/月）和 Outline Standard（$3/用户/月，月付）取自其 2026 年 12 月官方价格页；其他预设为取整示例。厂商价格、年付折扣、税费与套餐限制会变，决策前请核对各厂商当前价格页。"}},{"@type":"Question","name":"MDHUB 一定更便宜吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。如果你只需要免费的单人文档工具或很便宜的按席位 Wiki，按席位产品可能更便宜。MDHUB 面向需要发布前审批关卡、自动版本、操作记录、带引用 AI、外部 Agent 邮箱与可选 Docker 私有化的团队。计算器会如实显示差额。"}},{"@type":"Question","name":"计算器会保存我输入的数字吗？","acceptedAnswer":{"@type":"Answer","text":"不会。全部在这个静态页面的浏览器里用原生 JavaScript 计算，不需要账号、邮箱或统计请求。点“复制结果链接”只会把输入写进 URL 参数并复制到剪贴板。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"知识库成本计算器","url":"https://mdhub.md/zh/knowledge-base-cost-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","description":"对比按席位知识库/Wiki 价格与 MDHUB 团队版 $299/年/账号固定价格。","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.calc-label{display:block;margin:16px 0 6px;font:500 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:#8e959f}
+.calc-input,.calc-select{width:100%;height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#050608;color:#f5f6f7;font:500 15px var(--font-sans);outline:none}
+.calc-input:focus,.calc-select:focus{border-color:#6ea8ff;box-shadow:0 0 0 3px rgba(47,123,255,.18)}
+.calc-hint{margin-top:8px;font-size:12.5px;line-height:1.6;color:#8e959f}
+.calc-result{background:linear-gradient(180deg,rgba(47,123,255,.13),rgba(255,255,255,.015));border-color:rgba(47,123,255,.32)}
+.calc-big{margin:12px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
+.calc-rows{margin-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.calc-rows>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;color:#9ba1ab}
+.calc-rows strong{color:#f5f6f7;font-variant-numeric:tabular-nums;font-weight:600}
+.calc-result .btn{height:38px}
+@media(max-width:820px){.calc-grid{grid-template-columns:1fr!important}}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../knowledge-base-cost-calculator.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / 免费工具 · 无需注册</div>
+    <span class="eyebrow">免费工具 · 无需注册</span>
+    <h1 style="margin-top:14px">你的知识库一年到底花多少钱？</h1>
+    <p class="lead">按席位收费看起来不贵，加起来就多了。输入团队人数和当前单价，看看按席位年费与 MDHUB 团队版 $299/年/账号（不按席位）的差额。如实计算，包括对方更便宜的情况。</p>
+    
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="calc-grid" id="calcGrid">
+      <article class="card">
+        <span class="eyebrow">// 你的数字</span>
+        <h2 style="margin-top:10px;font-size:26px">按席位 vs 按账号</h2>
+        <form id="kbCalcForm" autocomplete="off">
+          <label class="calc-label" for="teamSize">团队人数</label>
+          <input class="calc-input" id="teamSize" type="number" min="1" max="500" step="1" value="10" inputmode="numeric">
+          <label class="calc-label" for="toolPreset">工具预设（示例标价）</label>
+          <select class="calc-select" id="toolPreset">
+            <option value="10">Notion — 示例 $10 / 成员 / 月</option>
+            <option value="7">Google Workspace — 示例 $7 / 成员 / 月</option>
+            <option value="6.5">Confluence — 示例 $6.50 / 成员 / 月</option>
+            <option value="10">Slite Basic — $10 / 成员 / 月（2026-12 价格页）</option>
+            <option value="3">Outline Standard — $3 / 用户 / 月（2026-12 价格页）</option>
+            <option value="12">GitBook 用户费 — $12 / 用户 / 月（另加站点费；2026-12 价格页）</option>
+            <option value="20">Document360 — 示例 $20 / 成员 / 月（多为报价制）</option>
+            <option value="custom">自定义 / 其他工具</option>
+          </select>
+          <label class="calc-label" for="seatPrice">每人每月价格（美元）</label>
+          <input class="calc-input" id="seatPrice" type="number" min="0" max="500" step="0.01" value="10" inputmode="decimal">
+          <p class="calc-hint">可以改成你实际账单上的单价。未计入年付折扣、税费与套餐限制；预设只是示例不是报价，决定前请核对厂商当前价格页。</p>
+        </form>
+        <div class="callout" style="margin-top:16px">MDHUB 团队版：<strong>$299 / 账号 / 年</strong>，不按席位；免费版 $0。新账号自动含 14 天团队试用，不用信用卡。<a href="pricing.html">查看配额与说明</a>。</div>
+      </article>
+      <article class="card calc-result" aria-live="polite">
+        <span class="eyebrow">// 估算结果</span>
+        <div class="calc-big" id="calcSavings">约省 $901 / 年</div>
+        <p id="calcSummary" style="color:#c3c8d0;font-size:14px;line-height:1.65">10 名成员、每人每月 $10，当前工具约 $1,200/年；MDHUB 团队版 $299/年/账号。</p>
+        <div class="calc-rows">
+          <div><span>当前工具 / 年</span><strong id="calcCurrent">$1,200</strong></div>
+          <div><span>MDHUB 团队版 / 年</span><strong id="calcMdhub">$299</strong></div>
+          <div><span>估算差额</span><strong id="calcDiff">$901</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">免费开始 14 天试用</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="calcShare">复制结果链接</button>
+        </div>
+        <p class="small muted" id="calcShareStatus" style="margin-top:8px" role="status"></p>
+      </article>
+    </div>
+    <div class="callout" style="margin-top:16px">这是一份粗略年费对比，不是报价。MDHUB 团队版配额：最多 10 个知识空间、每空间 10 名成员、5,000 篇文档、10 个 Agent。请确认团队是否在配额内；更大团队或私有化请<a href="mailto:e@awareness.market">发邮件</a>。</div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// $299 包含什么</span><h2>$299/年/账号 能得到什么</h2></div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>能力</th><th class="us">MDHUB 团队版</th><th>常见按席位文档工具</th></tr></thead>
+      <tbody>
+        <tr><td>计费单位</td><td class="us">$299/年/账号，不按席位</td><td>按成员/月，通常分层</td></tr>
+        <tr><td>审阅通过才发布</td><td class="us">指定审阅人，全部通过才能发布</td><td>评论或建议；正式审批视套餐而定</td></tr>
+        <tr><td>版本历史</td><td class="us">自动快照、命名版本、逐行 diff、恢复为新版本</td><td>修订历史；恢复能力视工具而定</td></tr>
+        <tr><td>AI 回答</td><td class="us">本地混合检索 + 原文引用，不填 API Key 也能用</td><td>AI 能力常视套餐与额度而定</td></tr>
+        <tr><td>Agent 邮箱</td><td class="us">每个 Agent 真实地址；外部客户免注册直接发邮件</td><td>通常不原生提供</td></tr>
+        <tr><td>私有化</td><td class="us">Docker、Node.js 24 + SQLite、零 npm 依赖（按需报价）</td><td>多数仅 SaaS</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:12px">想看完整对比？<a href="compare.html">对比 Notion、Google Docs、Confluence、Document360、Slite、Outline 与 GitBook</a> · <a href="faq.html">常见问题与可核验事实</a> · <a href="pricing.html">价格</a></p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>关于成本计算器</h2></div>
+    <div class="faq"><details open><summary>这个计算器怎么算？</summary><div class="answer">用你输入的团队人数 × 每人每月价格 × 12 个月，得到按席位工具的年费，再和 MDHUB 团队版 $299/年/账号（不按席位）比较。所有输入都可以改，数据不会发送到服务器。</div></details>
+<details><summary>MDHUB 团队版包含什么？</summary><div class="answer">团队版 $299/年/账号（不按席位）：最多 10 个知识空间、每空间 10 名成员、5,000 篇文档、10 个 Agent，包含自动版本、审阅通过才发布、操作日志与 CSV 导出、带引用 AI 问答、Agent Mail 与 Agent 邮箱、API/MCP/CLI。新账号自动含 14 天团队试用，不用信用卡。</div></details>
+<details><summary>预设价格准确吗？</summary><div class="answer">预设只用于快速估算，不是报价。Slite Basic（$10/成员/月）和 Outline Standard（$3/用户/月，月付）取自其 2026 年 12 月官方价格页；其他预设为取整示例。厂商价格、年付折扣、税费与套餐限制会变，决策前请核对各厂商当前价格页。</div></details>
+<details><summary>MDHUB 一定更便宜吗？</summary><div class="answer">不一定。如果你只需要免费的单人文档工具或很便宜的按席位 Wiki，按席位产品可能更便宜。MDHUB 面向需要发布前审批关卡、自动版本、操作记录、带引用 AI、外部 Agent 邮箱与可选 Docker 私有化的团队。计算器会如实显示差额。</div></details>
+<details><summary>计算器会保存我输入的数字吗？</summary><div class="answer">不会。全部在这个静态页面的浏览器里用原生 JavaScript 计算，不需要账号、邮箱或统计请求。点“复制结果链接”只会把输入写进 URL 参数并复制到剪贴板。</div></details></div>
+  </div>
+</section>
+<script>
+(function () {
+  var team = document.getElementById("teamSize");
+  var price = document.getElementById("seatPrice");
+  var preset = document.getElementById("toolPreset");
+  var head = document.getElementById("calcSavings");
+  var summary = document.getElementById("calcSummary");
+  var curEl = document.getElementById("calcCurrent");
+  var diffEl = document.getElementById("calcDiff");
+  var statusEl = document.getElementById("calcShareStatus");
+  var shareBtn = document.getElementById("calcShare");
+  var MDHUB_TEAM = 299;
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function readState() {
+    var members = Math.max(1, Math.min(500, Math.round(Number(team.value) || 1)));
+    var unit = Math.max(0, Math.min(500, Number(price.value) || 0));
+    return { members: members, unit: unit };
+  }
+  function render(fromUrl) {
+    var s = readState();
+    var current = s.members * s.unit * 12;
+    var diff = current - MDHUB_TEAM;
+    curEl.textContent = money(current) + " / 年";
+    diffEl.textContent = money(Math.abs(diff)) + (diff >= 0 ? " 省下" : " 更贵");
+    if (diff >= 0) {
+      head.textContent = "约省 " + money(diff) + " / 年";
+      summary.textContent = s.members + " 名成员、每人每月 " + money(s.unit) + "，按席位工具约 " + money(current) + "/年；MDHUB 团队版 $299/年/账号。";
+    } else if (diff === 0) {
+      head.textContent = "年费差不多";
+      summary.textContent = s.members + " 名成员、每人每月 " + money(s.unit) + "，两边都约 " + money(current) + "/年。接下来比流程：审阅关卡、操作日志、带引用 AI 与 Agent 邮箱。";
+    } else {
+      head.textContent = "MDHUB 每年贵 " + money(-diff);
+      summary.textContent = "更便宜的按席位方案确实年费更低（" + money(current) + "/年）。如果只需要简单文档，可以继续用；MDHUB 面向需要审阅通过才发布、自动版本、操作日志、带引用 AI 与 Agent 邮箱的团队。";
+    }
+    if (!fromUrl) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("team", String(s.members));
+        u.searchParams.set("price", String(s.unit));
+        history.replaceState(null, "", u.toString());
+      } catch (e) {}
+    }
+    statusEl.textContent = "";
+  }
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("team")) team.value = q.get("team");
+    if (q.get("price")) { price.value = q.get("price"); preset.value = "custom"; }
+  } catch (e) {}
+  preset.addEventListener("change", function () {
+    if (preset.value !== "custom") { price.value = preset.value; render(); }
+  });
+  team.addEventListener("input", function () { render(); });
+  price.addEventListener("input", function () { render(); });
+  shareBtn.addEventListener("click", function () {
+    var url = location.href.split("#")[0];
+    var text = head.textContent + " — " + summary.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url + "\n" + text).then(function () {
+        statusEl.textContent = "已复制结果链接与文字。";
+      }, function () { statusEl.textContent = "复制失败，请手动复制地址栏 URL。"; });
+    } else {
+      statusEl.textContent = "请手动复制地址栏 URL 分享结果。";
+    }
+  });
+  render(true);
+})();
+</script>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>给你的 SOP 加一道发布关卡</h2><p>免费注册并开启 14 天团队试用，不用信用卡；也可以先用自己的文档试一下。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="ai-knowledge-base.html">AI 知识库</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence</a>
+        <a href="compare-notion.html">MDHUB 对比 Notion</a>
+        <a href="compare-google-docs.html">MDHUB 对比 Google Docs</a>
+        <a href="compare-confluence.html">MDHUB 对比 Confluence</a>
+        <a href="compare-document360.html">MDHUB 对比 Document360</a>
+        <a href="compare-slite.html">MDHUB 对比 Slite</a>
+        <a href="compare-outline.html">MDHUB 对比 Outline</a>
+        <a href="compare-gitbook.html">MDHUB 对比 GitBook</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="sop-template.html">免费 SOP 模板与审批清单</a>
+        <a href="knowledge-base-cost-calculator.html">知识库成本计算器</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>
