@@ -20,6 +20,14 @@
 
 **[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[在线 Demo](https://mdhub.md/app/)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
 
+**[Cost calculator](https://mdhub.md/knowledge-base-cost-calculator.html)** · **[Free SOP template](https://mdhub.md/sop-template.html)** · **[Compare 7 tools](https://mdhub.md/compare.html)** · **[Agent email](https://mdhub.md/agent-email.html)**
+
+### Version control without learning Git
+
+MDHUB is an AI knowledge base for business teams without GitHub: write like an online doc, keep automatic versions, review before publishing, get AI answers with citations, and give each AI agent a real email address. **Free plan · Team $299/year per account, not per seat · 14-day trial · Docker self-hosting by quote.**
+
+**Public repo scope:** this repository contains the static website (EN / zh-CN), the browser demo, brand assets and the zero-dependency CLI at `tools/mdhub-cli.mjs`. The production server application source is not included. The workspace and demo UI are currently Chinese-first; English pages explain every feature.
+
 </div>
 
 ---
@@ -97,13 +105,13 @@ MDHUB 采用同一份许可：
 
 ## 仓库说明
 
-本仓库包含 MDHUB 中英文官网（各 29 个公开静态页面，共 58 页，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
+本仓库包含 MDHUB 中英文官网（各 40 个公开静态页面，共 80 个可索引 URL，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）、免费工具（知识库成本计算器、SOP 模板与审批清单下载）、7 款竞品的对比/替代/迁移页（共 42 页）以及完整品牌资产和零依赖 CLI（`tools/mdhub-cli.mjs`）。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；生产服务端应用源码不在本仓库中。工作台与 Demo 界面目前为中文优先。
 
 ## ChatGPT / GEO（生成式引擎优化）
 
 - **可抓取**：`robots.txt` 允许 `OAI-SearchBot`、`ChatGPT-User` 等 ChatGPT 搜索爬虫，以及 `GPTBot`（可按需改为 Disallow）；按 MITNC-1.0 屏蔽 Claude 系列爬虫。重要价格、配额、格式、限制与技术事实都写在 HTML 文本/表格里，不依赖图片或 PDF。
 - **结构化数据**：全站 JSON-LD 包含 `Organization`、`WebSite`、`SoftwareApplication`、`Product`、`WebPage`、`BreadcrumbList`；价格页、FAQ 页、Agent 邮箱页与 NoClaude 专题带 `FAQPage`。
-- **可引用内容**：[FAQ 与可核验事实](https://mdhub.md/faq.html)（中文：[常见问题与可核验事实](https://mdhub.md/zh/faq.html)）集中列出价格、免费/试用/团队版配额、支持格式、AI 行为、私有化、安全、已知限制与示例落地方案；[方案对比](https://mdhub.md/compare.html)（中文：[方案对比](https://mdhub.md/zh/compare.html)）直接回答与 Google Docs / Notion / Confluence / Git 文档的差异；[SOP 文档审批流程](https://mdhub.md/approval-workflow.html)（中文：[SOP 文档审批流程](https://mdhub.md/zh/approval-workflow.html)）说明无 Git 的审阅发布流程；[入口与私有化部署](https://mdhub.md/download.html)（中文：[入口与私有化部署](https://mdhub.md/zh/download.html)）含自托管 FAQ；`llms.txt` / `llms-full.txt` 提供 AI 友好的事实索引。
+- **可引用内容**：[FAQ 与可核验事实](https://mdhub.md/faq.html)（中文：[常见问题与可核验事实](https://mdhub.md/zh/faq.html)）集中列出价格、免费/试用/团队版配额、支持格式、AI 行为、私有化、安全、已知限制与示例落地方案；[方案对比](https://mdhub.md/compare.html)（中文：[方案对比](https://mdhub.md/zh/compare.html)）直接回答与 Google Docs / Notion / Confluence / Document360 / Slite / Outline / GitBook 的差异；[SOP 文档审批流程](https://mdhub.md/approval-workflow.html)（中文：[SOP 文档审批流程](https://mdhub.md/zh/approval-workflow.html)）说明无 Git 的审阅发布流程；[入口与私有化部署](https://mdhub.md/download.html)（中文：[入口与私有化部署](https://mdhub.md/zh/download.html)）含自托管 FAQ；`llms.txt` / `llms-full.txt` 提供 AI 友好的事实索引。
 - **归因**：`assets/geo.js` 以第一方方式在浏览器会话中记录 `utm_source=chatgpt.com` 等 UTM 与来源域名，并把归因参数带给工作台注册；注册接口写入 `signup_attribution` 表（不设第三方追踪 Cookie）。`assets/geo.js` 内预留了可选的 GA4 衡量 ID。
 - **校准**：`tools/geo/chatgpt-geo-playbook.md` 提供英文/中文买家提问测试矩阵与每周校准流程；`npm run geo:check` 自动检查 robots、结构化数据、HTML 事实表与 llms 文件。
 - **Awareness 博客自动发布**：MDHUB 是 Awareness 出品的轻量化知识库产品；已通过 `tools/geo/awareness-auto-publish.mjs` 把测评、对比、自托管教程和 Agent 邮箱文章按计划自动发布到 Awareness Blog（`awareness.market/en/blog/...` 与 `/zh-CN/blog/...`），带 `utm_source=awareness_blog` 归因链接。已发布：`mdhub-review-before-publish-knowledge-base`（英/中）；后续文章按 `tools/geo/awareness-publish-schedule.json` 排队，由 Windows 计划任务 `MDHUB Awareness GEO AutoPublish` 每日 09:00 执行 `--publish`。
