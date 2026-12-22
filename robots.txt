@@ -20,10 +20,16 @@ User-agent: 360Spider
 User-agent: YisouSpider
 Allow: /
 
-# AI answer engines / GEO crawlers (allowed; content is public and citable)
+# OpenAI ChatGPT search & browsing crawlers — allowed for live citations in ChatGPT Search
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI model-training crawler — allowed here by choice; change to "Disallow: /" if training use is not wanted
 User-agent: GPTBot
+Allow: /
+
+# Other AI answer engines / GEO crawlers (allowed; content is public and citable)
 User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: Applebot

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mdhub.md/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/product.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/product.html"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/product.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/product.html"/>
@@ -38,25 +38,25 @@
   </url>
   <url>
     <loc>https://mdhub.md/agent-email.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html"/>
   </url>
   <url>
     <loc>https://mdhub.md/zh/agent-email.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/agent-email.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-email.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-email.html"/>
   </url>
   <url>
     <loc>https://mdhub.md/workflow.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/workflow.html"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/workflow.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/workflow.html"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/solutions.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/solutions.html"/>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/solutions.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/solutions.html"/>
@@ -92,25 +92,43 @@
   </url>
   <url>
     <loc>https://mdhub.md/pricing.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/pricing.html"/>
   </url>
   <url>
     <loc>https://mdhub.md/zh/pricing.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/pricing.html"/>
   </url>
   <url>
+    <loc>https://mdhub.md/faq.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/faq.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/faq.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/faq.html"/>
+  </url>
+  <url>
     <loc>https://mdhub.md/docs.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/docs.html"/>
@@ -119,7 +137,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/docs.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/docs.html"/>
@@ -128,7 +146,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/download.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/download.html"/>
@@ -137,7 +155,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/download.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/download.html"/>
@@ -146,7 +164,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/about.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/about.html"/>
@@ -155,7 +173,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/about.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/about.html"/>
@@ -164,7 +182,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/privacy.html"/>
@@ -173,7 +191,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/privacy.html"/>
@@ -182,7 +200,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/terms.html"/>
@@ -191,7 +209,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/terms.html"/>
@@ -200,7 +218,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/no-claude-license.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/no-claude-license.html"/>
@@ -209,7 +227,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/no-claude-license.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/no-claude-license.html"/>
@@ -218,7 +236,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/license.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/license.html"/>
@@ -227,7 +245,7 @@
   </url>
   <url>
     <loc>https://mdhub.md/zh/license.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/license.html"/>
