@@ -1,182 +1,60 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>在线体验 · MDHUB 工作台（含 Agent 邮箱免注册）</title>
 <meta name="robots" content="noindex">
+<title>MDHUB Demo</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=2">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f5f6f7;font:15px/1.6 Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.box{width:min(560px,calc(100% - 40px));padding:38px 32px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));text-align:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.02em;margin-bottom:18px}
+h1{font-size:26px;letter-spacing:-.03em;margin:0 0 8px}
+p{color:#8e959f;margin:0 0 20px;font-size:13.5px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:13.5px;border:1px solid rgba(255,255,255,.18);color:#f5f6f7;background:rgba(255,255,255,.04)}
+a.btn.primary{background:#f5f6f7;color:#050608;border-color:#f5f6f7}
+.back{margin-top:20px;font-size:12px}
+.back a{color:#8ab4ff;text-decoration:none}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#editor">跳到文档编辑区</a>
-<header class="app-header">
-  <div class="app-header-left">
-    <a class="app-brand" href="../index.html" title="返回官网">
-      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg>
-      <span>MDHUB</span>
-    </a>
-    <span class="app-divider"></span>
-    <button class="space-switch" type="button" aria-label="当前知识空间">
-      <span class="space-dot"></span> 客户成功知识库
-    </button>
-    <span class="demo-badge">在线演示 · 含 Agent 邮箱 · 数据保存在本机浏览器</span>
+<div class="box">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg>
+    <span>MDHUB</span>
   </div>
-  <div class="app-header-right">
-    <div class="search-wrap">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="globalSearch" type="search" placeholder="搜索知识库…  (Ctrl+K)" autocomplete="off" aria-label="搜索知识库">
-      <div id="searchResults" class="search-results" hidden></div>
-    </div>
-    <div class="presence" aria-label="在线协作者">
-      <span class="avatar" style="background:#E2EFEA;color:#0A433C" title="林晓（你）">林</span>
-      <span class="avatar" style="background:#F7E7DC;color:#A65026" title="陈默 正在查看">陈</span>
-      <span class="avatar" style="background:#F5ECD9;color:#906A22" title="周宁 正在查看">周</span>
-      <span class="online-dot" title="3 人在线"></span>
-    </div>
-    <button id="shareBtn" class="btn-app btn-outline" type="button">分享</button>
-    <button id="reviewTopBtn" class="btn-app btn-primary" type="button">提交审阅</button>
-    <span class="avatar avatar-me" title="林晓">林</span>
+  <h1>MDHUB live demo</h1>
+  <p>Choose your language. No signup; data stays in this browser.<br>选择语言。无需注册，数据保存在本机浏览器。</p>
+  <div class="actions">
+    <a class="btn primary" id="enLink" href="en/">English demo</a>
+    <a class="btn" id="zhLink" href="zh/">中文 Demo</a>
   </div>
-</header>
-
-<div class="app-shell">
-  <aside class="app-sidebar" id="sidebar" aria-label="知识空间目录">
-    <div class="side-head">
-      <div>
-        <div class="side-kicker">知识空间</div>
-        <div class="side-title">客户成功知识库</div>
-      </div>
-      <button class="icon-btn" id="newDocBtn" type="button" title="新建文档" aria-label="新建文档">＋</button>
-    </div>
-    <nav class="doc-tree" id="docTree" aria-label="文档列表"></nav>
-    <div class="side-section">
-      <div class="side-kicker">团队</div>
-      <button class="side-item" type="button" data-jump="review">审阅中心 <span class="side-badge" id="sideReviewBadge">1</span></button>
-      <button class="side-item" type="button" data-jump="agentmail">Agent 邮箱 <span class="side-muted">免注册</span></button>
-      <button class="side-item" type="button" id="importBtn">导入资料 <span class="side-muted">演示</span></button>
-    </div>
-    <div class="side-foot">
-      <div class="side-user"><span class="avatar" style="background:#E2EFEA;color:#0A433C">林</span><div><strong>林晓</strong><span>知识库管理员</span></div></div>
-      <a class="link-btn" href="https://app.mdhub.md/workspace/" target="_blank" rel="noopener" style="color:#8ab4ff;font-weight:600">进入正式工作台（注册 / 登录）→</a>
-      <button id="resetBtn" class="link-btn" type="button">重置演示数据</button>
-      <a class="link-btn" href="../index.html">← 返回官网</a>
-    </div>
-  </aside>
-
-  <main class="app-main">
-    <div class="doc-top">
-      <div class="doc-crumb"><button class="crumb-link" type="button">客户成功知识库</button><span>/</span><button class="crumb-link" type="button">交付手册</button><span id="crumbDoc">2026 Q3 客户交付手册</span></div>
-      <div class="doc-title-row">
-        <input id="docTitle" class="doc-title-input" type="text" value="2026 Q3 客户交付手册" aria-label="文档标题">
-        <span id="docStatus" class="status-chip">审阅中</span>
-      </div>
-      <div class="doc-meta-row">
-        <span class="meta-chip" id="docVersion">版本 v3</span>
-        <span id="saveState">所有更改已保存</span>
-        <span>·</span>
-        <span>3 人正在查看</span>
-        <span class="cursor-tag-demo">陈默 正在编辑</span>
-      </div>
-    </div>
-
-    <div class="editor-toolbar" role="toolbar" aria-label="编辑工具栏">
-      <button type="button" data-cmd="formatBlock" data-val="h2" title="小标题">H2</button>
-      <button type="button" data-cmd="formatBlock" data-val="h3" title="三级标题">H3</button>
-      <span class="tb-sep"></span>
-      <button type="button" data-cmd="bold" title="加粗"><b>B</b></button>
-      <button type="button" data-cmd="italic" title="斜体"><i>I</i></button>
-      <button type="button" data-cmd="underline" title="下划线"><u>U</u></button>
-      <span class="tb-sep"></span>
-      <button type="button" data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
-      <button type="button" data-cmd="insertOrderedList" title="有序列表">1. 列表</button>
-      <button type="button" data-cmd="formatBlock" data-val="blockquote" title="引用">❝ 引用</button>
-      <span class="tb-sep"></span>
-      <button type="button" id="saveVersionBtn" title="立即保存一个版本快照">＋ 保存版本</button>
-    </div>
-
-    <div class="editor-scroll">
-      <article id="editor" class="doc-editor" contenteditable="true" spellcheck="false" aria-label="文档编辑区"></article>
-      <div class="editor-foot"><span id="wordCount">0 字</span><span>·</span><span>自动保存与版本快照已开启（每 20 秒）</span></div>
-    </div>
-  </main>
-
-  <aside class="app-panel" aria-label="协作、版本与 AI 面板">
-    <div class="panel-tabs" role="tablist" aria-label="右侧面板">
-      <button type="button" role="tab" data-panel-tab="review" aria-selected="true">审阅</button>
-      <button type="button" role="tab" data-panel-tab="versions" aria-selected="false">版本</button>
-      <button type="button" role="tab" data-panel-tab="comments" aria-selected="false">评论 <span id="commentBadge" class="tab-badge">2</span></button>
-      <button type="button" role="tab" data-panel-tab="ai" aria-selected="false">AI</button>
-      <button type="button" role="tab" data-panel-tab="agentmail" aria-selected="false">邮箱 <span id="mailBadge" class="tab-badge">1</span></button>
-    </div>
-    <div class="panel-body">
-      <section class="tab-panel active" data-panel="review" id="panel-review"></section>
-      <section class="tab-panel" data-panel="versions" id="panel-versions"></section>
-      <section class="tab-panel" data-panel="comments" id="panel-comments"></section>
-      <section class="tab-panel" data-panel="ai" id="panel-ai">
-        <div class="panel-head"><h3>AI 知识助手</h3><span class="mini-label">带引用回答 · 演示检索</span></div>
-        <div class="ai-suggest" id="aiSuggestions">
-          <button type="button">交付前要完成哪些确认？</button>
-          <button type="button">数据迁移怎么做？</button>
-          <button type="button">回滚演练由谁负责？</button>
-        </div>
-        <form id="aiForm" class="ai-form">
-          <input id="aiInput" type="text" placeholder="向知识库提问，例如：交付前要确认什么？" autocomplete="off" aria-label="向 AI 提问">
-          <button class="btn-app btn-primary" type="submit">提问</button>
-        </form>
-        <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
-        <div class="ai-note">演示版会在当前知识库中做本地关键词检索并返回原文片段；正式版使用混合检索 + 模型生成，回答必须引用来源，AI 修改以建议稿进入审阅。</div>
-      </section>
-      <section class="tab-panel" data-panel="agentmail" id="panel-agentmail">
-        <div class="panel-head"><h3>Agent 邮箱</h3><span class="mini-label">免注册体验 · 本机演示</span></div>
-        <div class="side-card" style="margin-bottom:10px">
-          <strong>外部客户无需注册</strong>
-          <p style="margin:6px 0 0">客户用自己的邮箱发到 <code id="demoAgentAddress">m123.assistant@mail.mdhub.md</code>；邮件进入对应 Agent 收件箱，回复自动按原线程发回。</p>
-        </div>
-        <div class="demo-mail-actions">
-          <button type="button" class="btn-mini" id="demoMailReceiveBtn">模拟收到一封外部来信</button>
-          <button type="button" class="btn-mini" id="demoMailCopyBtn">复制地址</button>
-        </div>
-        <div id="demoMailList" class="demo-mail-list"></div>
-        <div id="demoMailThread" class="demo-mail-thread"></div>
-        <p class="demo-mail-note">演示版只在本机模拟邮件收发；正式版外部客户免注册直接发邮件，Agent 可通过 MCP / REST / CLI 自动收发与回复。</p>
-      </section>
-    </div>
-  </aside>
+  <p class="back"><a href="../">← mdhub.md</a></p>
 </div>
-
-<!-- Share modal -->
-<div class="modal-backdrop" id="shareModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-    <div class="modal-head"><h3 id="shareTitle">分享给外部客户</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
-    <p class="modal-desc">生成当前文档的只读分享链接。演示版会把文档内容编码进链接，任何拿到链接的人都能查看（不包含版本历史与评论）。</p>
-    <div class="share-row"><input id="shareLink" type="text" readonly aria-label="分享链接"><button id="copyShareBtn" class="btn-app btn-primary" type="button">复制链接</button></div>
-    <div class="modal-foot"><label class="check-label"><input type="checkbox" id="shareAllowComment" disabled> 允许访客评论（规划中）</label><label class="check-label"><input type="checkbox" id="sharePassword" disabled> 密码与有效期（规划中）</label></div>
-  </div>
-</div>
-
-<!-- Version compare modal -->
-<div class="modal-backdrop" id="versionModal" hidden>
-  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="versionTitle">
-    <div class="modal-head"><h3 id="versionTitle">版本对比</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
-    <div id="versionModalBody"></div>
-  </div>
-</div>
-
-<!-- New doc modal -->
-<div class="modal-backdrop" id="newDocModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newDocTitle">
-    <div class="modal-head"><h3 id="newDocTitle">新建文档</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
-    <p class="modal-desc">输入文档标题，创建后可立即编辑；系统会自动保存并生成版本快照。</p>
-    <form id="newDocForm">
-      <input id="newDocTitleInput" type="text" placeholder="例如：客户上线检查清单" required maxlength="80" aria-label="新文档标题">
-      <div class="modal-actions"><button class="btn-app btn-outline" type="button" data-close-modal>取消</button><button class="btn-app btn-primary" type="submit">创建文档</button></div>
-    </form>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="app.js?v=2" defer></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var lang = q.get("lang");
+  if (lang !== "en" && lang !== "zh") {
+    try { lang = localStorage.getItem("mdhub_lang"); } catch (e) {}
+  }
+  if (lang !== "en" && lang !== "zh") {
+    try { var m = document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/); if (m) lang = m[1]; } catch (e) {}
+  }
+  if (lang !== "en" && lang !== "zh") {
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    lang = /^zh(?:-|$)/i.test(String(nav)) ? "zh" : "en";
+  }
+  var base = "/app/" + lang + "/";
+  var en = document.getElementById("enLink");
+  var zh = document.getElementById("zhLink");
+  if (en) en.href = "/app/en/" + location.search + location.hash;
+  if (zh) zh.href = "/app/zh/" + location.search + location.hash;
+  location.replace(base + location.search + location.hash);
+})();
+</script>
 </body>
 </html>

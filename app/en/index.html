@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online demo · MDHUB workspace (Agent email, no signup)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app.css?v=3">
+</head>
+<body>
+<a class="skip-link" href="#editor">Skip to editor</a>
+<header class="app-header">
+  <div class="app-header-left">
+    <a class="app-brand" href="../../index.html" title="Back to website">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg>
+      <span>MDHUB</span>
+    </a>
+    <span class="app-divider"></span>
+    <button class="space-switch" type="button" aria-label="Current knowledge space">
+      <span class="space-dot"></span> Customer Success KB
+    </button>
+    <span class="demo-badge">Online demo · Agent email included · Data stays in this browser</span>
+  </div>
+  <div class="app-header-right">
+    <a class="demo-lang-switch" href="../zh/" hreflang="zh-CN" lang="zh-CN" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="globalSearch" type="search" placeholder="Search the knowledge base... (Ctrl+K)" autocomplete="off" aria-label="Search knowledge base">
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+    <div class="presence" aria-label="Online collaborators">
+      <span class="avatar" style="background:#E2EFEA;color:#0A433C" title="Lin Xiao (you)">L</span>
+      <span class="avatar" style="background:#F7E7DC;color:#A65026" title="Chen Mo is viewing">C</span>
+      <span class="avatar" style="background:#F5ECD9;color:#906A22" title="Zhou Ning is viewing">Z</span>
+      <span class="online-dot" title="3 online"></span>
+    </div>
+    <button id="shareBtn" class="btn-app btn-outline" type="button">Share</button>
+    <button id="reviewTopBtn" class="btn-app btn-primary" type="button">Submit for review</button>
+    <span class="avatar avatar-me" title="Lin Xiao">L</span>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar" aria-label="Knowledge space navigation">
+    <div class="side-head">
+      <div>
+        <div class="side-kicker">Knowledge space</div>
+        <div class="side-title">Customer Success KB</div>
+      </div>
+      <button class="icon-btn" id="newDocBtn" type="button" title="New document" aria-label="New document">＋</button>
+    </div>
+    <nav class="doc-tree" id="docTree" aria-label="Document list"></nav>
+    <div class="side-section">
+      <div class="side-kicker">Team</div>
+      <button class="side-item" type="button" data-jump="review">Review center <span class="side-badge" id="sideReviewBadge">1</span></button>
+      <button class="side-item" type="button" data-jump="agentmail">Agent Email <span class="side-muted">No signup</span></button>
+      <button class="side-item" type="button" id="importBtn">Import <span class="side-muted">Demo</span></button>
+    </div>
+    <div class="side-foot">
+      <div class="side-user"><span class="avatar" style="background:#E2EFEA;color:#0A433C">L</span><div><strong>Lin Xiao</strong><span>Knowledge base admin</span></div></div>
+      <a class="link-btn" href="https://app.mdhub.md/workspace/" target="_blank" rel="noopener" style="color:#8ab4ff;font-weight:600">Open the live workspace (sign up / log in) →</a>
+      <button id="resetBtn" class="link-btn" type="button">Reset demo data</button>
+      <a class="link-btn" href="../../index.html">← Back to website</a>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="doc-top">
+      <div class="doc-crumb"><button class="crumb-link" type="button">Customer Success KB</button><span>/</span><button class="crumb-link" type="button">Delivery handbook</button><span id="crumbDoc">2026 Q3 Customer delivery handbook</span></div>
+      <div class="doc-title-row">
+        <input id="docTitle" class="doc-title-input" type="text" value="2026 Q3 Customer delivery handbook" aria-label="Document title">
+        <span id="docStatus" class="status-chip">In review</span>
+      </div>
+      <div class="doc-meta-row">
+        <span class="meta-chip" id="docVersion">Version v3</span>
+        <span id="saveState">All changes saved</span>
+        <span>·</span>
+        <span>3 people viewing</span>
+        <span class="cursor-tag-demo">Chen Mo is editing</span>
+      </div>
+    </div>
+
+    <div class="editor-toolbar" role="toolbar" aria-label="Formatting toolbar">
+      <button type="button" data-cmd="formatBlock" data-val="h2" title="Subheading">H2</button>
+      <button type="button" data-cmd="formatBlock" data-val="h3" title="Heading 3">H3</button>
+      <span class="tb-sep"></span>
+      <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+      <span class="tb-sep"></span>
+      <button type="button" data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+      <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+      <button type="button" data-cmd="formatBlock" data-val="blockquote" title="Quote">❝ Quote</button>
+      <span class="tb-sep"></span>
+      <button type="button" id="saveVersionBtn" title="Save a version snapshot now">＋ Save version</button>
+    </div>
+
+    <div class="editor-scroll">
+      <article id="editor" class="doc-editor" contenteditable="true" spellcheck="false" aria-label="Document editor"></article>
+      <div class="editor-foot"><span id="wordCount">0 chars</span><span>·</span><span>Autosave and version snapshots are on (every 20s)</span></div>
+    </div>
+  </main>
+
+  <aside class="app-panel" aria-label="Collaboration, versions and AI panel">
+    <div class="panel-tabs" role="tablist" aria-label="Right panel">
+      <button type="button" role="tab" data-panel-tab="review" aria-selected="true">Review</button>
+      <button type="button" role="tab" data-panel-tab="versions" aria-selected="false">Versions</button>
+      <button type="button" role="tab" data-panel-tab="comments" aria-selected="false">Comments <span id="commentBadge" class="tab-badge">2</span></button>
+      <button type="button" role="tab" data-panel-tab="ai" aria-selected="false">AI</button>
+      <button type="button" role="tab" data-panel-tab="agentmail" aria-selected="false">Email <span id="mailBadge" class="tab-badge">1</span></button>
+    </div>
+    <div class="panel-body">
+      <section class="tab-panel active" data-panel="review" id="panel-review"></section>
+      <section class="tab-panel" data-panel="versions" id="panel-versions"></section>
+      <section class="tab-panel" data-panel="comments" id="panel-comments"></section>
+      <section class="tab-panel" data-panel="ai" id="panel-ai">
+        <div class="panel-head"><h3>AI Knowledge assistant</h3><span class="mini-label">Cited answers · demo retrieval</span></div>
+        <div class="ai-suggest" id="aiSuggestions">
+          <button type="button">What must be confirmed before delivery?</button>
+          <button type="button">How does data migration work?</button>
+          <button type="button">Who owns the rollback drill?</button>
+        </div>
+        <form id="aiForm" class="ai-form">
+          <input id="aiInput" type="text" placeholder="Ask the knowledge base, e.g. what must be confirmed before delivery?" autocomplete="off" aria-label="Ask AI">
+          <button class="btn-app btn-primary" type="submit">Ask</button>
+        </form>
+        <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
+        <div class="ai-note">The demo runs local keyword search over this knowledge base and returns source excerpts. The live version adds hybrid retrieval + model generation, every answer cites its source, and AI edits enter review as suggestions.</div>
+      </section>
+      <section class="tab-panel" data-panel="agentmail" id="panel-agentmail">
+        <div class="panel-head"><h3>Agent Email</h3><span class="mini-label">No signup · local demo</span></div>
+        <div class="side-card" style="margin-bottom:10px">
+          <strong>External clients do not sign up</strong>
+          <p style="margin:6px 0 0">Clients email from their own mailbox to <code id="demoAgentAddress">m123.assistant@mail.mdhub.md</code>; Mail lands in the agent inbox; replies go back in the same thread automatically.</p>
+        </div>
+        <div class="demo-mail-actions">
+          <button type="button" class="btn-mini" id="demoMailReceiveBtn">Simulate an incoming client email</button>
+          <button type="button" class="btn-mini" id="demoMailCopyBtn">Copy address</button>
+        </div>
+        <div id="demoMailList" class="demo-mail-list"></div>
+        <div id="demoMailThread" class="demo-mail-thread"></div>
+        <p class="demo-mail-note">The demo simulates mail locally. In the live version, external clients email an agent without signing up, and agents read and reply through MCP / REST / CLI.</p>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<!-- Share modal -->
+<div class="modal-backdrop" id="shareModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-head"><h3 id="shareTitle">Share with external clients</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
+    <p class="modal-desc">Create a read-only link for this document. The demo encodes the content in the link; anyone with the link can read it (version history and comments are not included).</p>
+    <div class="share-row"><input id="shareLink" type="text" readonly aria-label="Read-only link"><button id="copyShareBtn" class="btn-app btn-primary" type="button">Copy link</button></div>
+    <div class="modal-foot"><label class="check-label"><input type="checkbox" id="shareAllowComment" disabled> Allow guest comments (planned)</label><label class="check-label"><input type="checkbox" id="sharePassword" disabled> Password and expiry (planned)</label></div>
+  </div>
+</div>
+
+<!-- Version compare modal -->
+<div class="modal-backdrop" id="versionModal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="versionTitle">
+    <div class="modal-head"><h3 id="versionTitle">Compare versions</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
+    <div id="versionModalBody"></div>
+  </div>
+</div>
+
+<!-- New doc modal -->
+<div class="modal-backdrop" id="newDocModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newDocTitle">
+    <div class="modal-head"><h3 id="newDocTitle">New document</h3><button class="icon-btn" type="button" data-close-modal>×</button></div>
+    <p class="modal-desc">Enter a title; edit right after creating. Changes are saved automatically and snapshots are created.</p>
+    <form id="newDocForm">
+      <input id="newDocTitleInput" type="text" placeholder="e.g. Client go-live checklist" required maxlength="80" aria-label="New document title">
+      <div class="modal-actions"><button class="btn-app btn-outline" type="button" data-close-modal>Cancel</button><button class="btn-app btn-primary" type="submit">Create document</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js?v=3" defer></script>
+</body>
+</html>
