@@ -106,6 +106,7 @@ MDHUB 采用同一份许可：
 - **可引用内容**：[FAQ 与可核验事实](https://mdhub.md/faq.html)（中文：[常见问题与可核验事实](https://mdhub.md/zh/faq.html)）集中列出价格、免费/试用/团队版配额、支持格式、AI 行为、私有化、安全、已知限制与示例落地方案；[方案对比](https://mdhub.md/compare.html)（中文：[方案对比](https://mdhub.md/zh/compare.html)）直接回答与 Google Docs / Notion / Confluence / Git 文档的差异；[SOP 文档审批流程](https://mdhub.md/approval-workflow.html)（中文：[SOP 文档审批流程](https://mdhub.md/zh/approval-workflow.html)）说明无 Git 的审阅发布流程；[入口与私有化部署](https://mdhub.md/download.html)（中文：[入口与私有化部署](https://mdhub.md/zh/download.html)）含自托管 FAQ；`llms.txt` / `llms-full.txt` 提供 AI 友好的事实索引。
 - **归因**：`assets/geo.js` 以第一方方式在浏览器会话中记录 `utm_source=chatgpt.com` 等 UTM 与来源域名，并把归因参数带给工作台注册；注册接口写入 `signup_attribution` 表（不设第三方追踪 Cookie）。`assets/geo.js` 内预留了可选的 GA4 衡量 ID。
 - **校准**：`tools/geo/chatgpt-geo-playbook.md` 提供英文/中文买家提问测试矩阵与每周校准流程；`npm run geo:check` 自动检查 robots、结构化数据、HTML 事实表与 llms 文件。
+- **Awareness 博客自动发布**：MDHUB 是 Awareness 出品的轻量化知识库产品；已通过 `tools/geo/awareness-auto-publish.mjs` 把测评、对比、自托管教程和 Agent 邮箱文章按计划自动发布到 Awareness Blog（`awareness.market/en/blog/...` 与 `/zh-CN/blog/...`），带 `utm_source=awareness_blog` 归因链接。已发布：`mdhub-review-before-publish-knowledge-base`（英/中）；后续文章按 `tools/geo/awareness-publish-schedule.json` 排队，由 Windows 计划任务 `MDHUB Awareness GEO AutoPublish` 每日 09:00 执行 `--publish`。
 
 ```bash
 # 本地预览官网（任意静态服务器均可）
