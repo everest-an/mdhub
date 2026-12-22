@@ -51,6 +51,12 @@ Limitations:
 - SSO/SAML/SCIM, fine-grained RBAC, protected documents and pre-publish checks are on the roadmap
 - PDF import needs a text layer (scanned PDFs require OCR); legacy .doc/.ppt/.xls must be resaved first; EPUB/web capture simplify images and complex layouts
 
+## Comparisons, alternatives and migration guides
+- MDHUB vs Notion: https://mdhub.md/compare-notion.html | Notion alternative: https://mdhub.md/notion-alternative.html | Migrate from Notion: https://mdhub.md/migrate-from-notion.html
+- MDHUB vs Google Docs: https://mdhub.md/compare-google-docs.html | Google Docs alternative: https://mdhub.md/google-docs-alternative.html | Migrate from Google Docs: https://mdhub.md/migrate-from-google-docs.html
+- MDHUB vs Confluence: https://mdhub.md/compare-confluence.html | Confluence alternative: https://mdhub.md/confluence-alternative.html | Migrate from Confluence: https://mdhub.md/migrate-from-confluence.html
+- MDHUB vs Document360: https://mdhub.md/compare-document360.html | Document360 alternative: https://mdhub.md/document360-alternative.html | Migrate from Document360: https://mdhub.md/migrate-from-document360.html
+
 ## English pages (default)
 - [Home](https://mdhub.md/)
 - [product](https://mdhub.md/product.html)
@@ -61,6 +67,18 @@ Limitations:
 - [faq](https://mdhub.md/faq.html)
 - [compare](https://mdhub.md/compare.html)
 - [approval-workflow](https://mdhub.md/approval-workflow.html)
+- [compare-notion](https://mdhub.md/compare-notion.html)
+- [notion-alternative](https://mdhub.md/notion-alternative.html)
+- [migrate-from-notion](https://mdhub.md/migrate-from-notion.html)
+- [compare-google-docs](https://mdhub.md/compare-google-docs.html)
+- [google-docs-alternative](https://mdhub.md/google-docs-alternative.html)
+- [migrate-from-google-docs](https://mdhub.md/migrate-from-google-docs.html)
+- [compare-confluence](https://mdhub.md/compare-confluence.html)
+- [confluence-alternative](https://mdhub.md/confluence-alternative.html)
+- [migrate-from-confluence](https://mdhub.md/migrate-from-confluence.html)
+- [compare-document360](https://mdhub.md/compare-document360.html)
+- [document360-alternative](https://mdhub.md/document360-alternative.html)
+- [migrate-from-document360](https://mdhub.md/migrate-from-document360.html)
 - [docs](https://mdhub.md/docs.html)
 - [download](https://mdhub.md/download.html)
 - [about](https://mdhub.md/about.html)
@@ -79,6 +97,18 @@ Limitations:
 - [faq](https://mdhub.md/zh/faq.html)
 - [compare](https://mdhub.md/zh/compare.html)
 - [approval-workflow](https://mdhub.md/zh/approval-workflow.html)
+- [compare-notion](https://mdhub.md/zh/compare-notion.html)
+- [notion-alternative](https://mdhub.md/zh/notion-alternative.html)
+- [migrate-from-notion](https://mdhub.md/zh/migrate-from-notion.html)
+- [compare-google-docs](https://mdhub.md/zh/compare-google-docs.html)
+- [google-docs-alternative](https://mdhub.md/zh/google-docs-alternative.html)
+- [migrate-from-google-docs](https://mdhub.md/zh/migrate-from-google-docs.html)
+- [compare-confluence](https://mdhub.md/zh/compare-confluence.html)
+- [confluence-alternative](https://mdhub.md/zh/confluence-alternative.html)
+- [migrate-from-confluence](https://mdhub.md/zh/migrate-from-confluence.html)
+- [compare-document360](https://mdhub.md/zh/compare-document360.html)
+- [document360-alternative](https://mdhub.md/zh/document360-alternative.html)
+- [migrate-from-document360](https://mdhub.md/zh/migrate-from-document360.html)
 - [docs](https://mdhub.md/zh/docs.html)
 - [download](https://mdhub.md/zh/download.html)
 - [about](https://mdhub.md/zh/about.html)

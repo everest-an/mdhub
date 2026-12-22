@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Migrate from Document360 · MDHUB</title>
+<meta name="description" content="How to move internal SOPs and policies from Document360 to MDHUB: export supported formats, import, configure reviewers and publish with audit.">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/migrate-from-document360.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-document360.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-document360.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-document360.html">
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/);var p=m?m[1]:null;if(!p){try{p=localStorage.getItem("mdhub_lang")}catch(e){}}if(p==="en")return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(p!=="zh"&&!/^zh(?:-|$)/i.test(String(l)))return;var path=location.pathname;if(path.indexOf("/zh/")===0)return;if(path==="/"||path==="/index.html")path="/";location.replace("/zh"+path+location.search+location.hash)}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Migrate from Document360 · MDHUB">
+<meta property="og:description" content="How to move internal SOPs and policies from Document360 to MDHUB: export supported formats, import, configure reviewers and publish with audit.">
+<meta property="og:url" content="https://mdhub.md/migrate-from-document360.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — No Git? You still get version control.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Migrate from Document360 · MDHUB">
+<meta name="twitter:description" content="How to move internal SOPs and policies from Document360 to MDHUB: export supported formats, import, configure reviewers and publish with audit.">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover-en.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB is an AI knowledge base for business teams without Git: automatic versions, review and publish, cited AI Q&A, Agent Mail and agent email.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"Web browser; Docker self-hosting on Linux, macOS and Windows","url":"https://mdhub.md/","description":"AI knowledge base for teams without GitHub: write like an online doc, keep automatic versions, review before publishing, get cited AI answers, and give each AI agent its own email address.","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["Knowledge spaces and workspace isolation","Automatic and named versions, line diff and restore","Edit-conflict resolution","Review requests and publish gate","Hybrid-recall AI Q&A with citations and related docs","Agent Mail: threads, tasks, handoffs, PRD/skill/workflow artifacts","Agent email: managed zero-SMTP addresses, direct MX + DKIM or customer SMTP/IMAP","Import PDF, Word, PowerPoint, Excel, EPUB, HTML, Markdown and web pages; export Markdown, Marp, HTML, PDF, Word, PowerPoint and Excel","Read-only share links with password and expiry","Audit log with CSV export; TOTP two-factor authentication","API tokens, Agent REST, MCP endpoint and zero-dependency CLI","Self-hosted deployment: Node 24 + SQLite, zero external npm dependencies"],"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Team","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year, not per seat; 14-day Team trial without credit card; one-time payment, no auto-renew."}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB Team","description":"Team knowledge base plan with automatic versions, review and publish, 10 knowledge spaces, 10 members per space, 5,000 documents per space and 10 Agents per space.","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year; 14-day free trial; not per seat."}},{"@type":"WebPage","@id":"https://mdhub.md/migrate-from-document360.html#webpage","url":"https://mdhub.md/migrate-from-document360.html","name":"Migrate from Document360 · MDHUB","description":"How to move internal SOPs and policies from Document360 to MDHUB: export supported formats, import, configure reviewers and publish with audit.","inLanguage":"en","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-23"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"Migrate from Document360","item":"https://mdhub.md/migrate-from-document360.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I import Document360 articles?","acceptedAnswer":{"@type":"Answer","text":"Export supported formats like HTML, Markdown or PDF from Document360, then import into MDHUB. There is no direct connector."}},{"@type":"Question","name":"Will public help center URLs keep working?","acceptedAnswer":{"@type":"Answer","text":"MDHUB is not a public multi-site help center platform; you would keep your public site or use read-only share links for specific documents."}},{"@type":"Question","name":"Is migration support included?","acceptedAnswer":{"@type":"Answer","text":"Done-for-you onboarding ($199 / ¥1,499) includes migrating one workspace, configuring review and publish flow and one team training session."}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License hub">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License is being adopted by hundreds of repos</span>
+  <span class="announce-short">MIT + NO CLAUDE License hub</span>
+  <span class="announce-arrow">Why MDHUB uses it →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="product.html">Product</a><a href="workflow.html">Workflow</a><a href="solutions.html">Use cases</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="docs.html">Help</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="zh/migrate-from-document360.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文" data-lang="zh" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="app/">Live Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / MIGRATION · DOCUMENT360</div>
+    <span class="eyebrow">MIGRATION · DOCUMENT360</span>
+    <h1 style="margin-top:14px">Move internal articles from Document360 to MDHUB</h1>
+    <p class="lead">Keep public help centers where they belong; move internal SOPs and policies to a lighter knowledge base with a review gate and cited AI.</p>
+    
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>Step</th><th>What to do</th><th class="us">Helpful link</th></tr></thead>
+      <tbody><tr><td>1</td><td>Export the internal articles you need as HTML, Markdown or PDF where your Document360 plan supports it.</td><td class="us"><a href="docs.html#import">Import guide</a></td></tr><tr><td>2</td><td>Register a free MDHUB workspace and import the files through Import / Web capture (up to 30 MB per file).</td><td class="us"><a href="https://app.mdhub.md/workspace/?mode=register">Start free</a></td></tr><tr><td>3</td><td>Invite authors, reviewers and readers with roles; keep external readers on read-only share links.</td><td class="us"><a href="approval-workflow.html">Approval workflow</a></td></tr><tr><td>4</td><td>Configure review-before-publish, publish official versions and connect agents if needed.</td><td class="us"><a href="pricing.html">Pricing</a></td></tr></tbody>
+    </table></div>
+    <div class="callout" style="margin-top:16px">No direct Document360 sync; migration is export then import. Layouts and embedded media may simplify; review important articles manually. Done-for-you onboarding ($199 / ¥1,499) can migrate one workspace and configure your review flow.</div>
+    <p class="small muted" style="margin-top:14px"><a href="compare-document360.html">Full comparison: MDHUB vs Document360 →</a> · <a href="document360-alternative.html">Document360 alternative guide →</a> · <a href="compare.html">All comparisons</a></p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>Migration questions, direct answers</h2></div>
+    <div class="faq"><details open><summary>Can I import Document360 articles?</summary><div class="answer">Export supported formats like HTML, Markdown or PDF from Document360, then import into MDHUB. There is no direct connector.</div></details>
+<details><summary>Will public help center URLs keep working?</summary><div class="answer">MDHUB is not a public multi-site help center platform; you would keep your public site or use read-only share links for specific documents.</div></details>
+<details><summary>Is migration support included?</summary><div class="answer">Done-for-you onboarding ($199 / ¥1,499) includes migrating one workspace, configuring review and publish flow and one team training session.</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Ready to move a few documents?</h2><p>Start free, import your first SOP in minutes, or email e@awareness.market for done-for-you migration ($199 / ¥1,499).</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20product%20demo">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+        <p>An AI knowledge base for teams without a GitHub account: write like an online doc, keep versions, review and publish with a paper trail, and get AI answers that always cite the source.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a href="app/">Online Demo</a>
+        <a href="product.html">Features</a>
+        <a href="agent-email.html">Agent email (no signup)</a>
+        <a href="workflow.html">Workflow &amp; versions</a>
+        <a href="download.html">Access &amp; self-hosting</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Use cases</h4>
+        <a href="solutions.html#consulting">Consulting &amp; delivery</a>
+        <a href="solutions.html#education">Education &amp; training</a>
+        <a href="solutions.html#legal">Legal &amp; policies</a>
+        <a href="solutions.html#operations">Operations &amp; marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="docs.html">Help center</a>
+        <a href="faq.html">FAQ &amp; verified facts</a>
+        <a href="compare.html">Compare vs Google Docs / Notion / Confluence</a>
+        <a href="approval-workflow.html">SOP approval workflow</a>
+        <a href="no-claude-license.html">NoClaude License hub</a>
+        <a href="license.html">License</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord community ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">License</a></span>
+      <span>Product site · no third-party analytics or tracking scripts.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js" defer></script>
+<script src="assets/geo.js" defer></script>
+</body>
+</html>

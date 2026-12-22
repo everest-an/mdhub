@@ -163,6 +163,222 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/approval-workflow.html"/>
   </url>
   <url>
+    <loc>https://mdhub.md/compare-notion.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-notion.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-notion.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-notion.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/notion-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/notion-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/notion-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/notion-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/notion-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/notion-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/notion-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/notion-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-notion.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-notion.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-notion.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-notion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-notion.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/compare-google-docs.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-google-docs.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-google-docs.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-google-docs.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/google-docs-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/google-docs-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/google-docs-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/google-docs-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/google-docs-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/google-docs-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/google-docs-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/google-docs-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-google-docs.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-google-docs.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-google-docs.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-google-docs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-google-docs.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/compare-confluence.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-confluence.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-confluence.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-confluence.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/confluence-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/confluence-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/confluence-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/confluence-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/confluence-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/confluence-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/confluence-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/confluence-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-confluence.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-confluence.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-confluence.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-confluence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-confluence.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/compare-document360.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-document360.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/compare-document360.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/compare-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/compare-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/compare-document360.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/document360-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/document360-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/document360-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/document360-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/document360-alternative.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/document360-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/document360-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/document360-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/migrate-from-document360.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-document360.html"/>
+  </url>
+  <url>
+    <loc>https://mdhub.md/zh/migrate-from-document360.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdhub.md/migrate-from-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/migrate-from-document360.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdhub.md/migrate-from-document360.html"/>
+  </url>
+  <url>
     <loc>https://mdhub.md/docs.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>

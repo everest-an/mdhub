@@ -97,7 +97,7 @@ MDHUB 采用同一份许可：
 
 ## 仓库说明
 
-本仓库包含 MDHUB 中英文官网（各 16 个公开静态页面，共 32 页，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
+本仓库包含 MDHUB 中英文官网（各 28 个公开静态页面，共 56 页，另含 404）、免费在线 Demo（`/app/`，数据存浏览器 `localStorage`）与完整品牌资产。正式工作台是零外部依赖的 Node 24 + SQLite 服务，已部署在 `https://app.mdhub.md/workspace/`；工作台页面与后端入口在同一域名下。
 
 ## ChatGPT / GEO（生成式引擎优化）
 
