@@ -164,7 +164,7 @@
         }),
       ],
       agentMail: {
-        address: "m123.assistant@mail.mdhub.md",
+        address: "assistant@mail.mdhub.md",
         selectedId: "mail1",
         threads: [
           {
@@ -202,7 +202,7 @@
               {
                 role: "agent",
                 name: "Lin Xiao (Agent)",
-                email: "m123.assistant@mail.mdhub.md",
+                email: "assistant@mail.mdhub.md",
                 time: seedTime - 2 * HOUR,
                 text: "Sent the latest training materials; the common exceptions section is expanded. Please confirm receipt.",
               },

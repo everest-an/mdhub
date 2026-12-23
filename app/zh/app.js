@@ -164,7 +164,7 @@
         }),
       ],
       agentMail: {
-        address: "m123.assistant@mail.mdhub.md",
+        address: "assistant@mail.mdhub.md",
         selectedId: "mail1",
         threads: [
           {
@@ -202,7 +202,7 @@
               {
                 role: "agent",
                 name: "林晓（Agent）",
-                email: "m123.assistant@mail.mdhub.md",
+                email: "assistant@mail.mdhub.md",
                 time: seedTime - 2 * HOUR,
                 text: "已把最新版培训材料发给你，重点补充了常见异常处理流程。收到请确认。",
               },
