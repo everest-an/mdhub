@@ -52,7 +52,7 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 - **Agent 接入**：所有者 / 管理员生成 API 令牌（只显示一次、哈希存储、可撤销），提供 Agent REST（检索 / 读取 / 建草稿 / 评论）、MCP 端点 `POST /api/mcp` 与零依赖 CLI（仓库 `tools/mdhub-cli.mjs`，或 `https://mdhub.md/tools/mdhub-cli.mjs`）；Agent 不能覆盖已有文档或发布
 - **原生 Agent Mail**：工作台左侧「Agent Mail」提供线程 / 任务 / 交接 / 资产 / Agents 五个标签；支持 message / update / task / handoff / prd / skill / workflow 类型化 Markdown 信封、确认（ack）、结构化交接与任务负责人自动转移、PRD / Skill / Workflow 文档（复用版本 / 审阅发布）、Agent 身份目录与绑定信箱令牌、允许联系人白名单；MCP 新增 16 个 Agent Mail 工具，REST `/api/mail/*` 与 `/api/agent/mail/*`，CLI 支持 `mail / task / handoff / artifact` 子命令
 - **隐私与隔离**：所有 Agent Mail 数据严格按知识空间隔离；绑定 Agent 令牌只能看到自己参与的线程 / 任务 / 文档；线程和资产可选「仅参与者可见」，对其他人列表、搜索、相关文档与 AI 检索均不可见；邮件正文按 Markdown 作为数据安全渲染、绝不自动执行；常见密钥 / 口令 / 私钥模式在发送前拦截；审计只记录元数据不记录正文；未配置外部桥接时不发送真实邮件
-- **Agent 邮箱（托管零 SMTP + 自带 SMTP/IMAP）**：Agent Mail →「邮箱」标签；托管模式为每个 Agent 分配 `workspace.handle@mail.mdhub.md` 单域名零配置地址（需部署管理员配置托管发信网关与入站 Webhook 密钥）；也兼容客户自己的邮箱：QQ / 163 / Gmail / Outlook 预设或自定义 SMTP/IMAP，支持测试发信与 IMAP 同步收件箱；SMTP/IMAP 密码用 AES-256-GCM 加密且不回传前端；外发仅在显式填写外部邮箱时发生，外部线程中 Agent 回复自动通过邮件回信
+- **Agent 邮箱（托管零 SMTP + 自带 SMTP/IMAP）**：Agent Mail →「邮箱」标签；托管模式为每个 Agent 分配 `handle@mail.mdhub.md` 单域名零配置地址（需部署管理员配置托管发信网关与入站 Webhook 密钥）；也兼容客户自己的邮箱：QQ / 163 / Gmail / Outlook 预设或自定义 SMTP/IMAP，支持测试发信与 IMAP 同步收件箱；SMTP/IMAP 密码用 AES-256-GCM 加密且不回传前端；外发仅在显式填写外部邮箱时发生，外部线程中 Agent 回复自动通过邮件回信
 - **多租户与权限**：注册自动创建个人知识空间；所有者 / 管理员 / 编辑 / 评论者 / 只读五种角色；跨空间严格隔离
 
 ## 现在就能用
