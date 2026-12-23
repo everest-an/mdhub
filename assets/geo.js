@@ -77,13 +77,14 @@
   if (hasUrlAttribution || !stored.utm_source) writeStore(attr);
 
   function decorateWorkspaceLinks() {
-    var current = readStore();
-    if (!current || (!current.utm_source && !current.ai_source)) return;
+    var current = readStore() || {};
+    var siteLang = String(document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0 || location.pathname.indexOf("/zh/") === 0 ? "zh" : "en";
     var links = document.querySelectorAll('a[href*="app.mdhub.md/workspace"]');
     for (var i = 0; i < links.length; i++) {
       try {
         var u = new URL(links[i].href, location.href);
         if (u.hostname !== "app.mdhub.md") continue;
+        if (!u.searchParams.has("lang")) u.searchParams.set("lang", siteLang);
         KEYS.forEach(function (k) {
           if (current[k] && !u.searchParams.has(k)) u.searchParams.set(k, current[k]);
         });
