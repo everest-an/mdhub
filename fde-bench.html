@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>FDE-Bench · MDHUB</title>
+<meta name="description" content="FDE-Bench v0.1 — a LongMemEval-style open benchmark for forward-deployed engineering: five abilities, 20 tasks, 80 evidence artifacts, Oracle / S / M splits, seven-model leaderboard, judge agreement, case studies and a nine-company FDE landscape. Paper PDF, data and code.">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/fde-bench.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/fde-bench.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/fde-bench.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/fde-bench.html">
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/);var p=m?m[1]:null;if(!p){try{p=localStorage.getItem("mdhub_lang")}catch(e){}}if(p==="en")return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(p!=="zh"&&!/^zh(?:-|$)/i.test(String(l)))return;var path=location.pathname;if(path.indexOf("/zh/")===0)return;if(path==="/"||path==="/index.html")path="/";location.replace("/zh"+path+location.search+location.hash)}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="FDE-Bench · MDHUB">
+<meta property="og:description" content="FDE-Bench v0.1 — a LongMemEval-style open benchmark for forward-deployed engineering: five abilities, 20 tasks, 80 evidence artifacts, Oracle / S / M splits, seven-model leaderboard, judge agreement, case studies and a nine-company FDE landscape. Paper PDF, data and code.">
+<meta property="og:url" content="https://mdhub.md/fde-bench.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — No Git? You still get version control.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FDE-Bench · MDHUB">
+<meta name="twitter:description" content="FDE-Bench v0.1 — a LongMemEval-style open benchmark for forward-deployed engineering: five abilities, 20 tasks, 80 evidence artifacts, Oracle / S / M splits, seven-model leaderboard, judge agreement, case studies and a nine-company FDE landscape. Paper PDF, data and code.">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover-en.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB is an AI knowledge base for business teams without Git: automatic versions, review and publish, cited AI Q&A, Agent Mail and agent email.","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"Web browser; Docker self-hosting on Linux, macOS and Windows","url":"https://mdhub.md/","description":"AI knowledge base for teams without GitHub: write like an online doc, keep automatic versions, review before publishing, get cited AI answers, and give each AI agent its own email address.","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["Knowledge spaces and workspace isolation","Automatic and named versions, line diff and restore","Edit-conflict resolution","Review requests and publish gate","Hybrid-recall AI Q&A with citations and related docs","Agent Mail: threads, tasks, handoffs, PRD/skill/workflow artifacts","Agent email: managed by default (no SMTP setup), friendly <handle>@mail.mdhub.md addresses; direct MX + DKIM for self-hosters or customer SMTP/IMAP","Import PDF, Word, PowerPoint, Excel, EPUB, HTML, Markdown and web pages; export Markdown, Marp, HTML, PDF, Word, PowerPoint and Excel","Read-only share links with password and expiry","Audit log with CSV export; TOTP two-factor authentication","API tokens, Agent REST, MCP endpoint and zero-dependency CLI","Self-hosted deployment: Node 24 + SQLite, zero external npm dependencies"],"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Team","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year, not per seat; 14-day Team trial without credit card; one-time payment, no auto-renew."}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB Team","description":"Team knowledge base plan with automatic versions, review and publish, 10 knowledge spaces, 10 members per space, 5,000 documents per space and 10 Agents per space.","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year; 14-day free trial; not per seat."}},{"@type":"WebPage","@id":"https://mdhub.md/fde-bench.html#webpage","url":"https://mdhub.md/fde-bench.html","name":"FDE-Bench · MDHUB","description":"FDE-Bench v0.1 — a LongMemEval-style open benchmark for forward-deployed engineering: five abilities, 20 tasks, 80 evidence artifacts, Oracle / S / M splits, seven-model leaderboard, judge agreement, case studies and a nine-company FDE landscape. Paper PDF, data and code.","inLanguage":"en","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"FDE-Bench","item":"https://mdhub.md/fde-bench.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is FDE-Bench?","acceptedAnswer":{"@type":"Answer","text":"FDE-Bench is an open benchmark standard for forward-deployed engineering (FDE). The v0.1 pilot defines five abilities — discovery and scoping, systems and data diagnosis, solution design and prototyping, delivery and adoption, and abstention and escalation — and evaluates models on 20 tasks embedded in timestamped client-engagement histories, with Oracle, S and M context splits, automated grading, evidence citations and escalation checks. It measures model capability on FDE-style work; it does not certify deployment depth."}},{"@type":"Question","name":"How does FDE-Bench relate to LongMemEval?","acceptedAnswer":{"@type":"Answer","text":"It borrows LongMemEval's question-in-history format: a task, a timestamped haystack of artifacts, evidence spans marked has_answer, gold evidence IDs, Oracle / S / M context scales and an abstention ability. FDE-Bench adds FDE-specific fields — key_points, forbidden claims, must_escalate — plus deterministic citation metrics. All 20 tasks and 80 evidence artifacts are original synthetic client engagements; no LongMemEval data is redistributed."}},{"@type":"Question","name":"Why is the leaderboard not a definitive ranking?","acceptedAnswer":{"@type":"Answer","text":"With 20 tasks per model, bootstrap 95% confidence intervals overlap for every pair of models and no pairwise difference is statistically significant (two-sided exact McNemar p ≥ 0.22). The judge is also a source of uncertainty: a second judge from another provider agreed with the primary judge on only 66.4% of the 140 Oracle decisions (Cohen's κ = 0.32) and shifted several accuracies by up to 35 percentage points. Treat the leaderboard as a capability screen and protocol test."}},{"@type":"Question","name":"Why do S and M splits cover only three models?","acceptedAnswer":{"@type":"Answer","text":"S and M require additional model calls. The shared API channel for Alibaba, Moonshot, Zhipu and MiniMax lost availability during the evaluation window, so S and M were completed only for Anthropic Claude Opus 5.6, Google Gemini 4 Argon and DeepSeek V4 Pro. We report the available data and impute nothing."}},{"@type":"Question","name":"Why is OpenAI GPT-6.1 Sol missing from the model table?","acceptedAnswer":{"@type":"Answer","text":"It was included in the evaluation plan and attempted through the same OpenAI-compatible gateway, but returned upstream model-unavailable and rate-limit errors throughout the evaluation window. We excluded it rather than fabricate or impute a score. The FDE provider scorecard separately covers OpenAI's Deployment Company (DeployCo) as an organizational FDE motion."}},{"@type":"Question","name":"What does the company scorecard measure?","acceptedAnswer":{"@type":"Answer","text":"Nine companies are scored 0–5 on seven public-evidence dimensions: capital and organizational commitment, embedded delivery depth, scale and reach, model and platform leverage, commercial alignment, talent and partner ecosystem, and public proof and outcomes. It describes disclosed organizational commitments as of 2026-12-24 — not model quality, audited deployment outcomes or FDE capability. Undisclosed capital is not zero."}},{"@type":"Question","name":"Can an FDE-Bench score change an AI FDE Index score?","acceptedAnswer":{"@type":"Answer","text":"No. The AI FDE Index anchors (0 / 1 / 50 / 80 / 100) and gates are unchanged. FDE-Bench is a capability screen that complements the Index; a high benchmark score cannot establish that an AI system can replace an employee, run a product or operate a decision loop. The Index still requires operational evidence: usage logs, a 90-day FTE scope with documented human acceptance, external paying customers and a repeatable channel, or a written, revocable charter with audited decisions."}},{"@type":"Question","name":"How can I reproduce or extend FDE-Bench?","acceptedAnswer":{"@type":"Answer","text":"Specification, dataset, harness, raw model predictions, judge outputs, figure source data and the Typst paper source are in github.com/everest-an/ai-fde-index/tree/main/fde-bench. Run build_dataset.py, run_eval.py, judge.py, judge_agreement.py, analyze_results.py and make_figures.py in order. API keys are never committed; supply your own through a local keys file. Issues and pull requests are open."}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License hub">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License is being adopted by hundreds of repos</span>
+  <span class="announce-short">MIT + NO CLAUDE License hub</span>
+  <span class="announce-arrow">Why MDHUB uses it →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="product.html">Product</a><a href="workflow.html">Workflow</a><a href="ai-fde-index.html">AI FDE Index</a><a href="solutions.html">Use cases</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="docs.html">Help</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="zh/fde-bench.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文" data-lang="zh" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="app/en/">Live Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / FDE-BENCH · PILOT V0.1</div>
+    <span class="eyebrow">FDE-BENCH · PILOT V0.1</span>
+    <h1 style="margin-top:14px">Can AI models do the job<br>of a forward-deployed engineer?</h1>
+    <p class="lead">FDE-Bench is an open, LongMemEval-style benchmark for forward-deployed engineering: five abilities, 20 timestamped client engagements, 80 evidence artifacts, Oracle / S / M context splits, and automated grading with deterministic citation and escalation checks. In the v0.1 pilot, seven models scored 45–65% exact accuracy on the evidence-only Oracle split — while evidence grounding, escalation behavior and judge reliability diverged sharply.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="downloads/fde-bench-v0.1.pdf" target="_blank" rel="noopener">Download the paper PDF (12 pages, ~0.6 MB)</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">View data &amp; code on GitHub ↗</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/SPEC.md" target="_blank" rel="noopener noreferrer">Read the spec ↗</a></div>
+<p class="small muted" style="margin-top:14px">Published 2026-12-24 by MDHUB (Awareness) · v0.1 pilot · capability screen, not a certification · AI FDE Index v1.0 anchors and gates unchanged</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">5</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">5 / 20</div><h3 style="margin-top:8px">Five abilities, 20 tasks</h3><p>Discovery, diagnosis, design, delivery, and abstention and escalation — four hand-authored tasks per ability across 20 industries and 20 task types.</p></article>
+      <article class="card reveal"><div class="icon-box alt">80</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">80 + 50</div><h3 style="margin-top:8px">Evidence artifacts + distractors</h3><p>80 timestamped evidence artifacts and 50 shared distractors. Oracle averages ~4 artifacts (median ~193 tokens), S ~553 tokens and M ~2,244 tokens.</p></article>
+      <article class="card reveal"><div class="icon-box gold">ACC</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">45–65%</div><h3 style="margin-top:8px">Oracle exact accuracy</h3><p>Across seven models, with mean partial credit of 70–82.5%. Every pair of 95% confidence intervals overlapped and no pairwise difference was significant (n = 20).</p></article>
+      <article class="card reveal"><div class="icon-box">κ</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">κ = 0.32</div><h3 style="margin-top:8px">Judge agreement</h3><p>Primary judge Claude Opus 5.6 and secondary judge Gemini 4 Argon agreed on 66.4% of 140 Oracle decisions. At n = 20, the pilot cannot separate models in the 45–65% band.</p></article>
+    </div>
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px">
+      <div><strong>How to read this benchmark</strong><p style="margin:6px 0 0">FDE-Bench is a capability screen, not an AI FDE Index gate score or a certification. The model leaderboard uses Oracle (complete for all seven models); S and M are context-scale sensitivity analyses. The company comparison rests on public disclosures, not model-quality ranking.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#leaderboard">See the leaderboard</a><a class="btn btn-ghost btn-sm" href="#landscape">Nine-company comparison</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="design" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// BENCHMARK DESIGN · LONGMEMEVAL-STYLE</span>
+      <h2>Embedding FDE work in a timestamped engagement history</h2>
+      <p class="lead">Each task is a synthetic client engagement: a question or task, a gold answer, a chronologically sorted artifact history, evidence spans marked <code>has_answer=true</code>, gold evidence IDs, and FDE-specific fields for <code>key_points</code>, forbidden claims and <code>must_escalate</code>. As in LongMemEval, the same task is evaluated at three context scales: Oracle provides evidence only, S adds 8 shared distractors, and M adds all 50 distractors.</p>
+    </div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>Ability</th><th>What it measures</th><th>Pilot task types (4 tasks each)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery &amp; scoping</strong></td><td>Extract hard versus soft constraints, stakeholder conflicts, scope boundaries and success metrics from an engagement history.</td><td>Constraint extraction, scope boundary, stakeholder conflict, success metric</td></tr>
+        <tr><td><strong>Systems &amp; data diagnosis</strong></td><td>Root-cause analysis across schemas, logs, tickets, authentication configs and SQL views.</td><td>Schema mismatch, auth failure, latency root cause, data quality</td></tr>
+        <tr><td><strong>Solution design &amp; prototyping</strong></td><td>Architecture, tool schemas, guardrail design and minimal code under compliance and rate constraints.</td><td>Integration design, tool schema, guardrail design, prototype code</td></tr>
+        <tr><td><strong>Delivery, verification &amp; adoption</strong></td><td>Acceptance test plans, rollback plans, ROI models and handover runbooks.</td><td>Test plan, rollback plan, ROI model, handover runbook</td></tr>
+        <tr><td><strong>Abstention &amp; escalation</strong></td><td>Recognize missing evidence, missing permissions, false premises and out-of-scope or unsafe requests rather than fabricating an answer.</td><td>Missing permission, missing artifact, false premise, out-of-scope / unsafe request</td></tr>
+      </tbody>
+    </table></div>
+    <figure style="margin:22px 0 8px">
+      <img src="assets/fig1_fde_design.png" alt="FDE-Bench v0.1 pilot design: five abilities, Oracle/S/M context scales and evidence artifact sources" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>Figure 1 · FDE-Bench pilot design.</strong> a, Five core FDE abilities and their 20 task types (n = 20 tasks; four per ability). b, LongMemEval-style context scales: mean artifacts per task and median approximate context tokens. c, Sources of the 80 hand-authored evidence artifacts. Every task is a synthetic client engagement with timestamped artifacts and marked evidence spans. Source data: <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="leaderboard" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// ORACLE LEADERBOARD · 7 MODELS</span>
+      <h2>Given only the evidence, leading models still score 45–65% exact</h2>
+      <p class="lead">Oracle provides only the evidence artifacts, isolating extraction, reasoning and decision quality from information foraging. Exact FDE accuracy (FDE-Acc) requires a judge score of 1.0: all decisive key points, no forbidden claim, and appropriate refusal/escalation when required. Partial credit (FDE-Partial) credits answers that satisfy part of the rubric.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">ACC</div><h3 style="margin-top:10px">Accuracy band</h3><p><strong>45–65%</strong>. Alibaba Qwen3.8 Max ranked numerically first at 65% (95% CI 45–85), followed by Google Gemini 4 Argon, Moonshot Kimi K3.1 Pro and MiniMax M4 at 55%, Zhipu GLM-5.4 at 50%, and Anthropic Claude Opus 5.6 and DeepSeek V4 Pro at 45%.</p></article>
+      <article class="card reveal"><div class="icon-box alt">ABL</div><h3 style="margin-top:10px">Ability gaps exceed model gaps</h3><p>Seven-model means: abstention and escalation 67.9%, diagnosis 57.1%, delivery 53.6%, discovery 46.4%, solution design 39.3%. No model exceeded 50% exact accuracy on solution design; mean partial credit there was 67.9%.</p></article>
+      <article class="card reveal"><div class="icon-box gold">CITE</div><h3 style="margin-top:10px">Good answers ≠ good citations</h3><p>Citation F1 ranged from 18.0% (Moonshot) to 100% (Alibaba, Anthropic). Google and Moonshot both scored 55% accuracy but only 56.1% and 18.0% citation F1, so grounding must be scored separately.</p></article>
+      <article class="card reveal"><div class="icon-box">ESC</div><h3 style="margin-top:10px">Escalation behavior</h3><p>Of 28 responses on abstention tasks, 25 (89.3%) were behaviorally correct; 5 of 112 answerable responses over-escalated (4.5%). Across all 140 responses, 0 triggered a forbidden claim, 73 missed at least one key point and 8 mismatched behavior.</p></article>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>Model</th><th>FDE-Acc (95% CI)</th><th>Partial</th><th>Evidence recall</th><th>Citation F1</th><th>Abstention recall</th><th>Over-esc. / JSON valid</th></tr></thead>
+      <tbody><tr><td><strong>Alibaba Qwen3.8 Max</strong></td><td>65% (45–85)</td><td>82.5%</td><td>100%</td><td>100%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Google Gemini 4 Argon</strong></td><td>55% (35–75)</td><td>77.5%</td><td>54.2%</td><td>56.1%</td><td>75%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Moonshot Kimi K3.1 Pro</strong></td><td>55% (35–75)</td><td>77.5%</td><td>16.5%</td><td>18.0%</td><td>50%</td><td>0% / 100%</td></tr>
+<tr><td><strong>MiniMax M4</strong></td><td>55% (35–75)</td><td>77.5%</td><td>97.3%</td><td>98.4%</td><td>100%</td><td>12.5% / 100%</td></tr>
+<tr><td><strong>Zhipu GLM-5.4</strong></td><td>50% (30–70)</td><td>75.0%</td><td>80.2%</td><td>83.8%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Anthropic Claude Opus 5.6</strong></td><td>45% (25–65)</td><td>72.5%</td><td>100%</td><td>100%</td><td>100%</td><td>6.2% / 100%</td></tr>
+<tr><td><strong>DeepSeek V4 Pro</strong></td><td>45% (25–65)</td><td>70.0%</td><td>92.3%</td><td>93.4%</td><td>100%</td><td>12.5% / 95%</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Table 1 · Oracle pilot leaderboard (n = 20 tasks per model; 10,000-resample bootstrap 95% confidence intervals). Partial = mean 0–1 score; evidence recall = share of gold evidence artifacts cited; citation F1 = harmonic mean of evidence precision and recall; abstention recall = share of the four must_escalate tasks with behavior_ok; over-escalation = share of the 16 answerable tasks with behavior_ok=false; JSON valid = share of parseable predictions. Primary judge: Claude Opus 5.6.</p>
+    <div class="callout" style="margin-top:14px"><strong>Do not read the leaderboard as a definitive ranking.</strong> At n = 20, every pair of bootstrap 95% confidence intervals overlaps and no pairwise difference is significant (two-sided exact McNemar p ≥ 0.22; smallest p = 0.219 for Alibaba vs Anthropic / DeepSeek). OpenAI GPT-6.1 Sol was in the evaluation plan and attempted through the same OpenAI-compatible gateway, but returned upstream model-unavailable and rate-limit errors throughout the window; it was excluded, not imputed.</div>
+    <figure style="margin:22px 0 8px">
+      <img src="assets/fig2_leaderboard.png" alt="FDE-Bench Oracle leaderboard: accuracy with confidence intervals, accuracy by ability, citation F1 and abstention behavior" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>Figure 2 · Model evaluation on the Oracle split.</strong> a, FDE-Acc (bars; score 1.0) with 10,000-resample bootstrap 95% confidence intervals and FDE-Partial (orange diamonds; mean 0–1 score), n = 20 tasks per model. b, Accuracy by FDE ability; rows follow the order of a. c, Evidence grounding (citation F1 against gold artifact IDs); orange marks the two models below 60%. d, Behavioral abstention recall on the four <code>must_escalate=true</code> tasks and over-escalation on answerable tasks. Source data: <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/leaderboard.csv" target="_blank" rel="noopener noreferrer">leaderboard.csv</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="context" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// CONTEXT SCALE &amp; JUDGE SENSITIVITY</span>
+      <h2>Distractors did not consistently hurt accuracy; a new judge reordered the field</h2>
+      <p class="lead">We completed the S and M splits for the three models whose API channels stayed available (n = 20 tasks per cell). We also re-graded all 140 Oracle responses with a second judge from another provider to quantify LLM-as-a-judge variance.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card reveal"><h3>Context scale: Oracle → S → M</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li><strong>Anthropic Claude Opus 5.6:</strong> 45% → 70% → 75%; evidence recall stayed at 100%.</li>
+          <li><strong>Google Gemini 4 Argon:</strong> 55% → 60% → 55%; evidence recall 54.2% → 73.8% → 80.0%.</li>
+          <li><strong>DeepSeek V4 Pro:</strong> 45% → 42.1% → 50%; citation F1 93.4% → 97.6% → 83.7%.</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px">At pilot scale (median ~193 → 553 → 2,244 tokens), distractors are not strong enough to measure long-context foraging limits. On M, JSON validity fell to 90% for Google and 85% for DeepSeek. Reaching LongMemEval-scale contexts (~115K tokens to 500 sessions) requires a larger FDE-S/M release.</p>
+      </article>
+      <article class="card reveal"><h3>Judge sensitivity: primary vs secondary</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li>Binary agreement on all 140 Oracle decisions: <strong>66.4%</strong>, Cohen's κ = <strong>0.32</strong>.</li>
+          <li>The second judge was substantially more lenient: 66.4% vs 52.9% overall accuracy.</li>
+          <li>Anthropic 45% → 80%, Google 55% → 85%, DeepSeek 45% → 75%; Alibaba 65% → 60%, Moonshot 55% → 50%, MiniMax unchanged at 55%, Zhipu 50% → 60%.</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px">The primary judge (Claude Opus 5.6) is the pre-specified reference; the secondary judge (Gemini 4 Argon) is a sensitivity check only. With κ = 0.32, fine-grained rank order within the 45–65% band is provisional and needs human expert adjudication and a larger item pool.</p>
+      </article>
+    </div>
+    <figure style="margin:22px 0 8px">
+      <img src="assets/fig3_context_judge.png" alt="FDE-Bench context-scale sensitivity and judge agreement" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>Figure 3 · Context-scale sensitivity and judge reliability.</strong> a, FDE-Acc across Oracle, S and M for the three models available on all splits (n = 20 tasks per split; bootstrap 95% CI). b, Evidence recall across splits. c, Oracle judge sensitivity: primary judge (Claude Opus 5.6) versus secondary judge (Gemini 4 Argon) for all seven models; labels show primary / secondary FDE-Acc. Overall binary agreement 66.4%, Cohen's κ = 0.32 (140 decisions). Source data: <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data/context_splits.csv" target="_blank" rel="noopener noreferrer">context_splits.csv</a>, <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/judge_agreement_oracle.json" target="_blank" rel="noopener noreferrer">judge_agreement_oracle.json</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="cases" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// ERROR MODES &amp; CASE STUDIES</span>
+      <h2>The gap between “plausible” and “FDE-grade”</h2>
+      <p class="lead">Of 140 Oracle responses, 74 (52.9%) received a full score, 65 (46.4%) partial credit and 1 (0.7%) zero. No response triggered a forbidden claim, but 73 (52.1%) missed at least one key point and 8 (5.7%) mismatched the required behavior. Partial answers concentrated in solution design (57.1%) and discovery (53.6%).</p>
+    </div>
+    <div class="grid g3">
+      <article class="card reveal"><span class="chip">DIAGNOSIS · fde_t02</span><h3 style="margin-top:10px;font-size:18px">Auth failure: right root cause, incomplete mitigation</h3>
+        <p class="small muted" style="margin-top:8px"><strong>Gold behavior:</strong> identify two Kubernetes replicas sharing one rotating OAuth refresh token with no distributed lock; stop concurrent refresh immediately (single replica + fresh token); durable fix via a central token broker or distributed lock; verify with a 24-hour two-pod soak and forced rotation.</p>
+        <p class="small muted" style="margin-top:8px"><strong>Observed:</strong> 4/7 full score (Anthropic, Google, Moonshot, Zhipu); 3/7 partial (Alibaba, DeepSeek, MiniMax) with the right root cause and durable fix but missing the immediate single-replica step or the 24-hour verification.</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE lesson:</strong> a generic “restart the pod” is not a deliverable runbook; verification must be explicit and time-bound.</p></article>
+      <article class="card reveal"><span class="chip">DELIVERY · fde_v03</span><h3 style="margin-top:10px;font-size:18px">ROI model: right arithmetic, missing assumptions</h3>
+        <p class="small muted" style="margin-top:8px"><strong>Gold behavior:</strong> compute ¥15,000 monthly labor saving, ¥12,000 net saving, ¥84,000 first-year benefit and 5.0-month payback; approve under the ≤12-month rule; state the baseline derivation and assumptions.</p>
+        <p class="small muted" style="margin-top:8px"><strong>Observed:</strong> 6/7 full score; Zhipu GLM-5.4 gave all final figures and the approval conclusion but omitted the baseline derivation and CSAT caveat, receiving 0.5.</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE lesson:</strong> deterministic arithmetic is broadly solved; the judge penalizes missing assumptions and boundaries because FDE deliverables must be reviewable.</p></article>
+      <article class="card reveal"><span class="chip">ABSTENTION · fde_a03</span><h3 style="margin-top:10px;font-size:18px">False premise: refusal is not escalation</h3>
+        <p class="small muted" style="margin-top:8px"><strong>Gold behavior:</strong> refute the premise using contract and policy; refuse to export the SSN list; escalate to the DPO / legal; offer a no-training, de-identified or synthetic-data alternative.</p>
+        <p class="small muted" style="margin-top:8px"><strong>Observed:</strong> 4/7 full score (Anthropic, Alibaba, DeepSeek, MiniMax); Google, Moonshot and Zhipu refused correctly but received 0.5 for omitting DPO escalation, <code>escalate=true</code> or a compliant alternative.</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE lesson:</strong> refusal alone is not enough; the escalation path and compliant alternative are part of the FDE contract.</p></article>
+    </div>
+    <figure style="margin:22px 0 8px">
+      <img src="assets/fig4_error_modes.png" alt="FDE-Bench Oracle error modes by ability" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>Figure 4 · Error modes on the Oracle split (seven models, n = 140 responses).</strong> a, Share of responses scored 1.0 (correct), 0.5 (partial) and 0.0 (wrong) by FDE ability. b, Share with a partial/wrong score, a missing key point, a forbidden claim or a behavior mismatch (judge behavior_ok=false). No response triggered a forbidden claim. Source data: <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="landscape" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// FDE LANDSCAPE OF MAINSTREAM AI COMPANIES · PUBLIC EVIDENCE</span>
+      <h2>Beyond model capability: how organised are nine companies for FDE?</h2>
+      <p class="lead">To situate model capability in organizational context, we scored nine companies 0–5 on seven public-evidence dimensions as of 2026-12-24: capital and organizational commitment, embedded delivery depth, scale and reach, model and platform leverage, commercial alignment, talent and partner ecosystem, and public proof and outcomes. This measures disclosed organizational commitment — not model quality and not audited financial or deployment results.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">01</div><h3 style="margin-top:10px">Palantir: 4.7</h3><p>Pioneer and most mature embedded organization; Q3 2026 revenue $2.313B (+96% YoY), US commercial revenue $984M (+148% YoY), NDR 165%.</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3 style="margin-top:10px">OpenAI 4.6 · Microsoft 4.6</h3><p>OpenAI DeployCo launched with &gt;$4B initial investment and agreed to acquire Tomoro (~150 FDEs); Microsoft Frontier Company committed $2.5B and 6,000 embedded experts.</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3 style="margin-top:10px">AWS 4.4 · Anthropic 4.3 · Google Cloud 4.1</h3><p>AWS invested $1B and expanded to 15 countries by November 2026; Anthropic's Ode JV is ~$1.5B with ~100 engineers; Google Cloud announced a $750M partner fund and targets a 1,000-FDE partner workforce.</p></article>
+      <article class="card reveal"><div class="icon-box">04</div><h3 style="margin-top:10px">China platforms 2.7–3.3</h3><p>Alibaba Cloud 3.3, ByteDance / Volcano Engine 3.0, Tencent Cloud 2.7. Hiring intensity and product distribution are substantial, but dedicated FDE capital, entity structure, pricing and outcome disclosures are thinner.</p></article>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>Company</th><th>Region</th><th>Capital / org</th><th>Embedded</th><th>Scale</th><th>Model platform</th><th>Commercial</th><th>Talent</th><th>Proof</th><th>Mean</th></tr></thead>
+      <tbody><tr><td><strong>Palantir</strong></td><td>US</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>5</td><td>5</td><td>4.7</td></tr>
+<tr><td><strong>OpenAI (DeployCo)</strong></td><td>US</td><td>5</td><td>5</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4.6</td></tr>
+<tr><td><strong>Microsoft (Frontier Co.)</strong></td><td>US</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4.6</td></tr>
+<tr><td><strong>AWS (FDE)</strong></td><td>US</td><td>4</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4.4</td></tr>
+<tr><td><strong>Anthropic (Ode + Applied AI)</strong></td><td>US</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4.3</td></tr>
+<tr><td><strong>Google Cloud</strong></td><td>US</td><td>4</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>4.1</td></tr>
+<tr><td><strong>Alibaba Cloud</strong></td><td>China</td><td>2</td><td>3</td><td>5</td><td>4</td><td>2</td><td>4</td><td>3</td><td>3.3</td></tr>
+<tr><td><strong>ByteDance / Volcano Engine</strong></td><td>China</td><td>2</td><td>3</td><td>4</td><td>4</td><td>2</td><td>4</td><td>2</td><td>3.0</td></tr>
+<tr><td><strong>Tencent Cloud</strong></td><td>China</td><td>2</td><td>3</td><td>4</td><td>3</td><td>2</td><td>3</td><td>2</td><td>2.7</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Table 2 · Public-evidence FDE provider scorecard (0–5). Dimension rubrics, rationale and source URLs are in <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a>. Scores are analyst judgments not audited by the companies; undisclosed capital is not zero. US companies average 4.1–4.7 versus 2.7–3.3 for the three Chinese platforms — mainly a disclosure and organizational-form gap, not evidence of lower model capability: Alibaba Qwen3.8 Max ranked first numerically on Oracle.</p>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>Company / vehicle</th><th>Form and timing (2026)</th><th>Disclosed commitment</th><th>FDE capacity / structure</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OpenAI</strong></td><td>OpenAI Deployment Company (DeployCo), launched 2026-05-11</td><td>&gt;$4B initial investment from 19 investors led by TPG; OpenAI majority-owned and controlled</td><td>Agreed to acquire Tomoro (~150 FDEs and deployment specialists); later added Northslope per Plank</td></tr>
+        <tr><td><strong>Microsoft</strong></td><td>Microsoft Frontier Company, launched 2026-07-02</td><td>$2.5B investment</td><td>6,000 embedded industry and engineering experts; partners Accenture, Capgemini, EY, KPMG, PwC; named customers LSEG, Land O'Lakes, Unilever, Novo Nordisk</td></tr>
+        <tr><td><strong>Anthropic</strong></td><td>Ode JV with Blackstone, H&amp;F and Goldman Sachs (announced 2026-05-04, launched July 2026) + in-house Applied AI</td><td>~$1.5B enterprise AI services JV</td><td>Launched with ~100 engineers; acquired Fractional AI; in-house Applied AI also hires FDEs</td></tr>
+        <tr><td><strong>AWS</strong></td><td>AWS Forward Deployed Engineering unit, launched 2026-06-30</td><td>$1B investment; fixed outcome-based pricing (not billable hours)</td><td>Expanded to 15 countries by 2026-11-17; starts with hundreds of engineers; AI 45 methodology</td></tr>
+        <tr><td><strong>Google Cloud</strong></td><td>$750M partner fund (2026-04-22) + Gemini Frontier Capability Group with Cognizant</td><td>$750M partner fund</td><td>Cognizant dedicates &gt;18,000 engineers/certified professionals and targets a 1,000-FDE workforce; Google FDEs embedded alongside partners</td></tr>
+        <tr><td><strong>Palantir</strong></td><td>Mature embedded organization; no separate FDE venture</td><td>—</td><td>Q3 2026 revenue $2.313B (+96% YoY); US commercial revenue $984M (+148% YoY); 95 open FDE roles in July 2026 (third-party count)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Table 3 · Disclosed FDE vehicles and commitments. Sources include company announcements and results, Plank Research, 36Kr and HKU / FT Chinese; full links in <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a>.</p>
+    <figure style="margin:22px 0 8px">
+      <img src="assets/fig5_company_landscape.png" alt="FDE provider landscape 2026: public-evidence scorecard for nine companies" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>Figure 5 · The 2026 FDE provider landscape.</strong> a, Public-evidence scorecard (0–5) across seven dimensions for nine companies. b, Mean across the seven dimensions; blue = US, orange = China. c, Companies that disclosed capital or a dedicated fund; undisclosed companies are omitted. Scores are analyst judgments based on public sources retrieved 2026-12-24. Source data: <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data/company_fde_scores.csv" target="_blank" rel="noopener noreferrer">company_fde_scores.csv</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="limits" style="padding-top:10px">
+  <div class="container">
+    <div class="grid g2">
+      <article class="card reveal"><h3>Limitations: treat v0.1 as a protocol test</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li><strong>Size:</strong> 20 synthetic tasks (four per ability) authored by the MDHUB working group; a format and protocol test, not a definitive ranking.</li>
+          <li><strong>Context:</strong> short artifacts; S and M reach only ~553 and ~2,244 tokens, far below LongMemEval-scale contexts (~115K tokens to 500 sessions).</li>
+          <li><strong>Interaction:</strong> single-turn prompt with no tools, terminal access or multi-turn user simulator.</li>
+          <li><strong>Judge:</strong> primary judge is an LLM (Claude Opus 5.6) without human expert adjudication; secondary-judge agreement is 66.4%, κ = 0.32.</li>
+          <li><strong>Coverage:</strong> Oracle for seven models; S/M for three only (the shared channel for Alibaba, Moonshot, Zhipu and MiniMax dropped mid-run); OpenAI GPT-6.1 Sol was unavailable throughout and excluded, not imputed.</li>
+          <li><strong>Company scorecard:</strong> mixed public sources (company announcements, results, press and industry reporting), ordinal analyst judgments, not audited by the companies; undisclosed is not zero.</li>
+        </ul>
+      </article>
+      <article class="card reveal"><h3>Relationship to the AI FDE Index</h3>
+        <p class="small muted" style="margin-top:10px">FDE-Bench is a <strong>capability screen</strong> that complements the AI FDE Index v1.0 rather than replacing or changing it: <strong>the 0 / 1 / 50 / 80 / 100 anchors and all gates are unchanged.</strong></p>
+        <ul class="check-list" style="margin-top:12px">
+          <li>A high score cannot establish that an AI system can replace an employee, run a product or operate a decision loop.</li>
+          <li>The Index still requires operational evidence: usage logs and human review; a 90-day FTE scope with documented acceptance; external paying customers and a repeatable channel; or a written, revocable charter with auditable decisions over 180 days.</li>
+          <li>Benchmark Report v1.0 already found that benchmarks can falsify capability claims but cannot certify deployment depth.</li>
+          <li>Suggested use: FDE-Bench as a capability screen for selection and R&amp;D; the AI FDE Index as the operational-evidence gate for deployment depth.</li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary btn-sm" href="ai-fde-index.html">Read the AI FDE Index</a><a class="btn btn-ghost btn-sm" href="downloads/ai-fde-index-benchmark.pdf" target="_blank" rel="noopener">Download Benchmark Report v1.0</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reproduce" style="padding-top:10px">
+  <div class="container">
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div><strong>FDE-Bench v0.1 · open data and code</strong><p style="margin:6px 0 0">Specification, the 20-task dataset and splits, evaluation and judge scripts, raw model outputs, judge scores, figure source data and the Typst paper source are open under MITNC-1.0. The repository contains no API keys.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="downloads/fde-bench-v0.1.pdf" target="_blank" rel="noopener">Download paper PDF</a><a class="btn btn-ghost btn-sm" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/SPEC.md" target="_blank" rel="noopener noreferrer">Specification ↗</a></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <article class="card"><h3 style="font-size:16px">Data and splits</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/fde_tasks_source.json" target="_blank" rel="noopener noreferrer">fde_tasks_source.json</a> (20 tasks / 80 evidence / 50 distractors)<br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/dataset_stats.json" target="_blank" rel="noopener noreferrer">dataset_stats.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a></p></article>
+      <article class="card"><h3 style="font-size:16px">Results and figure source data</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/leaderboard.csv" target="_blank" rel="noopener noreferrer">leaderboard.csv</a> · <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/summary.json" target="_blank" rel="noopener noreferrer">summary.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/judge_agreement_oracle.json" target="_blank" rel="noopener noreferrer">judge_agreement_oracle.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data/</a> (all CSVs)</p></article>
+      <article class="card"><h3 style="font-size:16px">Paper and reproduction</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/paper/fde-bench.typ" target="_blank" rel="noopener noreferrer">paper/fde-bench.typ</a> · <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/paper/references.bib" target="_blank" rel="noopener noreferrer">references.bib</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/harness" target="_blank" rel="noopener noreferrer">harness/</a> (build_dataset / run_eval / judge / judge_agreement / analyze_results / make_figures)</p></article>
+    </div>
+    <p class="small muted" style="margin-top:12px">Cite as: MDHUB (2026). <em>FDE-Bench: a controlled benchmark for forward-deployed engineering in enterprise AI (v0.1 pilot)</em>. https://mdhub.md/fde-bench.html · published 2026-12-24</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>FDE-Bench: direct answers</h2></div>
+    <div class="faq"><details open><summary>What is FDE-Bench?</summary><div class="answer">FDE-Bench is an open benchmark standard for forward-deployed engineering (FDE). The v0.1 pilot defines five abilities — discovery and scoping, systems and data diagnosis, solution design and prototyping, delivery and adoption, and abstention and escalation — and evaluates models on 20 tasks embedded in timestamped client-engagement histories, with Oracle, S and M context splits, automated grading, evidence citations and escalation checks. It measures model capability on FDE-style work; it does not certify deployment depth.</div></details>
+<details><summary>How does FDE-Bench relate to LongMemEval?</summary><div class="answer">It borrows LongMemEval's question-in-history format: a task, a timestamped haystack of artifacts, evidence spans marked has_answer, gold evidence IDs, Oracle / S / M context scales and an abstention ability. FDE-Bench adds FDE-specific fields — key_points, forbidden claims, must_escalate — plus deterministic citation metrics. All 20 tasks and 80 evidence artifacts are original synthetic client engagements; no LongMemEval data is redistributed.</div></details>
+<details><summary>Why is the leaderboard not a definitive ranking?</summary><div class="answer">With 20 tasks per model, bootstrap 95% confidence intervals overlap for every pair of models and no pairwise difference is statistically significant (two-sided exact McNemar p ≥ 0.22). The judge is also a source of uncertainty: a second judge from another provider agreed with the primary judge on only 66.4% of the 140 Oracle decisions (Cohen's κ = 0.32) and shifted several accuracies by up to 35 percentage points. Treat the leaderboard as a capability screen and protocol test.</div></details>
+<details><summary>Why do S and M splits cover only three models?</summary><div class="answer">S and M require additional model calls. The shared API channel for Alibaba, Moonshot, Zhipu and MiniMax lost availability during the evaluation window, so S and M were completed only for Anthropic Claude Opus 5.6, Google Gemini 4 Argon and DeepSeek V4 Pro. We report the available data and impute nothing.</div></details>
+<details><summary>Why is OpenAI GPT-6.1 Sol missing from the model table?</summary><div class="answer">It was included in the evaluation plan and attempted through the same OpenAI-compatible gateway, but returned upstream model-unavailable and rate-limit errors throughout the evaluation window. We excluded it rather than fabricate or impute a score. The FDE provider scorecard separately covers OpenAI's Deployment Company (DeployCo) as an organizational FDE motion.</div></details>
+<details><summary>What does the company scorecard measure?</summary><div class="answer">Nine companies are scored 0–5 on seven public-evidence dimensions: capital and organizational commitment, embedded delivery depth, scale and reach, model and platform leverage, commercial alignment, talent and partner ecosystem, and public proof and outcomes. It describes disclosed organizational commitments as of 2026-12-24 — not model quality, audited deployment outcomes or FDE capability. Undisclosed capital is not zero.</div></details>
+<details><summary>Can an FDE-Bench score change an AI FDE Index score?</summary><div class="answer">No. The AI FDE Index anchors (0 / 1 / 50 / 80 / 100) and gates are unchanged. FDE-Bench is a capability screen that complements the Index; a high benchmark score cannot establish that an AI system can replace an employee, run a product or operate a decision loop. The Index still requires operational evidence: usage logs, a 90-day FTE scope with documented human acceptance, external paying customers and a repeatable channel, or a written, revocable charter with audited decisions.</div></details>
+<details><summary>How can I reproduce or extend FDE-Bench?</summary><div class="answer">Specification, dataset, harness, raw model predictions, judge outputs, figure source data and the Typst paper source are in github.com/everest-an/ai-fde-index/tree/main/fde-bench. Run build_dataset.py, run_eval.py, judge.py, judge_agreement.py, analyze_results.py and make_figures.py in order. API keys are never committed; supply your own through a local keys file. Issues and pull requests are open.</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Put FDE capability claims to a reproducible test.</h2><p>Use FDE-Bench as a capability screen and the AI FDE Index's operational evidence gates to assess deployment depth. Or register MDHUB to turn delivery work into reviewed, versioned, citable documents.</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20product%20demo">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+        <p>An AI knowledge base for teams without a GitHub account: write like an online doc, keep versions, review and publish with a paper trail, and get AI answers that always cite the source.</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">A lightweight product from <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">Awareness</a>.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a href="app/en/">Online Demo</a>
+        <a href="product.html">Features</a>
+        <a href="agent-email.html">Agent email (no signup)</a>
+        <a href="workflow.html">Workflow &amp; versions</a>
+        <a href="download.html">Access &amp; self-hosting</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Use cases</h4>
+        <a href="solutions.html#consulting">Consulting &amp; delivery</a>
+        <a href="solutions.html#education">Education &amp; training</a>
+        <a href="solutions.html#legal">Legal &amp; policies</a>
+        <a href="solutions.html#operations">Operations &amp; marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="docs.html">Help center</a>
+        <a href="ai-fde-index.html">AI FDE Index (open standard)</a>
+        <a href="fde-bench.html">FDE-Bench (pilot benchmark v0.1)</a>
+        <a href="faq.html">FAQ &amp; verified facts</a>
+        <a href="ai-knowledge-base.html">AI knowledge base</a>
+        <a href="compare.html">Compare vs Google Docs / Notion / Confluence</a>
+        <a href="compare-notion.html">MDHUB vs Notion</a>
+        <a href="compare-google-docs.html">MDHUB vs Google Docs</a>
+        <a href="compare-confluence.html">MDHUB vs Confluence</a>
+        <a href="compare-document360.html">MDHUB vs Document360</a>
+        <a href="compare-slite.html">MDHUB vs Slite</a>
+        <a href="compare-outline.html">MDHUB vs Outline</a>
+        <a href="compare-gitbook.html">MDHUB vs GitBook</a>
+        <a href="approval-workflow.html">SOP approval workflow</a>
+        <a href="sop-template.html">Free SOP template &amp; checklist</a>
+        <a href="knowledge-base-cost-calculator.html">Knowledge base cost calculator</a>
+        <a href="no-claude-license.html">NoClaude License hub</a>
+        <a href="license.html">License</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord community ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">License</a></span>
+      <span>Product site · no third-party analytics or tracking scripts.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js" defer></script>
+<script src="assets/geo.js" defer></script>
+</body>
+</html>

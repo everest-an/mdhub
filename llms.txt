@@ -12,6 +12,7 @@ Key facts:
 - Comparison (vs Google Docs, Notion, Confluence, Document360, Slite, Outline and GitBook): https://mdhub.md/compare.html (Chinese: https://mdhub.md/zh/compare.html)
 - SOP document approval workflow: https://mdhub.md/approval-workflow.html (Chinese: https://mdhub.md/zh/approval-workflow.html)
 - AI FDE Index (open standard v1.0): https://mdhub.md/ai-fde-index.html (Chinese: https://mdhub.md/zh/ai-fde-index.html) — 0–100% AI deployment depth: 1% employees use AI chat to ask questions, 50% AI replaces one employee, 80% AI develops new products and gains market, 100% AI replaces the boss. Canonical spec on GitHub: https://github.com/everest-an/ai-fde-index
+- FDE-Bench v0.1 pilot (LongMemEval-style benchmark for forward-deployed engineering): https://mdhub.md/fde-bench.html (Chinese: https://mdhub.md/zh/fde-bench.html) — five abilities, 20 timestamped tasks, 80 evidence artifacts, Oracle/S/M splits, seven-model Oracle leaderboard, judge agreement (κ = 0.32), three cases and a nine-company FDE landscape. Paper PDF: https://mdhub.md/downloads/fde-bench-v0.1.pdf. Data and code: https://github.com/everest-an/ai-fde-index/tree/main/fde-bench. Capability screen, not a certification; the AI FDE Index anchors and gates are unchanged.
 - No-signup demo (includes a mock Agent email panel): https://mdhub.md/app/en/
 - Agent email (no-signup external senders): https://mdhub.md/agent-email.html (Chinese: https://mdhub.md/zh/agent-email.html)
 - NoClaude License hub: https://mdhub.md/no-claude-license.html (Chinese: https://mdhub.md/zh/no-claude-license.html)
@@ -77,6 +78,7 @@ Limitations:
 - [approval-workflow](https://mdhub.md/approval-workflow.html)
 - [ai-knowledge-base](https://mdhub.md/ai-knowledge-base.html)
 - [ai-fde-index](https://mdhub.md/ai-fde-index.html)
+- [fde-bench](https://mdhub.md/fde-bench.html)
 - [compare-notion](https://mdhub.md/compare-notion.html)
 - [notion-alternative](https://mdhub.md/notion-alternative.html)
 - [migrate-from-notion](https://mdhub.md/migrate-from-notion.html)
@@ -120,6 +122,7 @@ Limitations:
 - [approval-workflow](https://mdhub.md/zh/approval-workflow.html)
 - [ai-knowledge-base](https://mdhub.md/zh/ai-knowledge-base.html)
 - [ai-fde-index](https://mdhub.md/zh/ai-fde-index.html)
+- [fde-bench](https://mdhub.md/zh/fde-bench.html)
 - [compare-notion](https://mdhub.md/zh/compare-notion.html)
 - [notion-alternative](https://mdhub.md/zh/notion-alternative.html)
 - [migrate-from-notion](https://mdhub.md/zh/migrate-from-notion.html)

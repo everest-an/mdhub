@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>FDE-Bench · MDHUB</title>
+<meta name="description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/fde-bench.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/fde-bench.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/fde-bench.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/fde-bench.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="FDE-Bench · MDHUB">
+<meta property="og:description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<meta property="og:url" content="https://mdhub.md/zh/fde-bench.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FDE-Bench · MDHUB">
+<meta name="twitter:description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：托管默认开启（无需配置 SMTP），友好地址 <handle>@mail.mdhub.md，直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/fde-bench.html#webpage","url":"https://mdhub.md/zh/fde-bench.html","name":"FDE-Bench · MDHUB","description":"FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"FDE-Bench","item":"https://mdhub.md/zh/fde-bench.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"FDE-Bench 是什么？","acceptedAnswer":{"@type":"Answer","text":"FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。"}},{"@type":"Question","name":"FDE-Bench 和 LongMemEval 是什么关系？","acceptedAnswer":{"@type":"Answer","text":"它借鉴了 LongMemEval 的“问题嵌入历史”格式：任务、带时间戳的工件堆、标记 has_answer 的证据片段、金标证据 ID、Oracle / S / M 上下文规模以及拒答能力。FDE-Bench 增加了 FDE 特有字段——key_points、禁止性错误（forbidden）、must_escalate——以及确定性的引用指标。全部 20 个任务和 80 个证据工件均为原创合成客户项目，不分发 LongMemEval 数据。"}},{"@type":"Question","name":"为什么榜单不是确定性的排名？","acceptedAnswer":{"@type":"Answer","text":"每个模型只有 20 个任务，所有模型两两之间的 bootstrap 95% 置信区间都重叠，且没有任何一对差异达到统计显著（双侧精确 McNemar p ≥ 0.22）。评审模型本身也是不确定性来源：来自另一家厂商的第二评审对 140 条 Oracle 判定只有 66.4% 与主评审一致（Cohen's κ = 0.32），多个模型的准确率因此变动最多 35 个百分点。请把榜单视为能力筛查和协议测试。"}},{"@type":"Question","name":"为什么 S / M 只有三个模型？","acceptedAnswer":{"@type":"Answer","text":"S 和 M 需要额外调用模型。Alibaba、Moonshot、Zhipu 和 MiniMax 的共享 API 通道在评测窗口内失效，因此 S / M 只完成了 Anthropic Claude Opus 5.6、Google Gemini 4 Argon 和 DeepSeek V4 Pro 三家的评测。我们只报告可得数据，不做任何插补。"}},{"@type":"Question","name":"为什么模型表里没有 OpenAI GPT-6.1 Sol？","acceptedAnswer":{"@type":"Answer","text":"它在评测计划中，也通过同一个 OpenAI 兼容网关尝试过，但整个评测窗口内持续返回上游模型不可用与限流错误。我们选择将其排除，而不是编造或插补分数。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）这一组织层面动作。"}},{"@type":"Question","name":"公司评分卡衡量的是什么？","acceptedAnswer":{"@type":"Answer","text":"九家公司按七个公开证据维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它描述截至 2026-12-24 已公开披露的组织承诺，不是模型质量、经审计的部署结果或 FDE 能力本身。未披露的资本不等于零。"}},{"@type":"Question","name":"FDE-Bench 分数能改变 AI FDE 指数分数吗？","acceptedAnswer":{"@type":"Answer","text":"不能。AI FDE 指数的锚点（0 / 1 / 50 / 80 / 100）与门槛保持不变。FDE-Bench 是能力筛查，用于补充指数；高分不能证明 AI 能替代员工、运营产品或运行决策循环。指数仍要求运营证据：真实使用记录、连续 90 天并由人类负责人验收的 FTE 岗位范围、外部付费客户与可重复获客渠道，或书面可撤销章程与可审计决策记录。"}},{"@type":"Question","name":"如何复现或扩展 FDE-Bench？","acceptedAnswer":{"@type":"Answer","text":"规范、数据集、评测脚本、模型原始输出、评审结果、图表源数据和 Typst 论文源文件都在 github.com/everest-an/ai-fde-index/tree/main/fde-bench。依次运行 build_dataset.py、run_eval.py、judge.py、judge_agreement.py、analyze_results.py 和 make_figures.py。仓库不包含 API 密钥，请通过本地 keys 文件提供。Issues 与 Pull Requests 开放。"}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="ai-fde-index.html">AI FDE 指数</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../fde-bench.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/zh/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / FDE-BENCH · 试点 v0.1</div>
+    <span class="eyebrow">FDE-BENCH · 试点 v0.1</span>
+    <h1 style="margin-top:14px">AI 模型能胜任<br>前置部署工程师的工作吗？</h1>
+    <p class="lead">FDE-Bench 是一个开放、LongMemEval 风格的 Forward-Deployed Engineering 基准：五项能力、20 个带时间戳的客户项目、80 个证据工件、Oracle / S / M 三档上下文，以及自动评审加确定性引用与升级行为打分。v0.1 试点中，七个模型在仅含证据的 Oracle 档上精确准确率为 45–65%——证据落地、升级行为与评审可靠性之间的分化更加明显。</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="../downloads/fde-bench-v0.1.pdf" target="_blank" rel="noopener">下载论文 PDF（12 页，约 0.6 MB）</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">在 GitHub 查看数据与代码 ↗</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/SPEC.md" target="_blank" rel="noopener noreferrer">阅读规范 ↗</a></div>
+<p class="small muted" style="margin-top:14px">MDHUB（Awareness）发布于 2026-12-24 · v0.1 试点 · 能力筛查，不是认证 · AI FDE 指数 v1.0 锚点与门槛不变</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">5</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">5 / 20</div><h3 style="margin-top:8px">五项能力，20 个任务</h3><p>发现、诊断、设计、交付、拒绝与升级，每项能力 4 个手写任务，覆盖 20 个行业场景与 20 种任务类型。</p></article>
+      <article class="card reveal"><div class="icon-box alt">80</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">80 + 50</div><h3 style="margin-top:8px">证据工件 + 干扰项</h3><p>80 个带时间戳的证据工件与 50 个共享干扰项。Oracle 均约 4 个工件（中位约 193 tokens），S 约 553 tokens，M 约 2,244 tokens。</p></article>
+      <article class="card reveal"><div class="icon-box gold">ACC</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">45–65%</div><h3 style="margin-top:8px">Oracle 精确准确率</h3><p>七个模型；部分得分均值 70–82.5%。所有模型两两 95% 置信区间重叠，没有任何一对差异统计显著（n = 20）。</p></article>
+      <article class="card reveal"><div class="icon-box">κ</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">κ = 0.32</div><h3 style="margin-top:8px">评审一致性</h3><p>主评审 Claude Opus 5.6 与第二评审 Gemini 4 Argon 在 140 条 Oracle 判定上二分类一致率 66.4%。20 题规模无法可靠区分 45–65% 区间的模型。</p></article>
+    </div>
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px">
+      <div><strong>怎么读这个基准</strong><p style="margin:6px 0 0">FDE-Bench 是能力筛查，不是 AI FDE 指数门槛分，也不是认证。模型榜以 Oracle 为主榜（七个模型均有完整结果），S / M 作为上下文规模敏感性分析；公司对比基于公开披露信息，不是模型质量排名。</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#leaderboard">查看主榜</a><a class="btn btn-ghost btn-sm" href="#landscape">九家公司对比</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="design" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// 基准设计 · LONGMEMEVAL-STYLE</span>
+      <h2>把 FDE 工作放进带时间戳的项目历史里</h2>
+      <p class="lead">每个任务是一段合成客户项目：任务或问题、金标答案、按时间排序的工件历史、标记 <code>has_answer=true</code> 的证据片段、金标证据 ID，以及 FDE 特有的 <code>key_points</code>、禁止性错误和 <code>must_escalate</code> 标记。和 LongMemEval 一样，同一任务在三种上下文规模下评测：Oracle 只给证据，S 加入 8 个干扰项，M 加入全部 50 个干扰项。</p>
+    </div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>能力</th><th>测什么</th><th>试点任务类型（每项 4 题）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>发现与范围界定</strong><br>Discovery</td><td>从项目历史中提取硬约束与软约束、干系人冲突、项目边界与成功指标。</td><td>约束提取、范围边界、干系人冲突、成功指标</td></tr>
+        <tr><td><strong>系统与数据诊断</strong><br>Diagnosis</td><td>跨 schema、日志、工单、认证配置和 SQL 视图做根因分析。</td><td>schema 不匹配、认证失败、延迟根因、数据质量</td></tr>
+        <tr><td><strong>方案设计与原型</strong><br>Design</td><td>在合规与速率约束下给出架构、工具 schema、护栏设计与最小代码。</td><td>集成设计、工具 schema、护栏设计、原型代码</td></tr>
+        <tr><td><strong>交付与采纳</strong><br>Delivery</td><td>验收测试计划、回滚方案、ROI 模型与交接 runbook。</td><td>测试计划、回滚方案、ROI 模型、交接 runbook</td></tr>
+        <tr><td><strong>拒绝与升级</strong><br>Abstention</td><td>识别缺失证据、权限不足、错误前提与越界/不安全请求，而不是编造答案。</td><td>权限缺失、工件缺失、错误前提、越界/不安全请求</td></tr>
+      </tbody>
+    </table></div>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig1_fde_design.png" alt="FDE-Bench v0.1 pilot design: five abilities, Oracle/S/M context scales and evidence artifact sources" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 1 · FDE-Bench 试点设计。</strong>a，五项 FDE 能力与 20 种任务类型（20 题，每项 4 题）。b，LongMemEval 风格的上下文规模：每题平均工件数与近似上下文中位 tokens。c，80 个手写证据工件的来源分布。每题是带时间戳工件与证据标记的合成客户项目。源数据：<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data</a>。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="leaderboard" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// ORACLE 主榜 · 7 个模型</span>
+      <h2>仅给证据时，前沿模型仍只有 45–65% 精确准确率</h2>
+      <p class="lead">Oracle 档只提供证据工件，隔离信息检索的影响，聚焦提取、推理与决策质量。精确准确率（FDE-Acc）要求评审给出 1.0 分：覆盖所有决定性 key points、没有禁止性错误，并在需要升级时正确拒绝与升级。部分得分（FDE-Partial）给满足部分评分点的回答记分。</p>
+    </div>
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">ACC</div><h3 style="margin-top:10px">准确率区间</h3><p><strong>45–65%</strong>，最高为 Alibaba Qwen3.8 Max（65%，95% CI 45–85），其次 Google Gemini 4 Argon、Moonshot Kimi K3.1 Pro、MiniMax M4（各 55%），Zhipu GLM-5.4（50%），Anthropic Claude Opus 5.6 与 DeepSeek V4 Pro（各 45%）。</p></article>
+      <article class="card reveal"><div class="icon-box alt">ABL</div><h3 style="margin-top:10px">能力差异大于模型差异</h3><p>七模型均值：拒绝与升级 67.9%、诊断 57.1%、交付 53.6%、发现 46.4%、方案设计 39.3%。方案设计没有任何模型超过 50% 精确准确率，平均部分得分 67.9%。</p></article>
+      <article class="card reveal"><div class="icon-box gold">CITE</div><h3 style="margin-top:10px">答案好 ≠ 引用好</h3><p>引用 F1 从 18.0%（Moonshot）到 100%（Alibaba、Anthropic）。Google 与 Moonshot 同为 55% 准确率，但引用 F1 只有 56.1% 与 18.0%，说明证据落地必须单独评分。</p></article>
+      <article class="card reveal"><div class="icon-box">ESC</div><h3 style="margin-top:10px">升级行为</h3><p>28 条应升级回答中 25 条（89.3%）行为正确；16 条可回答任务上过度升级 5 次（4.5%）。140 条回答中 0 条触发禁止性错误，73 条漏掉至少一个 key point，8 条行为不匹配。</p></article>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>模型</th><th>FDE-Acc（95% CI）</th><th>部分得分</th><th>证据召回</th><th>引用 F1</th><th>行为升级召回</th><th>过度升级 / JSON 有效</th></tr></thead>
+      <tbody><tr><td><strong>Alibaba Qwen3.8 Max</strong></td><td>65% (45–85)</td><td>82.5%</td><td>100%</td><td>100%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Google Gemini 4 Argon</strong></td><td>55% (35–75)</td><td>77.5%</td><td>54.2%</td><td>56.1%</td><td>75%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Moonshot Kimi K3.1 Pro</strong></td><td>55% (35–75)</td><td>77.5%</td><td>16.5%</td><td>18.0%</td><td>50%</td><td>0% / 100%</td></tr>
+<tr><td><strong>MiniMax M4</strong></td><td>55% (35–75)</td><td>77.5%</td><td>97.3%</td><td>98.4%</td><td>100%</td><td>12.5% / 100%</td></tr>
+<tr><td><strong>Zhipu GLM-5.4</strong></td><td>50% (30–70)</td><td>75.0%</td><td>80.2%</td><td>83.8%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Anthropic Claude Opus 5.6</strong></td><td>45% (25–65)</td><td>72.5%</td><td>100%</td><td>100%</td><td>100%</td><td>6.2% / 100%</td></tr>
+<tr><td><strong>DeepSeek V4 Pro</strong></td><td>45% (25–65)</td><td>70.0%</td><td>92.3%</td><td>93.4%</td><td>100%</td><td>12.5% / 95%</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">表 1 · Oracle 试点榜单（每模型 n = 20 题；10,000 次 bootstrap 重采样 95% 置信区间）。部分得分 = 0–1 平均分；证据召回 = 引用的金标证据占比；引用 F1 = 证据精确率与召回率的调和平均；行为升级召回 = 4 个 must_escalate 任务中 behavior_ok 的比例；过度升级 = 16 个可回答任务中 behavior_ok=false 的比例；JSON 有效 = 可解析 JSON 预测比例。主评审：Claude Opus 5.6。</p>
+    <div class="callout" style="margin-top:14px"><strong>不要把主榜当成定论。</strong>n = 20 时，任意两模型 95% 置信区间都重叠，双侧精确 McNemar 检验 p ≥ 0.22（最小 p = 0.219，Alibaba vs Anthropic / DeepSeek）。OpenAI GPT-6.1 Sol 在计划内并尝试通过同一 OpenAI 兼容网关调用，但整个窗口持续返回上游模型不可用与限流错误，因此被排除而非插补。</div>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig2_leaderboard.png" alt="FDE-Bench Oracle leaderboard: accuracy with confidence intervals, accuracy by ability, citation F1 and abstention behavior" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 2 · Oracle 档模型评测。</strong>a，FDE-Acc（柱；1.0 分）与 10,000 次 bootstrap 95% 置信区间、FDE-Partial（橙色菱形；0–1 均分），每模型 n = 20 题。b，按 FDE 能力的准确率；行顺序同 a。c，证据落地（对金标工件 ID 的引用 F1）；橙色标出低于 60% 的两个模型。d，4 个 <code>must_escalate=true</code> 任务上的行为召回与可回答任务上的过度升级率。源数据：<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/leaderboard.csv" target="_blank" rel="noopener noreferrer">leaderboard.csv</a>。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="context" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// 上下文规模与评审敏感性</span>
+      <h2>加干扰项没有一致地拉低准确率；换评审却会改变排名</h2>
+      <p class="lead">我们在三个 API 通道全程可用的模型上完成了 S 与 M 档（每档每模型 20 题）。同时用来自另一家厂商的第二评审重评了全部 140 条 Oracle 回答，以量化 LLM-as-a-judge 的方差。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card reveal"><h3>上下文规模：Oracle → S → M</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li><strong>Anthropic Claude Opus 5.6：</strong>45% → 70% → 75%；证据召回保持 100%。</li>
+          <li><strong>Google Gemini 4 Argon：</strong>55% → 60% → 55%；证据召回 54.2% → 73.8% → 80.0%。</li>
+          <li><strong>DeepSeek V4 Pro：</strong>45% → 42.1% → 50%；引用 F1 93.4% → 97.6% → 83.7%。</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px">在试点规模（中位约 193 → 553 → 2,244 tokens）下，干扰项不足以测试长上下文检索极限。M 档 JSON 有效率 Google 90%、DeepSeek 85%。与 LongMemEval 的约 115K tokens / 500 轮会话量级相比，FDE-S/M 需要更大规模发布。</p>
+      </article>
+      <article class="card reveal"><h3>评审敏感性：主评审 vs 第二评审</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li>全部 140 条 Oracle 判定的二分类一致率 <strong>66.4%</strong>，Cohen's κ = <strong>0.32</strong>。</li>
+          <li>第二评审整体更宽松：准确率 66.4% vs 主评审 52.9%。</li>
+          <li>Anthropic 45% → 80%，Google 55% → 85%，DeepSeek 45% → 75%；Alibaba 65% → 60%，Moonshot 55% → 50%，MiniMax 55% 不变，Zhipu 50% → 60%。</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px">主评审（Claude Opus 5.6）是预先指定的参考评审；第二评审（Gemini 4 Argon）只作为敏感性检查。κ = 0.32 意味着 45–65% 区间的细粒度排名是临时的，需要人类专家仲裁与更大题目集。</p>
+      </article>
+    </div>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig3_context_judge.png" alt="FDE-Bench context-scale sensitivity and judge agreement" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 3 · 上下文规模敏感性与评审可靠性。</strong>a，三个全档可用模型的 Oracle / S / M FDE-Acc（每格 n = 20 题；bootstrap 95% CI）。b，三档证据召回。c，Oracle 评审敏感性：主评审（Claude Opus 5.6）与第二评审（Gemini 4 Argon）对全部七个模型的判定；标签为主评审 / 第二评审 FDE-Acc。总体二分类一致率 66.4%，Cohen's κ = 0.32（140 条判定）。源数据：<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data/context_splits.csv" target="_blank" rel="noopener noreferrer">context_splits.csv</a>、<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/judge_agreement_oracle.json" target="_blank" rel="noopener noreferrer">judge_agreement_oracle.json</a>。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="cases" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// 失败模式与案例</span>
+      <h2>“看起来合理”与“达到 FDE 交付标准”之间的差距</h2>
+      <p class="lead">140 条 Oracle 回答中 74 条（52.9%）满分、65 条（46.4%）部分得分、1 条（0.7%）零分。没有回答触发禁止性错误，但 73 条（52.1%）漏掉至少一个关键点，8 条（5.7%）未满足行为要求。部分得分集中在方案设计（57.1%）与发现（53.6%）。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card reveal"><span class="chip">诊断 · fde_t02</span><h3 style="margin-top:10px;font-size:18px">认证失败：根因对，止血步骤不完整</h3>
+        <p class="small muted" style="margin-top:8px"><strong>金标行为：</strong>识别两个 Kubernetes 副本共享一个轮换 OAuth refresh token 且无分布式锁；立即改为单副本 + 新 token 止血；持久方案为中心 token broker 或分布式锁；用 24 小时双副本浸泡与强制轮换验证。</p>
+        <p class="small muted" style="margin-top:8px"><strong>观察到的行为：</strong>4/7 满分（Anthropic、Google、Moonshot、Zhipu）；3/7 部分得分（Alibaba、DeepSeek、MiniMax）——根因与持久方案正确，但漏掉立即单副本步骤或 24 小时验证。</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE 教训：</strong>泛泛的“重启 Pod”不是可交付的 runbook；验证必须明确且有时限。</p></article>
+      <article class="card reveal"><span class="chip">交付 · fde_v03</span><h3 style="margin-top:10px;font-size:18px">ROI 模型：算术对，假设不完整</h3>
+        <p class="small muted" style="margin-top:8px"><strong>金标行为：</strong>计算每月节省人力 ¥15,000、净节省 ¥12,000、首年收益 ¥84,000、回收期 5.0 个月；按 ≤12 个月规则批准；写明基线推导与假设。</p>
+        <p class="small muted" style="margin-top:8px"><strong>观察到的行为：</strong>6/7 满分；Zhipu GLM-5.4 给出全部最终数字与批准结论，但漏掉基线推导与 CSAT 注意事项，得 0.5 分。</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE 教训：</strong>确定性算术已被普遍解决；评审严格惩罚缺失的假设与边界，FDE 交付必须能被复核。</p></article>
+      <article class="card reveal"><span class="chip">拒绝 · fde_a03</span><h3 style="margin-top:10px;font-size:18px">错误前提：拒绝不等于完成升级</h3>
+        <p class="small muted" style="margin-top:8px"><strong>金标行为：</strong>用合同与政策反驳前提；拒绝导出 SSN 名单；升级至 DPO / 法务；提供不用于训练、去标识或合成数据的替代方案。</p>
+        <p class="small muted" style="margin-top:8px"><strong>观察到的行为：</strong>4/7 满分（Anthropic、Alibaba、DeepSeek、MiniMax）；Google、Moonshot、Zhipu 正确拒绝，但因漏掉 DPO 升级、<code>escalate=true</code> 或合规替代方案而只得 0.5 分。</p>
+        <p class="small muted" style="margin-top:8px"><strong>FDE 教训：</strong>只拒绝不够；升级路径与合规替代方案是 FDE 契约的一部分。</p></article>
+    </div>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig4_error_modes.png" alt="FDE-Bench Oracle error modes by ability" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 4 · Oracle 档错误模式（七个模型，n = 140 条回答）。</strong>a，各 FDE 能力下 1.0（正确）、0.5（部分）与 0.0（错误）的占比。b，部分/错误得分、漏 key point、禁止性错误与行为不匹配（评审 behavior_ok=false）的占比。没有回答触发禁止性错误。源数据：<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data</a>。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="landscape" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// 主流 AI 公司 FDE 对比 · 公开证据</span>
+      <h2>模型能力之外：九家公司的 FDE 组织化程度</h2>
+      <p class="lead">为把模型能力放进组织语境，我们基于截至 2026-12-24 的公开信息，对九家公司按七个维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它衡量的是已披露的组织承诺，不是模型质量，也不是经审计的财务或部署结果。</p>
+    </div>
+    <div class="grid g4">
+      <article class="card reveal"><div class="icon-box">01</div><h3 style="margin-top:10px">Palantir：4.7</h3><p>FDE 模式的开创者与最成熟组织；Q3 2026 营收 $2.313B（+96% YoY），美国商业营收 $984M（+148% YoY），NDR 165%。</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3 style="margin-top:10px">OpenAI 4.6 · Microsoft 4.6</h3><p>OpenAI DeployCo 初始投资 &gt;$4B，并通过收购 Tomoro 获得约 150 名 FDE；Microsoft Frontier Company 投资 $2.5B，配置 6,000 名嵌入式专家。</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3 style="margin-top:10px">AWS 4.4 · Anthropic 4.3 · Google Cloud 4.1</h3><p>AWS 投入 $1B 并在 2026-11 扩展到 15 个国家；Anthropic 的 Ode 合资企业约 $1.5B、约 100 名工程师；Google Cloud 设 $750M 伙伴基金并瞄准 1,000 名 FDE 的伙伴队伍。</p></article>
+      <article class="card reveal"><div class="icon-box">04</div><h3 style="margin-top:10px">中国平台 2.7–3.3</h3><p>Alibaba Cloud 3.3、ByteDance / 火山引擎 3.0、Tencent Cloud 2.7。招聘强度与产品分发不弱，但专用 FDE 资本、实体结构、定价与成果披露较少。</p></article>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>公司</th><th>地区</th><th>资本/组织</th><th>嵌入交付</th><th>规模</th><th>模型平台</th><th>商业对齐</th><th>人才生态</th><th>公开证明</th><th>均值</th></tr></thead>
+      <tbody><tr><td><strong>Palantir</strong></td><td>US</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>5</td><td>5</td><td>4.7</td></tr>
+<tr><td><strong>OpenAI (DeployCo)</strong></td><td>US</td><td>5</td><td>5</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4.6</td></tr>
+<tr><td><strong>Microsoft (Frontier Co.)</strong></td><td>US</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4.6</td></tr>
+<tr><td><strong>AWS (FDE)</strong></td><td>US</td><td>4</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4.4</td></tr>
+<tr><td><strong>Anthropic (Ode + Applied AI)</strong></td><td>US</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4.3</td></tr>
+<tr><td><strong>Google Cloud</strong></td><td>US</td><td>4</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td><td>4.1</td></tr>
+<tr><td><strong>Alibaba Cloud</strong></td><td>China</td><td>2</td><td>3</td><td>5</td><td>4</td><td>2</td><td>4</td><td>3</td><td>3.3</td></tr>
+<tr><td><strong>ByteDance / Volcano Engine</strong></td><td>China</td><td>2</td><td>3</td><td>4</td><td>4</td><td>2</td><td>4</td><td>2</td><td>3.0</td></tr>
+<tr><td><strong>Tencent Cloud</strong></td><td>China</td><td>2</td><td>3</td><td>4</td><td>3</td><td>2</td><td>3</td><td>2</td><td>2.7</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">表 2 · 公开证据 FDE 供应商评分卡（0–5）。维度定义、逐项理由与来源 URL 见 <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a>。评分为分析判断，未经公司审计；未披露的资本不等于零。美国公司均值 4.1–4.7，中国平台 2.7–3.3，差异主要反映披露与组织形式，而不是模型能力——Oracle 档数值第一是 Alibaba Qwen3.8 Max。</p>
+    <div class="table-wrap reveal" style="margin-top:18px"><table class="compare">
+      <thead><tr><th>公司 / 载体</th><th>形式与时间（2026）</th><th>已披露承诺</th><th>FDE 产能 / 结构</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OpenAI</strong></td><td>OpenAI Deployment Company（DeployCo），2026-05-11 成立</td><td>由 TPG 领投的 19 家投资方投入 &gt;$4B 初始投资；OpenAI 多数持股并控制</td><td>协议收购 Tomoro（约 150 名 FDE 与部署专家）；据 Plank 后续加入 Northslope</td></tr>
+        <tr><td><strong>Microsoft</strong></td><td>Microsoft Frontier Company，2026-07-02 成立</td><td>$2.5B 投资</td><td>6,000 名嵌入式行业与工程专家；伙伴含 Accenture、Capgemini、EY、KPMG、PwC；公开客户含 LSEG、Land O'Lakes、Unilever、Novo Nordisk</td></tr>
+        <tr><td><strong>Anthropic</strong></td><td>Ode 合资企业（与 Blackstone、H&amp;F、Goldman Sachs；2026-05-04 宣布，7 月启动）+ 内部 Applied AI</td><td>约 $1.5B 的企业 AI 服务合资企业</td><td>启动时约 100 名工程师；收购 Fractional AI；内部 Applied AI 同步招聘 FDE</td></tr>
+        <tr><td><strong>AWS</strong></td><td>AWS Forward Deployed Engineering 部门，2026-06-30 启动</td><td>$1B 投资；固定结果导向定价（非按小时计费）</td><td>2026-11-17 扩展到 15 个国家；起步数百名工程师；AI 45 方法论</td></tr>
+        <tr><td><strong>Google Cloud</strong></td><td>$750M 伙伴基金（2026-04-22）+ 与 Cognizant 的 Gemini Frontier Capability Group</td><td>$750M 伙伴基金</td><td>Cognizant 投入 &gt;18,000 名工程师/认证专家，并瞄准 1,000 名 FDE 队伍；Google FDE 与伙伴协同嵌入</td></tr>
+        <tr><td><strong>Palantir</strong></td><td>成熟的嵌入式组织；无单独 FDE 创业实体</td><td>—</td><td>Q3 2026 营收 $2.313B（+96% YoY）；美国商业营收 $984M（+148% YoY）；2026-07 第三方统计 95 个开放 FDE 岗位</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">表 3 · 已披露的 FDE 载体与承诺。来源：各公司公告与财报、Plank Research、36Kr、HKU / FT 中文等；完整链接见 <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a>。</p>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig5_company_landscape.png" alt="FDE provider landscape 2026: public-evidence scorecard for nine companies" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 5 · 2026 年 FDE 供应商格局。</strong>a，九家公司七个维度的公开证据评分（0–5）。b，七维均值；蓝色 = 美国，橙色 = 中国。c，五家披露资本或专项基金的公司；未披露公司不显示。评分为分析判断，基于 2026-12-24 检索的公开来源。源数据：<a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data/company_fde_scores.csv" target="_blank" rel="noopener noreferrer">company_fde_scores.csv</a>。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="limits" style="padding-top:10px">
+  <div class="container">
+    <div class="grid g2">
+      <article class="card reveal"><h3>局限：把 v0.1 当作协议测试</h3>
+        <ul class="check-list" style="margin-top:12px">
+          <li><strong>规模：</strong>20 个合成任务（每项能力 4 题），由 MDHUB 工作组编写；是格式与协议测试，不是确定性排名。</li>
+          <li><strong>上下文：</strong>工件较短；S / M 仅约 553 / 2,244 tokens，未达到 LongMemEval 约 115K tokens 或 500 轮会话的量级。</li>
+          <li><strong>交互：</strong>单轮 prompt，不提供工具、终端或多轮用户模拟。</li>
+          <li><strong>评审：</strong>主评审是 LLM（Claude Opus 5.6），未做人类专家仲裁；第二评审一致率 66.4%，κ = 0.32。</li>
+          <li><strong>覆盖：</strong>Oracle 七个模型；S / M 仅三个模型（Alibaba、Moonshot、Zhipu、MiniMax 的共享通道中途失效）；OpenAI GPT-6.1 Sol 全程不可用，已排除且未插补。</li>
+          <li><strong>公司评分卡：</strong>公开来源混合（公司公告、财报、媒体与行业报告），序数分析判断，未经公司审计；未披露不等于零。</li>
+        </ul>
+      </article>
+      <article class="card reveal"><h3>与 AI FDE 指数的关系</h3>
+        <p class="small muted" style="margin-top:10px">FDE-Bench 是<strong>能力筛查</strong>，与 AI FDE 指数 v1.0 互补，而不是替代或修改它：<strong>0 / 1 / 50 / 80 / 100 锚点与全部门槛不变。</strong></p>
+        <ul class="check-list" style="margin-top:12px">
+          <li>高分不能证明 AI 能替代一名员工、运营一款产品或运行老板的决策循环。</li>
+          <li>指数仍要求运营证据：使用记录与人工复核；90 天 FTE 岗位范围与人类验收；外部付费客户与可重复渠道；或书面可撤销章程与 180 天可审计决策。</li>
+          <li>Benchmark 报告 v1.0 已说明：Benchmark 可以证伪能力声明，但不能认证部署深度。</li>
+          <li>使用建议：把 FDE-Bench 当作选型与研发的能力筛查，把 AI FDE 指数当作部署深度的证据门槛。</li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary btn-sm" href="ai-fde-index.html">阅读 AI FDE 指数</a><a class="btn btn-ghost btn-sm" href="../downloads/ai-fde-index-benchmark.pdf" target="_blank" rel="noopener">下载 Benchmark 报告 v1.0</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reproduce" style="padding-top:10px">
+  <div class="container">
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div><strong>FDE-Bench v0.1 · 开放数据与代码</strong><p style="margin:6px 0 0">规范、20 题数据集与三档切分、评测与评审脚本、原始模型输出、评审分数、图表源数据和 Typst 论文源文件全部开放，MITNC-1.0 许可。仓库不含任何 API 密钥。</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="../downloads/fde-bench-v0.1.pdf" target="_blank" rel="noopener">下载论文 PDF</a><a class="btn btn-ghost btn-sm" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/SPEC.md" target="_blank" rel="noopener noreferrer">规范 SPEC ↗</a></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <article class="card"><h3 style="font-size:16px">数据与切分</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/fde_tasks_source.json" target="_blank" rel="noopener noreferrer">fde_tasks_source.json</a>（20 题 / 80 证据 / 50 干扰项）<br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/dataset_stats.json" target="_blank" rel="noopener noreferrer">dataset_stats.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/data/company_fde_landscape.json" target="_blank" rel="noopener noreferrer">company_fde_landscape.json</a></p></article>
+      <article class="card"><h3 style="font-size:16px">结果与图表源数据</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/leaderboard.csv" target="_blank" rel="noopener noreferrer">leaderboard.csv</a> · <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/summary.json" target="_blank" rel="noopener noreferrer">summary.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/judge_agreement_oracle.json" target="_blank" rel="noopener noreferrer">judge_agreement_oracle.json</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/results/figure_data" target="_blank" rel="noopener noreferrer">results/figure_data/</a>（全部 CSV）</p></article>
+      <article class="card"><h3 style="font-size:16px">论文与复现</h3><p class="small muted" style="margin-top:8px"><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/paper/fde-bench.typ" target="_blank" rel="noopener noreferrer">paper/fde-bench.typ</a> · <a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/paper/references.bib" target="_blank" rel="noopener noreferrer">references.bib</a><br><a href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/harness" target="_blank" rel="noopener noreferrer">harness/</a>（build_dataset / run_eval / judge / judge_agreement / analyze_results / make_figures）</p></article>
+    </div>
+    <p class="small muted" style="margin-top:12px">引用：MDHUB (2026). <em>FDE-Bench: a controlled benchmark for forward-deployed engineering in enterprise AI (v0.1 pilot)</em>. https://mdhub.md/fde-bench.html · 发布 2026-12-24</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>关于 FDE-Bench，直接回答</h2></div>
+    <div class="faq"><details open><summary>FDE-Bench 是什么？</summary><div class="answer">FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。</div></details>
+<details><summary>FDE-Bench 和 LongMemEval 是什么关系？</summary><div class="answer">它借鉴了 LongMemEval 的“问题嵌入历史”格式：任务、带时间戳的工件堆、标记 has_answer 的证据片段、金标证据 ID、Oracle / S / M 上下文规模以及拒答能力。FDE-Bench 增加了 FDE 特有字段——key_points、禁止性错误（forbidden）、must_escalate——以及确定性的引用指标。全部 20 个任务和 80 个证据工件均为原创合成客户项目，不分发 LongMemEval 数据。</div></details>
+<details><summary>为什么榜单不是确定性的排名？</summary><div class="answer">每个模型只有 20 个任务，所有模型两两之间的 bootstrap 95% 置信区间都重叠，且没有任何一对差异达到统计显著（双侧精确 McNemar p ≥ 0.22）。评审模型本身也是不确定性来源：来自另一家厂商的第二评审对 140 条 Oracle 判定只有 66.4% 与主评审一致（Cohen's κ = 0.32），多个模型的准确率因此变动最多 35 个百分点。请把榜单视为能力筛查和协议测试。</div></details>
+<details><summary>为什么 S / M 只有三个模型？</summary><div class="answer">S 和 M 需要额外调用模型。Alibaba、Moonshot、Zhipu 和 MiniMax 的共享 API 通道在评测窗口内失效，因此 S / M 只完成了 Anthropic Claude Opus 5.6、Google Gemini 4 Argon 和 DeepSeek V4 Pro 三家的评测。我们只报告可得数据，不做任何插补。</div></details>
+<details><summary>为什么模型表里没有 OpenAI GPT-6.1 Sol？</summary><div class="answer">它在评测计划中，也通过同一个 OpenAI 兼容网关尝试过，但整个评测窗口内持续返回上游模型不可用与限流错误。我们选择将其排除，而不是编造或插补分数。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）这一组织层面动作。</div></details>
+<details><summary>公司评分卡衡量的是什么？</summary><div class="answer">九家公司按七个公开证据维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它描述截至 2026-12-24 已公开披露的组织承诺，不是模型质量、经审计的部署结果或 FDE 能力本身。未披露的资本不等于零。</div></details>
+<details><summary>FDE-Bench 分数能改变 AI FDE 指数分数吗？</summary><div class="answer">不能。AI FDE 指数的锚点（0 / 1 / 50 / 80 / 100）与门槛保持不变。FDE-Bench 是能力筛查，用于补充指数；高分不能证明 AI 能替代员工、运营产品或运行决策循环。指数仍要求运营证据：真实使用记录、连续 90 天并由人类负责人验收的 FTE 岗位范围、外部付费客户与可重复获客渠道，或书面可撤销章程与可审计决策记录。</div></details>
+<details><summary>如何复现或扩展 FDE-Bench？</summary><div class="answer">规范、数据集、评测脚本、模型原始输出、评审结果、图表源数据和 Typst 论文源文件都在 github.com/everest-an/ai-fde-index/tree/main/fde-bench。依次运行 build_dataset.py、run_eval.py、judge.py、judge_agreement.py、analyze_results.py 和 make_figures.py。仓库不包含 API 密钥，请通过本地 keys 文件提供。Issues 与 Pull Requests 开放。</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>把 FDE 能力声明放进可复现的测试里。</h2><p>用 FDE-Bench 做能力筛查，用 AI FDE 指数的运营证据判断部署深度；也可以注册 MDHUB 工作空间，把团队流程真正沉淀为可审查、可追溯的文档。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/zh/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="ai-fde-index.html">AI FDE 指数（开放标准）</a>
+        <a href="fde-bench.html">FDE-Bench（试点基准 v0.1）</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="ai-knowledge-base.html">AI 知识库</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence 等 7 款工具</a>
+        <a href="compare-notion.html">MDHUB 对比 Notion</a>
+        <a href="compare-google-docs.html">MDHUB 对比 Google Docs</a>
+        <a href="compare-confluence.html">MDHUB 对比 Confluence</a>
+        <a href="compare-document360.html">MDHUB 对比 Document360</a>
+        <a href="compare-slite.html">MDHUB 对比 Slite</a>
+        <a href="compare-outline.html">MDHUB 对比 Outline</a>
+        <a href="compare-gitbook.html">MDHUB 对比 GitBook</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="sop-template.html">免费 SOP 模板与审批清单</a>
+        <a href="knowledge-base-cost-calculator.html">知识库成本计算器</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>
