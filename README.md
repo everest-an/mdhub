@@ -18,7 +18,7 @@
 [![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-0d1117)](https://mdhub.md/)
 
-**[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[English Demo](https://mdhub.md/app/en/)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
+**[官网](https://mdhub.md/)** · **[注册 / 登录工作台](https://app.mdhub.md/workspace/)** · **[English Demo](https://mdhub.md/app/en/)** · **[AI FDE 指数（开放标准）](https://mdhub.md/zh/ai-fde-index.html)** · **[AI FDE Index (GitHub)](https://github.com/everest-an/ai-fde-index)** · **[NoClaude License 专题](https://mdhub.md/no-claude-license.html)** · **[Discord](https://discord.gg/BMjkCKeqnJ)**
 
 **[Cost calculator](https://mdhub.md/knowledge-base-cost-calculator.html)** · **[Free SOP template](https://mdhub.md/sop-template.html)** · **[Compare 7 tools](https://mdhub.md/compare.html)** · **[Agent email](https://mdhub.md/agent-email.html)**
 
