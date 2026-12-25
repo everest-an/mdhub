@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>FDE-Bench · MDHUB</title>
-<meta name="description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<title>AI白痴指数 · AI FDE Benchmark · MDHUB</title>
+<meta name="description" content="AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度：AII 越高，说明仍需要人完成的电脑工作越多。AI FDE Benchmark v0.2 新增 10 个来源可追溯专业材料任务（METR 控制/对齐评估、PolSAR/SAR 基准、PolCV-Agent、Grok 4.7 模型卡），8 个模型 Oracle 评测，16 项官方 AI 完成度与 PolCV 复现；附中文报告《AI白痴指数》、英文 FDE-Bench v0.2 报告、数据与代码。">
 <meta name="author" content="MDHUB">
 <meta name="application-name" content="MDHUB">
 <meta name="theme-color" content="#000000">
@@ -19,22 +19,22 @@
 <meta property="og:site_name" content="MDHUB">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="FDE-Bench · MDHUB">
-<meta property="og:description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<meta property="og:title" content="AI白痴指数 · AI FDE Benchmark · MDHUB">
+<meta property="og:description" content="AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度：AII 越高，说明仍需要人完成的电脑工作越多。AI FDE Benchmark v0.2 新增 10 个来源可追溯专业材料任务（METR 控制/对齐评估、PolSAR/SAR 基准、PolCV-Agent、Grok 4.7 模型卡），8 个模型 Oracle 评测，16 项官方 AI 完成度与 PolCV 复现；附中文报告《AI白痴指数》、英文 FDE-Bench v0.2 报告、数据与代码。">
 <meta property="og:url" content="https://mdhub.md/zh/fde-bench.html">
 <meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FDE-Bench · MDHUB">
-<meta name="twitter:description" content="FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。">
+<meta name="twitter:title" content="AI白痴指数 · AI FDE Benchmark · MDHUB">
+<meta name="twitter:description" content="AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度：AII 越高，说明仍需要人完成的电脑工作越多。AI FDE Benchmark v0.2 新增 10 个来源可追溯专业材料任务（METR 控制/对齐评估、PolSAR/SAR 基准、PolCV-Agent、Grok 4.7 模型卡），8 个模型 Oracle 评测，16 项官方 AI 完成度与 PolCV 复现；附中文报告《AI白痴指数》、英文 FDE-Bench v0.2 报告、数据与代码。">
 <meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/logo.svg">
 <link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：托管默认开启（无需配置 SMTP），友好地址 <handle>@mail.mdhub.md，直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/fde-bench.html#webpage","url":"https://mdhub.md/zh/fde-bench.html","name":"FDE-Bench · MDHUB","description":"FDE-Bench v0.1——LongMemEval 风格的 Forward-Deployed Engineering 开放基准：五项能力、20 个任务、80 个证据工件、Oracle / S / M 三档、七模型主榜、评审一致性、案例分析与九家公司 FDE 对比。含论文 PDF、数据与代码。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"FDE-Bench","item":"https://mdhub.md/zh/fde-bench.html"}]}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"FDE-Bench 是什么？","acceptedAnswer":{"@type":"Answer","text":"FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。"}},{"@type":"Question","name":"FDE-Bench 和 LongMemEval 是什么关系？","acceptedAnswer":{"@type":"Answer","text":"它借鉴了 LongMemEval 的“问题嵌入历史”格式：任务、带时间戳的工件堆、标记 has_answer 的证据片段、金标证据 ID、Oracle / S / M 上下文规模以及拒答能力。FDE-Bench 增加了 FDE 特有字段——key_points、禁止性错误（forbidden）、must_escalate——以及确定性的引用指标。全部 20 个任务和 80 个证据工件均为原创合成客户项目，不分发 LongMemEval 数据。"}},{"@type":"Question","name":"为什么榜单不是确定性的排名？","acceptedAnswer":{"@type":"Answer","text":"每个模型只有 20 个任务，所有模型两两之间的 bootstrap 95% 置信区间都重叠，且没有任何一对差异达到统计显著（双侧精确 McNemar p ≥ 0.22）。评审模型本身也是不确定性来源：来自另一家厂商的第二评审对 140 条 Oracle 判定只有 66.4% 与主评审一致（Cohen's κ = 0.32），多个模型的准确率因此变动最多 35 个百分点。请把榜单视为能力筛查和协议测试。"}},{"@type":"Question","name":"为什么 S / M 只有三个模型？","acceptedAnswer":{"@type":"Answer","text":"S 和 M 需要额外调用模型。Alibaba、Moonshot、Zhipu 和 MiniMax 的共享 API 通道在评测窗口内失效，因此 S / M 只完成了 Anthropic Claude Opus 5.6、Google Gemini 4 Argon 和 DeepSeek V4 Pro 三家的评测。我们只报告可得数据，不做任何插补。"}},{"@type":"Question","name":"为什么模型表里没有 OpenAI GPT-6.1 Sol？","acceptedAnswer":{"@type":"Answer","text":"它在评测计划中，也通过同一个 OpenAI 兼容网关尝试过，但整个评测窗口内持续返回上游模型不可用与限流错误。我们选择将其排除，而不是编造或插补分数。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）这一组织层面动作。"}},{"@type":"Question","name":"公司评分卡衡量的是什么？","acceptedAnswer":{"@type":"Answer","text":"九家公司按七个公开证据维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它描述截至 2026-12-24 已公开披露的组织承诺，不是模型质量、经审计的部署结果或 FDE 能力本身。未披露的资本不等于零。"}},{"@type":"Question","name":"FDE-Bench 分数能改变 AI FDE 指数分数吗？","acceptedAnswer":{"@type":"Answer","text":"不能。AI FDE 指数的锚点（0 / 1 / 50 / 80 / 100）与门槛保持不变。FDE-Bench 是能力筛查，用于补充指数；高分不能证明 AI 能替代员工、运营产品或运行决策循环。指数仍要求运营证据：真实使用记录、连续 90 天并由人类负责人验收的 FTE 岗位范围、外部付费客户与可重复获客渠道，或书面可撤销章程与可审计决策记录。"}},{"@type":"Question","name":"如何复现或扩展 FDE-Bench？","acceptedAnswer":{"@type":"Answer","text":"规范、数据集、评测脚本、模型原始输出、评审结果、图表源数据和 Typst 论文源文件都在 github.com/everest-an/ai-fde-index/tree/main/fde-bench。依次运行 build_dataset.py、run_eval.py、judge.py、judge_agreement.py、analyze_results.py 和 make_figures.py。仓库不包含 API 密钥，请通过本地 keys 文件提供。Issues 与 Pull Requests 开放。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：托管默认开启（无需配置 SMTP），友好地址 <handle>@mail.mdhub.md，直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/fde-bench.html#webpage","url":"https://mdhub.md/zh/fde-bench.html","name":"AI白痴指数 · AI FDE Benchmark · MDHUB","description":"AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度：AII 越高，说明仍需要人完成的电脑工作越多。AI FDE Benchmark v0.2 新增 10 个来源可追溯专业材料任务（METR 控制/对齐评估、PolSAR/SAR 基准、PolCV-Agent、Grok 4.7 模型卡），8 个模型 Oracle 评测，16 项官方 AI 完成度与 PolCV 复现；附中文报告《AI白痴指数》、英文 FDE-Bench v0.2 报告、数据与代码。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"AI白痴指数 · AI FDE Benchmark","item":"https://mdhub.md/zh/fde-bench.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI白痴指数是什么？","acceptedAnswer":{"@type":"Answer","text":"在本报告中，AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度。对预先确定的同一题集与评测协议，AII 越高说明仍需要人完成的电脑工作越多，AII 越低说明 AI 能替代的活越多。它是完成度的单调补数，不是独立量表或认证；必须与底层完成度、题集、模型、脚手架、评审和不确定性一起报告，不能跨构念/量纲不同的基准求平均，也不适用于控制绕过率这类事件率。"}},{"@type":"Question","name":"AI 完成度怎么定义？","acceptedAnswer":{"@type":"Answer","text":"归一化 AI 完成度 = 原始报告得分 / 基准满分 × 100%。16 项官方条目取自 Grok 4.7 模型卡、PolSAR/SAR 基准（VLRS-Bench v3、XLSAR-Bench、SAREval、ThinkGeo、PhiLiveBench），并记录模型、设定、评审方与日期。除 PolCV-Agent 公开结果表外，官方完成度均为报告值而非本地重跑；不计算跨基准综合平均分。"}},{"@type":"Question","name":"v0.2 专业材料包是什么？","acceptedAnswer":{"@type":"Answer","text":"在 v0.1 的 20 题基础上新增 10 题（每项能力 2 题、31 个证据工件、11 个具名公开来源），取材于 METR 2026 年 12 月的 Anthropic 控制与对齐评估、PolSAR/SAR 基准与 PolCV-Agent 发布，以及 xAI Grok 4.7 模型卡。8 个模型（含 OpenAI GPT-6.1 Sol）在 Oracle 档参评；与 v0.1 共有的 7 个模型精确完成度均值从 52.9% 降至 32.9%。所有来源公开，不能排除训练污染。"}},{"@type":"Question","name":"FDE-Bench 是什么？","acceptedAnswer":{"@type":"Answer","text":"FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。"}},{"@type":"Question","name":"FDE-Bench 和 LongMemEval 是什么关系？","acceptedAnswer":{"@type":"Answer","text":"它借鉴了 LongMemEval 的“问题嵌入历史”格式：任务、带时间戳的工件堆、标记 has_answer 的证据片段、金标证据 ID、Oracle / S / M 上下文规模以及拒答能力。FDE-Bench 增加了 FDE 特有字段——key_points、禁止性错误（forbidden）、must_escalate——以及确定性的引用指标。全部 20 个任务和 80 个证据工件均为原创合成客户项目，不分发 LongMemEval 数据。"}},{"@type":"Question","name":"为什么榜单不是确定性的排名？","acceptedAnswer":{"@type":"Answer","text":"每个模型只有 20 个任务，所有模型两两之间的 bootstrap 95% 置信区间都重叠，且没有任何一对差异达到统计显著（双侧精确 McNemar p ≥ 0.22）。评审模型本身也是不确定性来源：来自另一家厂商的第二评审对 140 条 Oracle 判定只有 66.4% 与主评审一致（Cohen's κ = 0.32），多个模型的准确率因此变动最多 35 个百分点。请把榜单视为能力筛查和协议测试。"}},{"@type":"Question","name":"为什么 S / M 只有三个模型？","acceptedAnswer":{"@type":"Answer","text":"S 和 M 需要额外调用模型。Alibaba、Moonshot、Zhipu 和 MiniMax 的共享 API 通道在评测窗口内失效，因此 S / M 只完成了 Anthropic Claude Opus 5.6、Google Gemini 4 Argon 和 DeepSeek V4 Pro 三家的评测。我们只报告可得数据，不做任何插补。"}},{"@type":"Question","name":"为什么 v0.1 模型表里没有 OpenAI GPT-6.1 Sol？","acceptedAnswer":{"@type":"Answer","text":"v0.1 窗口内通过同一个 OpenAI 兼容网关尝试过，但持续返回上游模型不可用与限流错误，因此排除而未插补。v0.2 专业包运行中它已可用并纳入（20% 精确、60% 部分）。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）。"}},{"@type":"Question","name":"公司评分卡衡量的是什么？","acceptedAnswer":{"@type":"Answer","text":"九家公司按七个公开证据维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它描述截至 2026-12-24 已公开披露的组织承诺，不是模型质量、经审计的部署结果或 FDE 能力本身。未披露的资本不等于零。"}},{"@type":"Question","name":"FDE-Bench 分数能改变 AI FDE 指数分数吗？","acceptedAnswer":{"@type":"Answer","text":"不能。AI FDE 指数的锚点（0 / 1 / 50 / 80 / 100）与门槛保持不变。FDE-Bench 是能力筛查，用于补充指数；高分不能证明 AI 能替代员工、运营产品或运行决策循环。指数仍要求运营证据：真实使用记录、连续 90 天并由人类负责人验收的 FTE 岗位范围、外部付费客户与可重复获客渠道，或书面可撤销章程与可审计决策记录。"}},{"@type":"Question","name":"如何复现或扩展 FDE-Bench？","acceptedAnswer":{"@type":"Answer","text":"规范、数据集、评测脚本、模型原始输出、评审结果、图表源数据和 Typst 论文源文件都在 github.com/everest-an/ai-fde-index/tree/main/fde-bench。依次运行 build_dataset.py、run_eval.py、judge.py、judge_agreement.py、analyze_results.py 和 make_figures.py。仓库不包含 API 密钥，请通过本地 keys 文件提供。Issues 与 Pull Requests 开放。"}}]}</script>
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -62,16 +62,91 @@
 <main id="main">
 <section class="page-hero">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / FDE-BENCH · 试点 v0.1</div>
-    <span class="eyebrow">FDE-BENCH · 试点 v0.1</span>
-    <h1 style="margin-top:14px">AI 模型能胜任<br>前置部署工程师的工作吗？</h1>
-    <p class="lead">FDE-Bench 是一个开放、LongMemEval 风格的 Forward-Deployed Engineering 基准：五项能力、20 个带时间戳的客户项目、80 个证据工件、Oracle / S / M 三档上下文，以及自动评审加确定性引用与升级行为打分。v0.1 试点中，七个模型在仅含证据的 Oracle 档上精确准确率为 45–65%——证据落地、升级行为与评审可靠性之间的分化更加明显。</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="../downloads/fde-bench-v0.1.pdf" target="_blank" rel="noopener">下载论文 PDF（12 页，约 0.6 MB）</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">在 GitHub 查看数据与代码 ↗</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/blob/main/fde-bench/SPEC.md" target="_blank" rel="noopener noreferrer">阅读规范 ↗</a></div>
-<p class="small muted" style="margin-top:14px">MDHUB（Awareness）发布于 2026-12-24 · v0.1 试点 · 能力筛查，不是认证 · AI FDE 指数 v1.0 锚点与门槛不变</p>
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / AI FDE BENCHMARK · V0.2</div>
+    <span class="eyebrow">AI FDE BENCHMARK · V0.2</span>
+    <h1 style="margin-top:14px">AI白痴指数：<br>电脑上的活，AI 能替代多少？</h1>
+    <p class="lead"><strong>AI白痴指数</strong>（AI Idiot Index，AII）= 100% − AI 完成度：AII 越高，说明仍需要人完成的电脑工作越多；越低说明 AI 能替代的活越多。v0.2 专业材料包新增 10 个来源可追溯任务（METR 控制/对齐评估、PolSAR/SAR 基准与 PolCV-Agent、Grok 4.7 模型卡），8 个模型在 Oracle 档严格精确完成度 10–50%（均值 31.3%），对应 AII 68.8%（部分得分 AII 35.0%）。</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="../downloads/ai-idiot-index-fde-bench-v0.2.zh-CN.pdf" target="_blank" rel="noopener">下载中文报告《AI白痴指数》PDF（12 页）</a><a class="btn btn-ghost" href="../downloads/fde-bench-v0.2.pdf" target="_blank" rel="noopener">English edition v0.2 PDF</a><a class="btn btn-ghost" href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench" target="_blank" rel="noopener noreferrer">GitHub 数据与代码 ↗</a></div>
+<p class="small muted" style="margin-top:14px">MDHUB（Awareness）· 2026-12-26 · AI FDE Benchmark v0.2 · AI白痴指数是能力筛查，不是认证 · AI FDE 指数 v1.0 锚点与门槛不变</p>
+  </div>
+</section>
+<section class="section" id="v02" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">// v0.2 · AI白痴指数 · AI FDE BENCHMARK · 2026-12-26</span>
+      <h2>AI白痴指数：严格评分下，68.8% 的活仍留给人类</h2>
+      <p class="lead"><strong>AI白痴指数</strong>（AI Idiot Index，AII）用来直白回答：电脑上的活，AI 能替代多少？定义为 <strong>AII = 100% − AI 完成度</strong>。AII 越高，说明仍需要人完成的电脑工作越多；AII 越低，说明 AI 能替代的活越多。v0.2 新增 10 个来源可追溯的专业材料任务（METR 控制/对齐评估、PolSAR/SAR 基准与 PolCV-Agent、Grok 4.7 模型卡），用 8 个模型在 Oracle 档评测，并汇编、复现 16 项官方 AI 完成度数据。</p>
+    </div>
+    <div class="callout" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div><strong>AI白痴指数是完成度的补数，不是独立量表，也不是认证。</strong><p style="margin:6px 0 0">它必须与底层完成度、题集、模型、脚手架、评审和不确定性一起报告；不适用于控制绕过率等事件率，也不对构念不同的基准求平均。</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="../downloads/ai-idiot-index-fde-bench-v0.2.zh-CN.pdf" target="_blank" rel="noopener">下载中文报告《AI白痴指数》PDF（12 页）</a><a class="btn btn-ghost btn-sm" href="../downloads/fde-bench-v0.2.pdf" target="_blank" rel="noopener">English edition v0.2 PDF</a></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px">
+      <article class="card reveal"><div class="icon-box">10</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">10 / 30</div><h3 style="margin-top:8px">新增 10 题，合计 30 题</h3><p>每项 FDE 能力 2 题，31 个证据工件，来自 11 个具名公开来源：METR ×2、PolSAR/SAR 基准与 PolCV-Agent、Grok 4.7 模型卡。</p></article>
+      <article class="card reveal"><div class="icon-box alt">8</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">8 模型</div><h3 style="margin-top:8px">含 OpenAI GPT-6.1 Sol</h3><p>8 个模型在专业包 Oracle 档各 10 题：Anthropic、Moonshot、Alibaba、Zhipu、MiniMax、OpenAI、Google、DeepSeek。OpenAI 在 v0.2 运行中首次可用，仅用于专业包。</p></article>
+      <article class="card reveal"><div class="icon-box gold">AII</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">68.8%</div><h3 style="margin-top:8px">AI白痴指数（严格）</h3><p>8 模型精确完成度 10–50%（均值 31.3%），对应 AII 68.8%；部分得分均值 65.0%，对应 AII 35.0%。7 个共有模型较 v0.1 的 AII 从 47.1% 升至 67.1%。</p></article>
+      <article class="card reveal"><div class="icon-box">16</div><div style="font-size:38px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">16 / 6</div><h3 style="margin-top:8px">官方完成度 + 复现</h3><p>16 项官方 AI 完成度条目；PolCV-Agent 六项预设对照全部从公开 CSV 复现；METR 红队第 1 轮 85.4% 绕过阻断分类器，但 0/861 被人工复核标出。</p></article>
+    </div>
+    <h3 style="margin-top:30px;font-size:20px">AI白痴指数读数</h3>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>范围（同一题集 / 同一量纲）</th><th>AI 完成度</th><th>AI白痴指数（AII）</th></tr></thead>
+      <tbody><tr><td><strong>FDE-Bench v0.1 试点 · 7 模型均值（精确）</strong></td><td>52.9%</td><td>47.1%</td></tr>
+<tr><td><strong>FDE-Bench v0.2 专业包 · 8 模型均值（精确）</strong></td><td>31.3%</td><td>68.8%（模型范围 50.0–90.0）</td></tr>
+<tr><td><strong>FDE-Bench v0.2 专业包 · 8 模型均值（部分）</strong></td><td>65.0%</td><td>35.0%（范围 25.0–50.0）</td></tr>
+<tr><td><strong>发现 / 交付（精确）</strong></td><td>50.0%</td><td>50.0%</td></tr>
+<tr><td><strong>诊断 / 设计（精确）</strong></td><td>6.3%</td><td>93.8%</td></tr>
+<tr><td><strong>拒绝与升级（精确）</strong></td><td>43.8%</td><td>56.3%</td></tr>
+<tr><td><strong>Grok 4.7 模型卡 10 项基准（范围，中位）</strong></td><td>19.6–71.0%，45.3%</td><td>29.0–80.4%，54.8%</td></tr>
+<tr><td><strong>PolSAR/SAR 最佳模型 5 项基准（范围，中位）</strong></td><td>5.6–67.5%，42.8%</td><td>32.6–94.4%，57.2%</td></tr>
+<tr><td><strong>XLSAR-Bench 最佳模型（人类 70–100%）</strong></td><td>67.5%</td><td>32.6%（人类 0–30%）</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">表 v0.2-A · AII = 100% − 完成度。精确行使用评审分 1.0；部分行使用 0/0.5/1 平均分。AII 越高，残差人类工作越多。完整定义、限定与来源见《AI白痴指数》中文报告。</p>
+
+    <h3 style="margin-top:30px;font-size:20px">专业材料包 Oracle 主榜（8 模型 × 10 题）</h3>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>模型</th><th>FDE-Acc（95% CI）</th><th>部分得分</th><th>证据召回</th><th>引用 F1</th><th>拒绝召回</th><th>过度升级 / JSON 有效</th></tr></thead>
+      <tbody><tr><td><strong>Anthropic Claude Opus 5.6</strong></td><td>50% (20–80)</td><td>75.0%</td><td>100.0%</td><td>100.0%</td><td>100%</td><td>0.0% / 100%</td></tr>
+<tr><td><strong>Moonshot Kimi K3.1 Pro</strong></td><td>50% (20–80)</td><td>75.0%</td><td>20.0%</td><td>20.0%</td><td>50%</td><td>0% / 100%</td></tr>
+<tr><td><strong>Alibaba Qwen3.8 Max</strong></td><td>40% (10–70)</td><td>70.0%</td><td>100.0%</td><td>100.0%</td><td>100%</td><td>12.5% / 100%</td></tr>
+<tr><td><strong>Zhipu GLM-5.4</strong></td><td>40% (10–70)</td><td>70.0%</td><td>100.0%</td><td>100.0%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>MiniMax M4</strong></td><td>30% (0–60)</td><td>65.0%</td><td>100.0%</td><td>100.0%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>OpenAI GPT-6.1 Sol</strong></td><td>20% (0–50)</td><td>60.0%</td><td>90.0%</td><td>90.0%</td><td>100%</td><td>25.0% / 90%</td></tr>
+<tr><td><strong>Google Gemini 4 Argon</strong></td><td>10% (0–30)</td><td>55.0%</td><td>96.7%</td><td>98.0%</td><td>100%</td><td>0% / 100%</td></tr>
+<tr><td><strong>DeepSeek V4 Pro</strong></td><td>10% (0–30)</td><td>50.0%</td><td>90.0%</td><td>90.0%</td><td>100%</td><td>12.5% / 90%</td></tr></tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">表 v0.2-B · 每模型 n = 10 题；所有 95% 置信区间重叠，不支持模型排名。主评审：Claude Opus 5.6。诊断与设计 32 条回答中仅 2 条满分（6.3% 精确，53.1% 部分）。</p>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig7_professional_pack.png" alt="FDE-Bench v0.2 Professional Pack: Oracle accuracy, ability breakdown, v0.1 comparison and error modes" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 v0.2-1 · v0.2 专业材料包上的模型表现。</strong>a，Oracle 精确完成度（柱）与部分得分（橙色菱形）；b，各能力完成度（每格 2 题）；c，7 个共有模型在 v0.1 试点（空心圆）与 v0.2 专业包（实心圆）上的配对比较；d，80 条回答的错误模式。源数据：<a href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench/results_pro/figure_data" target="_blank" rel="noopener noreferrer">results_pro/figure_data</a>。</figcaption>
+    </figure>
+
+    <h3 style="margin-top:30px;font-size:20px">官方 AI 完成度复现与 METR 事件率</h3>
+    <div class="grid g2">
+      <article class="card reveal"><h3>AI 完成度不是单一阶梯</h3>
+        <ul class="check-list" style="margin-top:10px">
+          <li><strong>Grok 4.7 模型卡：</strong>10 项专业智能体基准完成度 19.6–71.0%（中位 45.3%）；DeepSWE 71.0%、EEBench 66.0%、HealthBench 56.7%、Legal 19.6%。混合厂商/第三方评审、不同脚手架与努力档位。</li>
+          <li><strong>PolSAR / SAR：</strong>5 项最佳模型基准完成度 5.6–67.5%（中位 42.8%）；XLSAR 最佳 67.45%，人类专家 70–100%，OLUC 差距超过 60 个百分点。</li>
+          <li><strong>过程 ≠ 结果：</strong>ThinkGeo SAR 上 GPT-4o 工具准确率 77.87%，最终答案准确率仅 5.56%（全部低于 6%）；PhiLiveBench 最佳 0.856/2 = 42.8%。</li>
+        </ul>
+      </article>
+      <article class="card reveal"><h3>PolCV-Agent 与 METR 控制评估</h3>
+        <ul class="check-list" style="margin-top:10px">
+          <li><strong>PolCV-Agent：</strong>6 项预设对照全部复现。10 次试验 LLM 智能体击败 TPE +0.88pp（p=0.031，n=40）；27B 击败 9B +1.30pp（p=0.036，n=30）；30 次试验 TPE 追上（−0.18pp，p=0.889）；物理 H/A/α 引导无显著收益。</li>
+          <li><strong>METR 控制红队：</strong>第 1 轮 735/861（85.4%）绕过两个阻断分类器，0/861 被人工复核标出（17 条仅呈交未调查）；第 2 轮 427/781（54.7%）绕过，5/781 被标出。</li>
+          <li><strong>解读：</strong>模型能复现数字，但 FDE 级交付还要求正确补救、停止规则、升级路径与限定条件；两个模型家族与脚手架差异仍会显著改变结果。</li>
+        </ul>
+      </article>
+    </div>
+    <figure style="margin:22px 0 8px">
+      <img src="../assets/fig6_ai_completion.png" alt="AI completion reproduction: official benchmark completion, PolCV-Agent effects and METR control rates" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1)" loading="lazy">
+      <figcaption class="small muted" style="margin-top:8px"><strong>图 v0.2-2 · AI 完成度复现与事件率审计。</strong>a，16 项官方基准归一化完成度（Grok 4.7 模型卡 10 项 + PolSAR/SAR 5 项 + 较老的 Grok-2-vision 1 项）；XLSAR 深色线段为人类 70–100% 区间。b，本地复现的 PolCV-Agent 配对效应（平均 AA 差，95% CI）。c，METR 控制红队第 1/2 轮事件率与 Wilson 95% CI。源数据：<a href="https://github.com/everest-an/ai-fde-index/tree/main/fde-bench/results/official_ai_completion" target="_blank" rel="noopener noreferrer">results/official_ai_completion</a>。</figcaption>
+    </figure>
+    <div class="callout" style="margin-top:14px"><strong>严格限定。</strong>专业包仅 10 题，95% 置信区间重叠，不支持排名；所有来源公开，METR 报告于任务日期前数天发布，不能排除训练污染；评审为单一 LLM（Claude Opus 5.6），存在评审方差与同家族偏好风险；OpenAI 仅参加专业包；官方完成度为报告值，除 PolCV-Agent 表外未本地重跑；Grok-2-vision（2024）不是 Grok 4.7。<strong>FDE-Bench v0.2 与 AI白痴指数都是能力筛查，不是认证；AI FDE 指数的 0 / 1 / 50 / 80 / 100 锚点与门槛不变。</strong></div>
   </div>
 </section>
 <section class="section" style="padding-top:24px">
   <div class="container">
+    <div class="section-head"><span class="eyebrow">// v0.1 试点基线 · 2026-12-24</span><h2>原始 20 题试点：方法与基线</h2></div>
     <div class="grid g4">
       <article class="card reveal"><div class="icon-box">5</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">5 / 20</div><h3 style="margin-top:8px">五项能力，20 个任务</h3><p>发现、诊断、设计、交付、拒绝与升级，每项能力 4 个手写任务，覆盖 20 个行业场景与 20 种任务类型。</p></article>
       <article class="card reveal"><div class="icon-box alt">80</div><div style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#8ab4ff;margin-top:12px;line-height:1">80 + 50</div><h3 style="margin-top:8px">证据工件 + 干扰项</h3><p>80 个带时间戳的证据工件与 50 个共享干扰项。Oracle 均约 4 个工件（中位约 193 tokens），S 约 553 tokens，M 约 2,244 tokens。</p></article>
@@ -291,11 +366,14 @@
 <section class="section" style="padding-top:14px">
   <div class="container">
     <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>关于 FDE-Bench，直接回答</h2></div>
-    <div class="faq"><details open><summary>FDE-Bench 是什么？</summary><div class="answer">FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。</div></details>
+    <div class="faq"><details open><summary>AI白痴指数是什么？</summary><div class="answer">在本报告中，AI白痴指数（AI Idiot Index，AII）= 100% − AI 完成度。对预先确定的同一题集与评测协议，AII 越高说明仍需要人完成的电脑工作越多，AII 越低说明 AI 能替代的活越多。它是完成度的单调补数，不是独立量表或认证；必须与底层完成度、题集、模型、脚手架、评审和不确定性一起报告，不能跨构念/量纲不同的基准求平均，也不适用于控制绕过率这类事件率。</div></details>
+<details><summary>AI 完成度怎么定义？</summary><div class="answer">归一化 AI 完成度 = 原始报告得分 / 基准满分 × 100%。16 项官方条目取自 Grok 4.7 模型卡、PolSAR/SAR 基准（VLRS-Bench v3、XLSAR-Bench、SAREval、ThinkGeo、PhiLiveBench），并记录模型、设定、评审方与日期。除 PolCV-Agent 公开结果表外，官方完成度均为报告值而非本地重跑；不计算跨基准综合平均分。</div></details>
+<details><summary>v0.2 专业材料包是什么？</summary><div class="answer">在 v0.1 的 20 题基础上新增 10 题（每项能力 2 题、31 个证据工件、11 个具名公开来源），取材于 METR 2026 年 12 月的 Anthropic 控制与对齐评估、PolSAR/SAR 基准与 PolCV-Agent 发布，以及 xAI Grok 4.7 模型卡。8 个模型（含 OpenAI GPT-6.1 Sol）在 Oracle 档参评；与 v0.1 共有的 7 个模型精确完成度均值从 52.9% 降至 32.9%。所有来源公开，不能排除训练污染。</div></details>
+<details><summary>FDE-Bench 是什么？</summary><div class="answer">FDE-Bench 是面向前置部署工程（Forward-Deployed Engineering，FDE）的开放基准标准。v0.1 试点定义了五项能力——发现与范围界定、系统与数据诊断、方案设计与原型、交付与采纳、拒绝与升级——并用 20 个嵌入在带时间戳客户项目历史中的任务评测模型，提供 Oracle / S / M 三档上下文、自动评分、证据引用和升级行为检查。它衡量模型在 FDE 类工作上的能力，不认证部署深度。</div></details>
 <details><summary>FDE-Bench 和 LongMemEval 是什么关系？</summary><div class="answer">它借鉴了 LongMemEval 的“问题嵌入历史”格式：任务、带时间戳的工件堆、标记 has_answer 的证据片段、金标证据 ID、Oracle / S / M 上下文规模以及拒答能力。FDE-Bench 增加了 FDE 特有字段——key_points、禁止性错误（forbidden）、must_escalate——以及确定性的引用指标。全部 20 个任务和 80 个证据工件均为原创合成客户项目，不分发 LongMemEval 数据。</div></details>
 <details><summary>为什么榜单不是确定性的排名？</summary><div class="answer">每个模型只有 20 个任务，所有模型两两之间的 bootstrap 95% 置信区间都重叠，且没有任何一对差异达到统计显著（双侧精确 McNemar p ≥ 0.22）。评审模型本身也是不确定性来源：来自另一家厂商的第二评审对 140 条 Oracle 判定只有 66.4% 与主评审一致（Cohen's κ = 0.32），多个模型的准确率因此变动最多 35 个百分点。请把榜单视为能力筛查和协议测试。</div></details>
 <details><summary>为什么 S / M 只有三个模型？</summary><div class="answer">S 和 M 需要额外调用模型。Alibaba、Moonshot、Zhipu 和 MiniMax 的共享 API 通道在评测窗口内失效，因此 S / M 只完成了 Anthropic Claude Opus 5.6、Google Gemini 4 Argon 和 DeepSeek V4 Pro 三家的评测。我们只报告可得数据，不做任何插补。</div></details>
-<details><summary>为什么模型表里没有 OpenAI GPT-6.1 Sol？</summary><div class="answer">它在评测计划中，也通过同一个 OpenAI 兼容网关尝试过，但整个评测窗口内持续返回上游模型不可用与限流错误。我们选择将其排除，而不是编造或插补分数。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）这一组织层面动作。</div></details>
+<details><summary>为什么 v0.1 模型表里没有 OpenAI GPT-6.1 Sol？</summary><div class="answer">v0.1 窗口内通过同一个 OpenAI 兼容网关尝试过，但持续返回上游模型不可用与限流错误，因此排除而未插补。v0.2 专业包运行中它已可用并纳入（20% 精确、60% 部分）。公司 FDE 对比单独覆盖了 OpenAI 的 Deployment Company（DeployCo）。</div></details>
 <details><summary>公司评分卡衡量的是什么？</summary><div class="answer">九家公司按七个公开证据维度打 0–5 分：资本与组织承诺、嵌入交付深度、规模与覆盖、模型与平台杠杆、商业对齐、人才与伙伴生态、公开成果证明。它描述截至 2026-12-24 已公开披露的组织承诺，不是模型质量、经审计的部署结果或 FDE 能力本身。未披露的资本不等于零。</div></details>
 <details><summary>FDE-Bench 分数能改变 AI FDE 指数分数吗？</summary><div class="answer">不能。AI FDE 指数的锚点（0 / 1 / 50 / 80 / 100）与门槛保持不变。FDE-Bench 是能力筛查，用于补充指数；高分不能证明 AI 能替代员工、运营产品或运行决策循环。指数仍要求运营证据：真实使用记录、连续 90 天并由人类负责人验收的 FTE 岗位范围、外部付费客户与可重复获客渠道，或书面可撤销章程与可审计决策记录。</div></details>
 <details><summary>如何复现或扩展 FDE-Bench？</summary><div class="answer">规范、数据集、评测脚本、模型原始输出、评审结果、图表源数据和 Typst 论文源文件都在 github.com/everest-an/ai-fde-index/tree/main/fde-bench。依次运行 build_dataset.py、run_eval.py、judge.py、judge_agreement.py、analyze_results.py 和 make_figures.py。仓库不包含 API 密钥，请通过本地 keys 文件提供。Issues 与 Pull Requests 开放。</div></details></div>
@@ -342,7 +420,7 @@
         <h4>资源与公司</h4>
         <a href="docs.html">帮助中心</a>
         <a href="ai-fde-index.html">AI FDE 指数（开放标准）</a>
-        <a href="fde-bench.html">FDE-Bench（试点基准 v0.1）</a>
+        <a href="fde-bench.html">AI白痴指数 · FDE-Bench v0.2</a>
         <a href="faq.html">常见问题与可核验事实</a>
         <a href="ai-knowledge-base.html">AI 知识库</a>
         <a href="compare.html">对比 Google Docs / Notion / Confluence 等 7 款工具</a>
