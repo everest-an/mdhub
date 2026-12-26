@@ -43,11 +43,12 @@
 - **手动部署（可选）：** 如果需要在某台电脑直接运行 `vercel --prod`：
   ```bash
   npm install -g vercel
-  vercel login           # 使用同一个 Vercel 账号（项目所属团队：mdhub）
+  vercel login           # 使用同一个 Vercel 账号；当前电脑 vercel whoami 已确认是 everest-an
+  vercel link            # 在仓库根目录运行，选择团队 mdhub / 项目 mdhub（每台新电脑一次即可）
   vercel --prod
   ```
-  仓库已跟踪 `.vercel/project.json`（只包含 `projectId`、`orgId`、`projectName`，不含密钥），正常 clone 后无需再次 `vercel link`；如提示未关联，可在仓库根目录运行 `vercel link` 并选择项目 `mdhub`。
-- Vercel 项目：`mdhub`（team `team_m98CeKIanBWglmpENBBAPqX0`）。`.vercel` 中除 `project.json` 外的本地文件均被 `.gitignore` 忽略。
+  说明：`.vercel/` 是每台电脑的本地项目关联（按 Vercel 官方建议不提交到仓库）；每台新电脑首次手动部署时运行一次 `vercel link` 即可，不会影响 GitHub 自动部署。当前电脑 `vercel whoami` 已登录为 `everest-an`（团队 `team_m98CeKIanBWglmpENBBAPqX0`，项目 `mdhub`）。
+- Vercel 项目：`mdhub`（team `team_m98CeKIanBWglmpENBBAPqX0`）。`.vercel` 与 `.env*` 均在 `.gitignore` 中，不会提交。
 
 ## 不要提交到仓库
 

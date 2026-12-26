@@ -88,7 +88,7 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 
 ## 多电脑部署（同一个 GitHub 账号）
 
-本仓库属于 GitHub 账号 **`everest-an`**，两台电脑只要都登录同一个 GitHub 账号即可推送并触发 Vercel 自动部署；第二台电脑的一次性设置（`gh auth login`）、代理配置与手动 `vercel --prod` 说明见 [`DEPLOYMENT.md`](DEPLOYMENT.md)。仓库已跟踪 `.vercel/project.json`（只含项目 ID，不含密钥）。
+本仓库属于 GitHub 账号 **`everest-an`**，两台电脑只要都登录同一个 GitHub 账号即可推送并触发 Vercel 自动部署；第二台电脑的一次性设置（`gh auth login`）、代理配置与手动 `vercel --prod`（`vercel login` + `vercel link`）说明见 [`DEPLOYMENT.md`](DEPLOYMENT.md)。不要在仓库中提交 `.vercel`、`.env*` 或任何 token。
 
 ## 为什么采用 MIT + NO CLAUDE License
 
