@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mdhub-shared-memory": {
+      "type": "streamableHttp",
+      "url": "https://app.mdhub.md/api/mcp",
+      "headers": {
+        "Authorization": "Bearer mdhub_pat_YOUR_TOKEN"
+      },
+      "timeout": 60000
+    }
+  }
+}

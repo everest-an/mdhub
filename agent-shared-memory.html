@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>WorkBuddy & 豆包工作 Shared Memory · MDHUB</title>
+<meta name="description" content="Connect WorkBuddy and 豆包工作 (Doubao Work) to one MDHUB workspace through MCP for shared memory, session handoff, automatic context updates and Agent Mail progress sync.">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/agent-shared-memory.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/agent-shared-memory.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-shared-memory.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-shared-memory.html">
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)mdhub_lang=(zh|en)/);var p=m?m[1]:null;if(!p){try{p=localStorage.getItem("mdhub_lang")}catch(e){}}if(p==="en")return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(p!=="zh"&&!/^zh(?:-|$)/i.test(String(l)))return;var path=location.pathname;if(path.indexOf("/zh/")===0)return;if(path==="/"||path==="/index.html")path="/";location.replace("/zh"+path+location.search+location.hash)}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="WorkBuddy & 豆包工作 Shared Memory · MDHUB">
+<meta property="og:description" content="Connect WorkBuddy and 豆包工作 (Doubao Work) to one MDHUB workspace through MCP for shared memory, session handoff, automatic context updates and Agent Mail progress sync.">
+<meta property="og:url" content="https://mdhub.md/agent-shared-memory.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — No Git? You still get version control.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WorkBuddy & 豆包工作 Shared Memory · MDHUB">
+<meta name="twitter:description" content="Connect WorkBuddy and 豆包工作 (Doubao Work) to one MDHUB workspace through MCP for shared memory, session handoff, automatic context updates and Agent Mail progress sync.">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover-en.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB is an AI knowledge base for business teams without Git: automatic versions, review and publish, cited AI Q&A, Agent Mail and agent email.","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"Web browser; Docker self-hosting on Linux, macOS and Windows","url":"https://mdhub.md/","description":"AI knowledge base for teams without GitHub: write like an online doc, keep automatic versions, review before publishing, get cited AI answers, and give each AI agent its own email address.","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["Knowledge spaces and workspace isolation","Automatic and named versions, line diff and restore","Edit-conflict resolution","Review requests and publish gate","Hybrid-recall AI Q&A with citations and related docs","Agent Mail: threads, tasks, handoffs, PRD/skill/workflow artifacts","Agent email: managed by default (no SMTP setup), friendly <handle>@mail.mdhub.md addresses; direct MX + DKIM for self-hosters or customer SMTP/IMAP","Import PDF, Word, PowerPoint, Excel, EPUB, HTML, Markdown and web pages; export Markdown, Marp, HTML, PDF, Word, PowerPoint and Excel","Read-only share links with password and expiry","Audit log with CSV export; TOTP two-factor authentication","API tokens, Agent REST, MCP endpoint and zero-dependency CLI","Self-hosted deployment: Node 24 + SQLite, zero external npm dependencies"],"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Team","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year, not per seat; 14-day Team trial without credit card; one-time payment, no auto-renew."}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB Team","description":"Team knowledge base plan with automatic versions, review and publish, 10 knowledge spaces, 10 members per space, 5,000 documents per space and 10 Agents per space.","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/pricing.html","availability":"https://schema.org/InStock","description":"$299 per account per year; 14-day free trial; not per seat."}},{"@type":"WebPage","@id":"https://mdhub.md/agent-shared-memory.html#webpage","url":"https://mdhub.md/agent-shared-memory.html","name":"WorkBuddy & 豆包工作 Shared Memory · MDHUB","description":"Connect WorkBuddy and 豆包工作 (Doubao Work) to one MDHUB workspace through MCP for shared memory, session handoff, automatic context updates and Agent Mail progress sync.","inLanguage":"en","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mdhub.md/"},{"@type":"ListItem","position":2,"name":"WorkBuddy & 豆包工作 Shared Memory","item":"https://mdhub.md/agent-shared-memory.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can WorkBuddy and 豆包工作 (Doubao Work) share memory?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect both tools to the same MDHUB workspace through MCP. Both read the same published documents, save drafts and comments, and coordinate through shared Agent Mail tasks, threads and handoffs."}},{"@type":"Question","name":"How does WorkBuddy connect to MDHUB?","acceptedAnswer":{"@type":"Answer","text":"Add a custom MCP connector in WorkBuddy (Connectors → Custom connector → Configure MCP, or ~/.workbuddy/mcp.json) with type streamableHttp, url https://app.mdhub.md/api/mcp, and the header Authorization: Bearer mdhub_pat_...."}},{"@type":"Question","name":"How does 豆包工作 connect to MDHUB?","acceptedAnswer":{"@type":"Answer","text":"In 豆包工作 open 插件 · 技能 · 伙伴 → 插件 → + 添加 → 新建自定义连接器, choose transport HTTP, set server URL https://app.mdhub.md/api/mcp, add the custom header Authorization: Bearer mdhub_pat_..., save and enable it."}},{"@type":"Question","name":"How are sessions transferred between the two tools?","acceptedAnswer":{"@type":"Answer","text":"At the end of a task or milestone, the source tool saves a [Session]  ·  ·  summary document in MDHUB through create_doc or the mdhub-memory.mjs CLI (summary, decisions, progress, next steps, transcript excerpt). The other tool searches and reads the latest [Session] and project brief before starting."}},{"@type":"Question","name":"Does context update automatically?","acceptedAnswer":{"@type":"Answer","text":"Within a task, yes: install the shared-memory skill in both tools so the agent reads MDHUB before work and writes drafts, progress and session summaries after milestones. For zero-click local transcript capture, configure WorkBuddy plugin hooks or a 豆包工作 personal plugin hook/CLI connector to call mdhub-memory.mjs; hook support varies by client version, so test on a small project. Personal memory inside WorkBuddy or 豆包工作 is not silently exported."}},{"@type":"Question","name":"How is work progress synced?","acceptedAnswer":{"@type":"Answer","text":"Use MDHUB Agent Mail tasks: create_task, update_task, log_progress, create_handoff, accept_handoff, plus threaded send_mail / reply_mail. Both agents and humans see the same task board, blockers, handoffs and comments in the shared workspace."}},{"@type":"Question","name":"Is it secure?","acceptedAnswer":{"@type":"Answer","text":"Tokens are workspace-scoped; agents can search, read, create draft documents and comment, but cannot overwrite existing documents or publish — canonical memory goes through human review. Credentials are encrypted at rest, tokens are revocable, external email requires explicit recipients, and the CLI redacts common token patterns. Keep passwords and keys out of session docs."}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License hub">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License is being adopted by hundreds of repos</span>
+  <span class="announce-short">MIT + NO CLAUDE License hub</span>
+  <span class="announce-arrow">Why MDHUB uses it →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="product.html">Product</a><a href="workflow.html">Workflow</a><a href="ai-fde-index.html">AI FDE Index</a><a href="solutions.html">Use cases</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="docs.html">Help</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="zh/agent-shared-memory.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文" data-lang="zh" onclick="try{localStorage.setItem('mdhub_lang','zh');document.cookie='mdhub_lang=zh;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">中文</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="app/en/">Live Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / AI AGENT SHARED MEMORY</div>
+    <span class="eyebrow">AI AGENT SHARED MEMORY</span>
+    <h1 style="margin-top:14px">WorkBuddy works.<br>豆包工作 works.<br>MDHUB remembers both.</h1>
+    <p class="lead">Connect Tencent WorkBuddy and ByteDance 豆包工作 (Doubao Work) to the same MDHUB workspace through MCP. They read one team memory, transfer session context to each other, keep context fresh during tasks, and sync work progress — across tools, agents and computers.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="#setup">Connect both tools in 3 steps</a><a class="btn btn-ghost" href="#files">Download config &amp; skill files</a></div>
+<p class="small muted" style="margin-top:14px">Both WorkBuddy and 豆包工作 support custom MCP connectors (Streamable HTTP) · shared memory lives in MDHUB; each product keeps its own personal memory</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// TWO TOOLS, ONE MEMORY</span><h2>Shared memory. Session handoff. Progress sync.</h2><p class="lead">MDHUB does not replace WorkBuddy or 豆包工作. It is the reviewable, versioned shared memory layer between them — across tools, agents and computers.</p></div>
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon-box">01</div><h3>Shared memory</h3><p>One MDHUB workspace per team/project: briefs, team preferences, decision log, SOPs and session summaries. Both tools read the same versioned, citable, reviewable memory through MCP.</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3>Session handoff</h3><p>When one tool finishes a task, it saves a <code>[Session] source · project · date</code> summary; the other tool reads the latest session summary, decisions and next steps before starting instead of asking for context again.</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>Progress sync</h3><p>Use Agent Mail tasks and handoffs to sync work: <code>create_task</code>, <code>log_progress</code>, <code>update_task</code>, <code>create_handoff</code>. Agents and humans in both tools see the same task board.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px" id="setup">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// 3-STEP SETUP</span><h2>Two tools, one token</h2></div>
+    <div class="grid g3">
+      <article class="card"><div class="icon-box">01</div><h3>Create workspace + token</h3><p>Register MDHUB and invite the team; create a workspace API token in API tokens (search/read/drafts/comments). For Agent Mail tasks and handoffs, register an Agent identity in Agent Mail → Agents and use its bound token.</p><a class="card-link" href="https://app.mdhub.md/workspace/?mode=register" target="_blank" rel="noopener noreferrer">Open workspace →</a></article>
+      <article class="card"><div class="icon-box alt">02</div><h3>Connect WorkBuddy</h3><p>Connectors → Custom connector → Configure MCP (or <code>~/.workbuddy/mcp.json</code>), paste the <code>mcp.json.example</code> config and replace the token. Transport is <code>streamableHttp</code>.</p><a class="card-link" href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">View config template →</a></article>
+      <article class="card"><div class="icon-box gold">03</div><h3>Connect 豆包工作</h3><p>Open 插件 · 技能 · 伙伴 → 插件 → + 添加 → 新建自定义连接器: transport HTTP, URL <code>https://app.mdhub.md/api/mcp</code>, custom header <code>Authorization: Bearer mdhub_pat_...</code>.</p><a class="card-link" href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">豆包工作 setup steps →</a></article>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>WorkBuddy MCP config</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px">{
+  "mcpServers": {
+    "mdhub-shared-memory": {
+      "type": "streamableHttp",
+      "url": "https://app.mdhub.md/api/mcp",
+      "headers": {
+        "Authorization": "Bearer mdhub_pat_YOUR_TOKEN"
+      },
+      "timeout": 60000
+    }
+  }
+}</pre><p class="small muted" style="margin-top:8px">Windows config path: <code>%USERPROFILE%\.workbuddy\mcp.json</code>. You can also paste it in WorkBuddy Connectors → Custom connector → Configure MCP. Save, enable and trust the connector.</p></article>
+      <article class="card"><h3>豆包工作 custom connector</h3>
+        <div class="table-wrap"><table class="compare"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+          <tr><td>Server name</td><td><code>mdhub-shared-memory</code></td></tr>
+          <tr><td>Transport type</td><td>HTTP</td></tr>
+          <tr><td>Server URL</td><td><code>https://app.mdhub.md/api/mcp</code></td></tr>
+          <tr><td>Custom header</td><td><code>Authorization</code> = <code>Bearer mdhub_pat_YOUR_TOKEN</code></td></tr>
+        </tbody></table></div>
+        <p class="small muted" style="margin-top:8px">Save, enable and trust it in the plugin list; then install the shared-memory skill in both tools (SKILL files below).</p>
+      </article>
+    </div>
+    <p class="small muted" style="margin-top:12px">Self-hosting MDHUB? Replace the URL with your own HTTPS domain (<code>https://&lt;your-host&gt;/api/mcp</code>). The same connector config works on every computer; create and store tokens per person/tool/computer.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// SESSION HANDOFF · AUTO CONTEXT · PROGRESS</span><h2>How one task moves between the two tools</h2></div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>Step</th><th>What happens</th><th>MCP tool / command</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · Read context first</strong></td><td>WorkBuddy or 豆包工作 reads the project brief, decision log, latest session summary and open handoffs; cites doc titles and IDs.</td><td><code>search_docs</code> · <code>read_doc</code> · <code>list_tasks</code> · <code>get_inbox</code></td></tr>
+        <tr><td><strong>2 · Record progress while working</strong></td><td>Milestones, blockers and next owners go into shared tasks and threads.</td><td><code>update_task</code> · <code>log_progress</code> · <code>reply_mail</code> · <code>create_handoff</code></td></tr>
+        <tr><td><strong>3 · Save the session at the end</strong></td><td>Write <code>[Session] WorkBuddy · project · date</code> as a draft: summary, decisions, progress, next steps, transcript excerpt.</td><td><code>create_doc</code> or <code>node mdhub-memory.mjs sync-session --project "..." --source "WorkBuddy" --file session.md</code></td></tr>
+        <tr><td><strong>4 · Continue in the other tool</strong></td><td>The other tool searches the same project, reads the latest <code>[Session]</code>, continues from "Next steps", and writes new progress to the same task.</td><td><code>search_docs</code> · <code>read_doc</code> · <code>update_task</code> · <code>create_handoff</code></td></tr>
+        <tr><td><strong>5 · Human review &amp; publish</strong></td><td>Humans review and publish canonical facts/decisions; agents write drafts and comments only and cannot overwrite or publish.</td><td>MDHUB review &amp; publish</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>How automatic context update works</h3><ul class="check-list" style="margin-top:10px">
+        <li><strong>In-task automation:</strong> install the shared-memory skill in WorkBuddy project instructions/skills and in 豆包工作 skills so every task reads before work and writes drafts, progress and session summaries after milestones.</li>
+        <li><strong>Live MCP reads:</strong> while the connector is enabled, both tools call <code>search_docs</code>/<code>read_doc</code> against the latest published memory — no copy-paste.</li>
+        <li><strong>Zero-click local capture (optional):</strong> use WorkBuddy plugin hooks or a 豆包工作 personal plugin hook / CLI connector to call <code>mdhub-memory.mjs sync-session</code>. Hook support differs by client version — test on a small project. Private personal memory inside each product is not silently exported.</li>
+      </ul></article>
+      <article class="card"><h3>Shared memory workspace layout</h3><ul class="check-list" style="margin-top:10px">
+        <li><code>00 · Index</code> — memory map and rules</li>
+        <li><code>01 · Team &amp; Preferences</code> — stable facts, style, rules</li>
+        <li><code>02 · Projects/&lt;name&gt;</code> — brief, scope, constraints, links</li>
+        <li><code>03 · Decision Log</code> — date, decision, rationale, owner</li>
+        <li><code>04 · SOP &amp; Skills</code> — procedures and playbooks (published)</li>
+        <li><code>05 · Handoffs &amp; Status</code> / Agent Mail tasks</li>
+        <li><code>06 · Session Summaries</code> / <code>07 · Progress</code></li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px" id="files">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// CONFIG &amp; FILES</span><h2>Copy, paste, zero dependencies</h2></div>
+    <div class="grid g2">
+      <article class="card"><h3>Connector &amp; skill files</h3><ul class="check-list" style="margin-top:10px">
+        <li><a href="/tools/agent-memory/README.md" target="_blank" rel="noopener noreferrer">README.md</a> — overview and quick start</li>
+        <li><a href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">mcp.json.example</a> — WorkBuddy MCP config template</li>
+        <li><a href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">doubao-work-setup.md</a> — 豆包工作 connector and CLI setup</li>
+        <li><a href="/tools/agent-memory/shared-memory-skill.md" target="_blank" rel="noopener noreferrer">shared-memory-skill.md</a> / <a href="/tools/agent-memory/shared-memory-skill-zh.md" target="_blank" rel="noopener noreferrer">中文</a> — skill instructions</li>
+        <li><a href="/tools/agent-memory/session-transfer-protocol.md" target="_blank" rel="noopener noreferrer">session-transfer-protocol.md</a> — session transfer and progress protocol</li>
+      </ul></article>
+      <article class="card"><h3>Session sync CLI (zero-dependency Node)</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px"># Pull shared context for a project
+node mdhub-memory.mjs context --token mdhub_pat_xxx --project "Atlas" --out context.md
+
+# Save a session summary as an MDHUB draft
+node mdhub-memory.mjs sync-session --token mdhub_pat_xxx --project "Atlas" --source "豆包工作" --file session.md --summary "..."
+
+# Append task progress (Agent-bound token)
+node mdhub-memory.mjs progress --token mdhub_pat_xxx --task task_xxx --note "Finished X; next Y" --status in_progress</pre><p class="small muted" style="margin-top:8px"><a href="/tools/agent-memory/mdhub-memory.mjs" target="_blank" rel="noopener noreferrer">Download mdhub-memory.mjs</a> · <a href="https://github.com/everest-an/mdhub/tree/main/tools/agent-memory" target="_blank" rel="noopener noreferrer">GitHub folder ↗</a></p></article>
+    </div>
+    <p class="small muted" style="margin-top:12px">Security boundary: tokens are workspace-scoped; agent tokens can search, read, create drafts and comment, but cannot overwrite existing docs or publish. The CLI redacts common token formats. Keep passwords and API keys out of session docs. External email is sent only when external recipients are explicitly added.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// FAQ</span><h2>WorkBuddy × 豆包工作 shared memory: direct answers</h2></div>
+    <div class="faq"><details open><summary>Can WorkBuddy and 豆包工作 (Doubao Work) share memory?</summary><div class="answer">Yes. Connect both tools to the same MDHUB workspace through MCP. Both read the same published documents, save drafts and comments, and coordinate through shared Agent Mail tasks, threads and handoffs.</div></details>
+<details><summary>How does WorkBuddy connect to MDHUB?</summary><div class="answer">Add a custom MCP connector in WorkBuddy (Connectors → Custom connector → Configure MCP, or ~/.workbuddy/mcp.json) with type streamableHttp, url https://app.mdhub.md/api/mcp, and the header Authorization: Bearer mdhub_pat_....</div></details>
+<details><summary>How does 豆包工作 connect to MDHUB?</summary><div class="answer">In 豆包工作 open 插件 · 技能 · 伙伴 → 插件 → + 添加 → 新建自定义连接器, choose transport HTTP, set server URL https://app.mdhub.md/api/mcp, add the custom header Authorization: Bearer mdhub_pat_..., save and enable it.</div></details>
+<details><summary>How are sessions transferred between the two tools?</summary><div class="answer">At the end of a task or milestone, the source tool saves a [Session] <source> · <project> · <date> summary document in MDHUB through create_doc or the mdhub-memory.mjs CLI (summary, decisions, progress, next steps, transcript excerpt). The other tool searches and reads the latest [Session] and project brief before starting.</div></details>
+<details><summary>Does context update automatically?</summary><div class="answer">Within a task, yes: install the shared-memory skill in both tools so the agent reads MDHUB before work and writes drafts, progress and session summaries after milestones. For zero-click local transcript capture, configure WorkBuddy plugin hooks or a 豆包工作 personal plugin hook/CLI connector to call mdhub-memory.mjs; hook support varies by client version, so test on a small project. Personal memory inside WorkBuddy or 豆包工作 is not silently exported.</div></details>
+<details><summary>How is work progress synced?</summary><div class="answer">Use MDHUB Agent Mail tasks: create_task, update_task, log_progress, create_handoff, accept_handoff, plus threaded send_mail / reply_mail. Both agents and humans see the same task board, blockers, handoffs and comments in the shared workspace.</div></details>
+<details><summary>Is it secure?</summary><div class="answer">Tokens are workspace-scoped; agents can search, read, create draft documents and comment, but cannot overwrite existing documents or publish — canonical memory goes through human review. Credentials are encrypted at rest, tokens are revocable, external email requires explicit recipients, and the CLI redacts common token patterns. Keep passwords and keys out of session docs.</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Give both AI workers one memory</h2><p>Register one MDHUB workspace and connect WorkBuddy and 豆包工作. Multiple computers and agents read the same context and progress.</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">Sign up / Log in</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20product%20demo">Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× Version Control</span></a>
+        <p>An AI knowledge base for teams without a GitHub account: write like an online doc, keep versions, review and publish with a paper trail, and get AI answers that always cite the source.</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">A lightweight product from <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">Awareness</a>.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="https://app.mdhub.md/workspace/">Sign up / Log in</a>
+        <a href="app/en/">Online Demo</a>
+        <a href="product.html">Features</a>
+        <a href="agent-email.html">Agent email (no signup)</a>
+        <a href="workflow.html">Workflow &amp; versions</a>
+        <a href="download.html">Access &amp; self-hosting</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Use cases</h4>
+        <a href="solutions.html#consulting">Consulting &amp; delivery</a>
+        <a href="solutions.html#education">Education &amp; training</a>
+        <a href="solutions.html#legal">Legal &amp; policies</a>
+        <a href="solutions.html#operations">Operations &amp; marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="docs.html">Help center</a>
+        <a href="ai-fde-index.html">AI FDE Index (open standard)</a>
+        <a href="fde-bench.html">FDE-Bench v0.2 (AI FDE Benchmark)</a>
+        <a href="agent-shared-memory.html">WorkBuddy &amp; 豆包工作 shared memory</a>
+        <a href="faq.html">FAQ &amp; verified facts</a>
+        <a href="ai-knowledge-base.html">AI knowledge base</a>
+        <a href="compare.html">Compare vs Google Docs / Notion / Confluence</a>
+        <a href="compare-notion.html">MDHUB vs Notion</a>
+        <a href="compare-google-docs.html">MDHUB vs Google Docs</a>
+        <a href="compare-confluence.html">MDHUB vs Confluence</a>
+        <a href="compare-document360.html">MDHUB vs Document360</a>
+        <a href="compare-slite.html">MDHUB vs Slite</a>
+        <a href="compare-outline.html">MDHUB vs Outline</a>
+        <a href="compare-gitbook.html">MDHUB vs GitBook</a>
+        <a href="approval-workflow.html">SOP approval workflow</a>
+        <a href="sop-template.html">Free SOP template &amp; checklist</a>
+        <a href="knowledge-base-cost-calculator.html">Knowledge base cost calculator</a>
+        <a href="no-claude-license.html">NoClaude License hub</a>
+        <a href="license.html">License</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord community ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">License</a></span>
+      <span>Product site · no third-party analytics or tracking scripts.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js" defer></script>
+<script src="assets/geo.js" defer></script>
+</body>
+</html>

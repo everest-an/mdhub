@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>WorkBuddy × 豆包工作共享记忆 · MDHUB</title>
+<meta name="description" content="把 WorkBuddy 和豆包工作（豆包办公）通过 MCP 接到同一个 MDHUB 知识空间：共享记忆、读取传输会话、自动更新上下文、同步工作进展。含连接器配置与零依赖会话同步命令行。">
+<meta name="author" content="MDHUB">
+<meta name="application-name" content="MDHUB">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://mdhub.md/zh/agent-shared-memory.html">
+<link rel="alternate" hreflang="en" href="https://mdhub.md/agent-shared-memory.html">
+<link rel="alternate" hreflang="zh-CN" href="https://mdhub.md/zh/agent-shared-memory.html">
+<link rel="alternate" hreflang="x-default" href="https://mdhub.md/agent-shared-memory.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MDHUB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="WorkBuddy × 豆包工作共享记忆 · MDHUB">
+<meta property="og:description" content="把 WorkBuddy 和豆包工作（豆包办公）通过 MCP 接到同一个 MDHUB 知识空间：共享记忆、读取传输会话、自动更新上下文、同步工作进展。含连接器配置与零依赖会话同步命令行。">
+<meta property="og:url" content="https://mdhub.md/zh/agent-shared-memory.html">
+<meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WorkBuddy × 豆包工作共享记忆 · MDHUB">
+<meta name="twitter:description" content="把 WorkBuddy 和豆包工作（豆包办公）通过 MCP 接到同一个 MDHUB 知识空间：共享记忆、读取传输会话、自动更新上下文、同步工作进展。含连接器配置与零依赖会话同步命令行。">
+<meta name="twitter:image" content="https://mdhub.md/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="sitemap" type="application/xml" href="https://mdhub.md/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mdhub.md/#org","name":"MDHUB","url":"https://mdhub.md/","logo":"https://mdhub.md/assets/logo.svg","email":"e@awareness.market","description":"MDHUB 是给没有 GitHub 账号的业务团队的 AI 知识库：自动版本、审阅发布、带引用 AI 问答、Agent Mail 与 Agent 邮箱。","parentOrganization":{"@type":"Organization","name":"Awareness","url":"https://awareness.market"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"e@awareness.market","availableLanguage":["en","zh-CN"]},"sameAs":["https://github.com/everest-an/mdhub","https://discord.gg/BMjkCKeqnJ"]},{"@type":"WebSite","@id":"https://mdhub.md/#website","url":"https://mdhub.md/","name":"MDHUB","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://mdhub.md/#org"}},{"@type":"SoftwareApplication","@id":"https://mdhub.md/#software","name":"MDHUB","applicationCategory":"BusinessApplication","operatingSystem":"现代浏览器；Docker 私有化部署（Linux、macOS、Windows）","url":"https://mdhub.md/zh/","description":"给没有 GitHub 账号团队的 AI 知识库：像在线文档一样写，自动留存版本，审阅通过后发布，AI 回答必须附原文出处，并让每个 Agent 拥有自己的邮箱。","license":"https://mdhub.md/LICENSE.txt","publisher":{"@id":"https://mdhub.md/#org"},"featureList":["知识空间与多租户隔离","自动版本、命名版本、逐行 diff 与恢复","并发编辑冲突处理","审阅单与发布审批","带引用 AI 问答、混合召回与相关文档推荐","原生 Agent Mail：线程、任务、交接、PRD/Skill/Workflow 资产","Agent 邮箱：托管默认开启（无需配置 SMTP），友好地址 <handle>@mail.mdhub.md，直连 MX + DKIM 或自带 SMTP/IMAP","导入 PDF、Word、PowerPoint、Excel、EPUB、HTML、Markdown 与网页；导出 Markdown、Marp、HTML、PDF、Word、PowerPoint、Excel","只读分享链接：密码与有效期","操作日志与 CSV 导出；TOTP 两步验证","API 令牌、Agent REST、MCP 端点与零依赖 CLI","私有化部署：Node 24 + SQLite，零外部 npm 依赖"],"offers":[{"@type":"Offer","name":"免费版","price":"0","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"团队版","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号，不按席位；新账号含 14 天团队试用，不用信用卡；一次性支付，不自动续费。"}]},{"@type":"Product","@id":"https://mdhub.md/#product","name":"MDHUB 团队版","description":"团队知识库套餐：自动版本、审阅发布，最多 10 个知识空间，每个空间 10 名成员、5,000 篇文档、10 个 Agent。","brand":{"@id":"https://mdhub.md/#org"},"offers":{"@type":"Offer","price":"299","priceCurrency":"USD","url":"https://mdhub.md/zh/pricing.html","availability":"https://schema.org/InStock","description":"$299/年/账号；含 14 天团队试用；不按席位。"}},{"@type":"WebPage","@id":"https://mdhub.md/zh/agent-shared-memory.html#webpage","url":"https://mdhub.md/zh/agent-shared-memory.html","name":"WorkBuddy × 豆包工作共享记忆 · MDHUB","description":"把 WorkBuddy 和豆包工作（豆包办公）通过 MCP 接到同一个 MDHUB 知识空间：共享记忆、读取传输会话、自动更新上下文、同步工作进展。含连接器配置与零依赖会话同步命令行。","inLanguage":"zh-CN","isPartOf":{"@id":"https://mdhub.md/#website"},"about":{"@id":"https://mdhub.md/#org"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://mdhub.md/zh/"},{"@type":"ListItem","position":2,"name":"WorkBuddy × 豆包工作共享记忆","item":"https://mdhub.md/zh/agent-shared-memory.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"WorkBuddy 和豆包工作（豆包办公）能共享记忆吗？","acceptedAnswer":{"@type":"Answer","text":"可以。把两个工具都接到同一个 MDHUB 知识空间的 MCP 连接器上：它们读同一份已发布文档，提交草稿和评论，并通过共享的 Agent Mail 任务、线程和交接协作。"}},{"@type":"Question","name":"WorkBuddy 怎么连 MDHUB？","acceptedAnswer":{"@type":"Answer","text":"在 WorkBuddy 打开连接器 → 自定义连接器 → 配置 MCP（或编辑 ~/.workbuddy/mcp.json），添加 type: streamableHttp、url: https://app.mdhub.md/api/mcp，以及 Header：Authorization: Bearer mdhub_pat_...。"}},{"@type":"Question","name":"豆包工作怎么连 MDHUB？","acceptedAnswer":{"@type":"Answer","text":"打开豆包工作左侧「插件 · 技能 · 伙伴」→「插件」→ 右上角「+ 添加」→「新建自定义连接器」，传输类型选 HTTP，服务器 URL 填 https://app.mdhub.md/api/mcp，自定义 Header 加 Authorization: Bearer mdhub_pat_...，保存并启用。"}},{"@type":"Question","name":"两个工具的会话怎么读取和传输？","acceptedAnswer":{"@type":"Answer","text":"任务或里程碑结束时，来源工具用 create_doc 或 mdhub-memory.mjs 命令行在 MDHUB 写入一篇 `[Session]  ·  · ` 摘要文档（摘要、决策、进展、下一步、会话摘录）。另一个工具开工前用 search_docs / read_doc 搜索并读取最新的 [Session]、项目 Brief 和决策日志。"}},{"@type":"Question","name":"上下文会自动更新吗？","acceptedAnswer":{"@type":"Answer","text":"任务内可以：在两个工具都安装共享记忆技能，让 Agent 开工前读 MDHUB、里程碑后写草稿、进展和会话摘要。想在本地会话结束时零点击自动同步，可以配置 WorkBuddy 插件 hook 或豆包工作个人插件 hook / CLI 连接器调用 mdhub-memory.mjs；不同客户端版本对 hook 的支持不同，建议先用小项目验证。WorkBuddy 与豆包工作各自的产品内个人记忆不会被静默导出。"}},{"@type":"Question","name":"工作进展怎么同步？","acceptedAnswer":{"@type":"Answer","text":"用 MDHUB Agent Mail 任务：create_task、update_task、log_progress、create_handoff、accept_handoff，配合线程消息 send_mail / reply_mail。两个工具里的 Agent 和人类成员看到同一份任务板、阻塞、交接和评论。"}},{"@type":"Question","name":"安全吗？","acceptedAnswer":{"@type":"Answer","text":"令牌按知识空间隔离；Agent 令牌只能搜索、读取、创建草稿文档和评论，不能覆盖已有文档或发布——正式记忆必须经过人工审阅。凭据加密存储、令牌可撤销，外部邮件必须显式填写收件人，命令行会脱敏常见令牌格式。不要把密码和密钥写进会话文档。"}}]}</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<a class="announce" href="no-claude-license.html" aria-label="NoClaude License 专题">
+  <span class="announce-tag">TRENDING</span>
+  <span class="announce-long">#DeClaude · MIT + NO CLAUDE License 正在被大量仓库采用</span>
+  <span class="announce-short">MIT + NO CLAUDE License 专题</span>
+  <span class="announce-arrow">MDHUB 为什么用它 →</span>
+</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="MDHUB 首页"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+    <nav class="nav-links" aria-label="主导航"><a href="product.html">产品功能</a><a href="workflow.html">协作与版本</a><a href="ai-fde-index.html">AI FDE 指数</a><a href="solutions.html">适用场景</a><a href="pricing.html">价格</a><a href="faq.html">常见问题</a><a href="docs.html">帮助中心</a></nav>
+    <div class="nav-actions">
+      <a class="lang-switch" href="../agent-shared-memory.html" hreflang="en" lang="en" title="Switch to English" data-lang="en" onclick="try{localStorage.setItem('mdhub_lang','en');document.cookie='mdhub_lang=en;path=/;max-age=31536000;SameSite=Lax'}catch(e){}">EN</a>
+      <a class="nav-discord" href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="btn btn-ghost btn-sm" href="../app/zh/">在线 Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录</a>
+      <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">~/mdhub</a> / AI AGENT 共享记忆</div>
+    <span class="eyebrow">AI AGENT 共享记忆</span>
+    <h1 style="margin-top:14px">WorkBuddy 干活。<br>豆包工作干活。<br>MDHUB 记住两边。</h1>
+    <p class="lead">把 WorkBuddy 和豆包工作（豆包办公）通过 MCP 接到同一个 MDHUB 知识空间：读同一份团队记忆，互相读取传输会话上下文，任务中自动更新上下文，并同步工作进展。</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="#setup">3 步接好两个工具</a><a class="btn btn-ghost" href="#files">下载配置与技能文件</a></div>
+<p class="small muted" style="margin-top:14px">WorkBuddy 与豆包工作都支持自定义 MCP 连接器（Streamable HTTP）· 共享记忆在 MDHUB，个人记忆仍留在各自产品内</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 两种工具，一份记忆</span><h2>共享记忆、会话接力、进展同步</h2><p class="lead">MDHUB 不替换 WorkBuddy 或豆包工作，而是做它们之间可审计、可审阅、跨电脑的共享记忆层。</p></div>
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon-box">01</div><h3>共享记忆</h3><p>每个团队/项目一个 MDHUB 知识空间：项目 Brief、团队偏好、决策日志、SOP、会话摘要。两个工具都通过 MCP 读取同一份带版本、可引用、可审阅的正式记忆。</p></article>
+      <article class="card reveal"><div class="icon-box alt">02</div><h3>读取传输会话</h3><p>一个工具结束任务后，把会话摘要写成 <code>[Session] 来源 · 项目 · 日期</code>；另一个工具开工前先读取最新会话摘要、决策和下一步，接着做而不是从零解释背景。</p></article>
+      <article class="card reveal"><div class="icon-box gold">03</div><h3>同步工作进展</h3><p>用 Agent Mail 任务与交接同步进度：<code>create_task</code>、<code>log_progress</code>、<code>update_task</code>、<code>create_handoff</code>。两个工具里的 Agent 和人类成员看到同一份任务板。</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px" id="setup">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// 3 步接入</span><h2>两个工具，同一把令牌</h2></div>
+    <div class="grid g3">
+      <article class="card"><div class="icon-box">01</div><h3>建空间 + 令牌</h3><p>注册 MDHUB 并邀请团队；在「API 令牌」创建工作空间令牌（读写草稿 / 评论 / 搜索）；需要 Agent Mail 任务与交接时，在「Agent Mail → Agents」注册 Agent 身份并使用绑定令牌。</p><a class="card-link" href="https://app.mdhub.md/workspace/?mode=register" target="_blank" rel="noopener noreferrer">打开工作台 →</a></article>
+      <article class="card"><div class="icon-box alt">02</div><h3>连接 WorkBuddy</h3><p>连接器 → 自定义连接器 → 配置 MCP（或 <code>~/.workbuddy/mcp.json</code>），粘贴 <code>mcp.json.example</code> 的配置，替换令牌。传输类型 <code>streamableHttp</code>。</p><a class="card-link" href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">查看配置模板 →</a></article>
+      <article class="card"><div class="icon-box gold">03</div><h3>连接豆包工作</h3><p>左侧「插件 · 技能 · 伙伴」→「插件」→「+ 添加」→「新建自定义连接器」：传输类型 HTTP，URL 填 <code>https://app.mdhub.md/api/mcp</code>，自定义 Header 加 <code>Authorization: Bearer mdhub_pat_...</code>。</p><a class="card-link" href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">豆包工作配置步骤 →</a></article>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>WorkBuddy MCP 配置</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px">{
+  "mcpServers": {
+    "mdhub-shared-memory": {
+      "type": "streamableHttp",
+      "url": "https://app.mdhub.md/api/mcp",
+      "headers": {
+        "Authorization": "Bearer mdhub_pat_YOUR_TOKEN"
+      },
+      "timeout": 60000
+    }
+  }
+}</pre><p class="small muted" style="margin-top:8px">Windows 配置文件：<code>%USERPROFILE%\.workbuddy\mcp.json</code>；也可以在 WorkBuddy「连接器 → 自定义连接器 → 配置 MCP」直接粘贴。保存后启用并信任连接器。</p></article>
+      <article class="card"><h3>豆包工作自定义连接器</h3>
+        <div class="table-wrap"><table class="compare"><thead><tr><th>字段</th><th>填写</th></tr></thead><tbody>
+          <tr><td>服务器名称</td><td><code>mdhub-shared-memory</code></td></tr>
+          <tr><td>传输类型</td><td>HTTP</td></tr>
+          <tr><td>服务器 URL</td><td><code>https://app.mdhub.md/api/mcp</code></td></tr>
+          <tr><td>自定义 Header</td><td><code>Authorization</code> = <code>Bearer mdhub_pat_YOUR_TOKEN</code></td></tr>
+        </tbody></table></div>
+        <p class="small muted" style="margin-top:8px">保存后在插件列表启用并信任；然后在两个工具里都安装共享记忆技能（下面的 SKILL 文件）。</p>
+      </article>
+    </div>
+    <p class="small muted" style="margin-top:12px">自建 MDHUB 时，把 URL 换成你的 HTTPS 域名（<code>https://&lt;your-host&gt;/api/mcp</code>）。同一份配置可在每台电脑上使用；令牌不会与人共享，请按人/工具/电脑分别创建并保管。</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// 会话读取 · 传输 · 自动更新 · 进展同步</span><h2>一个任务怎么在两个工具之间接力</h2></div>
+    <div class="table-wrap reveal"><table class="compare">
+      <thead><tr><th>步骤</th><th>发生什么</th><th>用哪个 MCP 工具 / 命令</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · 开工前读上下文</strong></td><td>WorkBuddy 或豆包工作先读项目 Brief、决策日志、最新会话摘要和未完成交接，引用文档标题和 ID。</td><td><code>search_docs</code> · <code>read_doc</code> · <code>list_tasks</code> · <code>get_inbox</code></td></tr>
+        <tr><td><strong>2 · 执行中记进展</strong></td><td>阶段性进展、阻塞、需要谁接手，写入共享任务和线程。</td><td><code>update_task</code> · <code>log_progress</code> · <code>reply_mail</code> · <code>create_handoff</code></td></tr>
+        <tr><td><strong>3 · 结束时存会话</strong></td><td>把本次会话写成 <code>[Session] WorkBuddy · 项目 · 日期</code> 草稿：摘要、决策、进展、下一步、会话摘录。</td><td><code>create_doc</code> 或 <code>node mdhub-memory.mjs sync-session --project "..." --source "WorkBuddy" --file session.md</code></td></tr>
+        <tr><td><strong>4 · 另一个工具接手</strong></td><td>另一个工具搜索同一项目，读取最新 <code>[Session]</code>，从"下一步"继续，并把新进展写回同一任务。</td><td><code>search_docs</code> · <code>read_doc</code> · <code>update_task</code> · <code>create_handoff</code></td></tr>
+        <tr><td><strong>5 · 人工审阅发布</strong></td><td>正式事实/决策由人审阅后发布；Agent 只写草稿和评论，不能覆盖或发布。</td><td>MDHUB 审阅发布流程</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>自动更新上下文怎么做</h3><ul class="check-list" style="margin-top:10px">
+        <li><strong>任务内自动：</strong>把共享记忆技能装进 WorkBuddy 项目指令/技能和豆包工作自定义技能，开工自动读、里程碑/结束自动写草稿、进展和会话摘要。</li>
+        <li><strong>MCP 实时读取：</strong>只要连接器启用，两个工具每次调用 <code>search_docs</code>/<code>read_doc</code> 都读到最新已发布内容，无需手工复制。</li>
+        <li><strong>零点击本地同步（可选）：</strong>用 WorkBuddy 插件 hook 或豆包工作个人插件 hook / CLI 连接器调用 <code>mdhub-memory.mjs sync-session</code>；不同客户端版本对 hook 支持不同，先用小项目验证。工具内个人记忆不会被静默导出。</li>
+      </ul></article>
+      <article class="card"><h3>共享记忆空间结构</h3><ul class="check-list" style="margin-top:10px">
+        <li><code>00 · Index</code>：记忆地图与使用规则</li>
+        <li><code>01 · 团队与偏好</code>：稳定事实、偏好、协作规则</li>
+        <li><code>02 · 项目/&lt;名称&gt;</code>：Brief、范围、约束、链接</li>
+        <li><code>03 · 决策日志</code>：日期、决策、原因、负责人</li>
+        <li><code>04 · SOP 与技能</code>：流程与 Playbook（审阅发布）</li>
+        <li><code>05 · 交接与状态</code> / Agent Mail 任务</li>
+        <li><code>06 · 会话摘要</code> / <code>07 · 进展</code></li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px" id="files">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">// 配置与文件</span><h2>复制就能用，全部零依赖</h2></div>
+    <div class="grid g2">
+      <article class="card"><h3>连接器与技能</h3><ul class="check-list" style="margin-top:10px">
+        <li><a href="/tools/agent-memory/README.md" target="_blank" rel="noopener noreferrer">README.md</a> — 总览与快速开始</li>
+        <li><a href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">mcp.json.example</a> — WorkBuddy MCP 配置模板</li>
+        <li><a href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">doubao-work-setup.md</a> — 豆包工作自定义连接器与 CLI 连接器</li>
+        <li><a href="/tools/agent-memory/shared-memory-skill-zh.md" target="_blank" rel="noopener noreferrer">shared-memory-skill-zh.md</a> / <a href="/tools/agent-memory/shared-memory-skill.md" target="_blank" rel="noopener noreferrer">English</a> — 共享记忆技能说明</li>
+        <li><a href="/tools/agent-memory/session-transfer-protocol.md" target="_blank" rel="noopener noreferrer">session-transfer-protocol.md</a> — 会话传输与进展同步协议</li>
+      </ul></article>
+      <article class="card"><h3>会话同步命令行（零依赖 Node）</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px"># 拉取项目共享上下文
+node mdhub-memory.mjs context --token mdhub_pat_xxx --project "Atlas" --out context.md
+
+# 把会话摘要写成 MDHUB 草稿
+node mdhub-memory.mjs sync-session --token mdhub_pat_xxx --project "Atlas" --source "豆包工作" --file session.md --summary "..."
+
+# 同步任务进展（Agent 绑定令牌）
+node mdhub-memory.mjs progress --token mdhub_pat_xxx --task task_xxx --note "已完成 X，下一步 Y" --status in_progress</pre><p class="small muted" style="margin-top:8px"><a href="/tools/agent-memory/mdhub-memory.mjs" target="_blank" rel="noopener noreferrer">下载 mdhub-memory.mjs</a> · <a href="https://github.com/everest-an/mdhub/tree/main/tools/agent-memory" target="_blank" rel="noopener noreferrer">GitHub 目录 ↗</a></p></article>
+    </div>
+    <p class="small muted" style="margin-top:12px">安全边界：令牌按知识空间隔离；Agent 只能搜索、读取、建草稿、评论，不能覆盖已有文档或发布；命令行会脱敏常见令牌格式；不要把密码、API Key 写进会话或文档。外部邮件只在显式填写收件人时发出。</p>
+  </div>
+</section>
+<section class="section" style="padding-top:14px">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">// 常见问题</span><h2>WorkBuddy × 豆包工作共享记忆，直接回答</h2></div>
+    <div class="faq"><details open><summary>WorkBuddy 和豆包工作（豆包办公）能共享记忆吗？</summary><div class="answer">可以。把两个工具都接到同一个 MDHUB 知识空间的 MCP 连接器上：它们读同一份已发布文档，提交草稿和评论，并通过共享的 Agent Mail 任务、线程和交接协作。</div></details>
+<details><summary>WorkBuddy 怎么连 MDHUB？</summary><div class="answer">在 WorkBuddy 打开连接器 → 自定义连接器 → 配置 MCP（或编辑 ~/.workbuddy/mcp.json），添加 type: streamableHttp、url: https://app.mdhub.md/api/mcp，以及 Header：Authorization: Bearer mdhub_pat_...。</div></details>
+<details><summary>豆包工作怎么连 MDHUB？</summary><div class="answer">打开豆包工作左侧「插件 · 技能 · 伙伴」→「插件」→ 右上角「+ 添加」→「新建自定义连接器」，传输类型选 HTTP，服务器 URL 填 https://app.mdhub.md/api/mcp，自定义 Header 加 Authorization: Bearer mdhub_pat_...，保存并启用。</div></details>
+<details><summary>两个工具的会话怎么读取和传输？</summary><div class="answer">任务或里程碑结束时，来源工具用 create_doc 或 mdhub-memory.mjs 命令行在 MDHUB 写入一篇 `[Session] <来源> · <项目> · <日期>` 摘要文档（摘要、决策、进展、下一步、会话摘录）。另一个工具开工前用 search_docs / read_doc 搜索并读取最新的 [Session]、项目 Brief 和决策日志。</div></details>
+<details><summary>上下文会自动更新吗？</summary><div class="answer">任务内可以：在两个工具都安装共享记忆技能，让 Agent 开工前读 MDHUB、里程碑后写草稿、进展和会话摘要。想在本地会话结束时零点击自动同步，可以配置 WorkBuddy 插件 hook 或豆包工作个人插件 hook / CLI 连接器调用 mdhub-memory.mjs；不同客户端版本对 hook 的支持不同，建议先用小项目验证。WorkBuddy 与豆包工作各自的产品内个人记忆不会被静默导出。</div></details>
+<details><summary>工作进展怎么同步？</summary><div class="answer">用 MDHUB Agent Mail 任务：create_task、update_task、log_progress、create_handoff、accept_handoff，配合线程消息 send_mail / reply_mail。两个工具里的 Agent 和人类成员看到同一份任务板、阻塞、交接和评论。</div></details>
+<details><summary>安全吗？</summary><div class="answer">令牌按知识空间隔离；Agent 令牌只能搜索、读取、创建草稿文档和评论，不能覆盖已有文档或发布——正式记忆必须经过人工审阅。凭据加密存储、令牌可撤销，外部邮件必须显式填写收件人，命令行会脱敏常见令牌格式。不要把密码和密钥写进会话文档。</div></details></div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>让两个 AI 员工共用一份记忆</h2><p>注册一个 MDHUB 工作空间，把 WorkBuddy 和豆包工作都接上；两台电脑、多个 Agent 看到同一份上下文和进展。</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://app.mdhub.md/workspace/?mode=register">注册 / 登录工作台</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:e@awareness.market?subject=MDHUB%20%E4%BA%A7%E5%93%81%E6%BC%94%E7%A4%BA%E9%A2%84%E7%BA%A6">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
+        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="https://app.mdhub.md/workspace/">注册 / 登录工作台</a>
+        <a href="../app/zh/">在线体验 Demo</a>
+        <a href="product.html">功能总览</a>
+        <a href="agent-email.html">Agent 邮箱（免注册）</a>
+        <a href="workflow.html">协作与版本</a>
+        <a href="download.html">入口与私有化部署</a>
+        <a href="pricing.html">价格与方案</a>
+      </div>
+      <div class="footer-col">
+        <h4>适用场景</h4>
+        <a href="solutions.html#consulting">咨询与客户交付</a>
+        <a href="solutions.html#education">教育与培训</a>
+        <a href="solutions.html#legal">法务与制度</a>
+        <a href="solutions.html#operations">运营与市场</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源与公司</h4>
+        <a href="docs.html">帮助中心</a>
+        <a href="ai-fde-index.html">AI FDE 指数（开放标准）</a>
+        <a href="fde-bench.html">AI白痴指数 · FDE-Bench v0.2</a>
+        <a href="agent-shared-memory.html">WorkBuddy / 豆包工作共享记忆</a>
+        <a href="faq.html">常见问题与可核验事实</a>
+        <a href="ai-knowledge-base.html">AI 知识库</a>
+        <a href="compare.html">对比 Google Docs / Notion / Confluence 等 7 款工具</a>
+        <a href="compare-notion.html">MDHUB 对比 Notion</a>
+        <a href="compare-google-docs.html">MDHUB 对比 Google Docs</a>
+        <a href="compare-confluence.html">MDHUB 对比 Confluence</a>
+        <a href="compare-document360.html">MDHUB 对比 Document360</a>
+        <a href="compare-slite.html">MDHUB 对比 Slite</a>
+        <a href="compare-outline.html">MDHUB 对比 Outline</a>
+        <a href="compare-gitbook.html">MDHUB 对比 GitBook</a>
+        <a href="approval-workflow.html">SOP 文档审批流程</a>
+        <a href="sop-template.html">免费 SOP 模板与审批清单</a>
+        <a href="knowledge-base-cost-calculator.html">知识库成本计算器</a>
+        <a href="about.html">关于 MDHUB</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="no-claude-license.html">NoClaude License 专题</a>
+        <a href="license.html">许可 License</a>
+        <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord 社区 ↗</a>
+        <a href="mailto:e@awareness.market">e@awareness.market</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
+      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/geo.js" defer></script>
+</body>
+</html>
