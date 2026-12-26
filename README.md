@@ -86,6 +86,10 @@ MDHUB 把版本控制那套机制翻译成了点得动的按钮：
 - **部署**：Dockerfile + docker-compose（`node:24-alpine`，带 HEALTHCHECK），Caddy 反向代理（`flush_interval -1` 支持 SSE），Let's Encrypt 自动 HTTPS；数据落在持久化卷 `server/data`
 - **跨平台**：Windows / macOS / Linux 均可运行；`npm start` / `npm test` 可在三端使用
 
+## 多电脑部署（同一个 GitHub 账号）
+
+本仓库属于 GitHub 账号 **`everest-an`**，两台电脑只要都登录同一个 GitHub 账号即可推送并触发 Vercel 自动部署；第二台电脑的一次性设置（`gh auth login`）、代理配置与手动 `vercel --prod` 说明见 [`DEPLOYMENT.md`](DEPLOYMENT.md)。仓库已跟踪 `.vercel/project.json`（只含项目 ID，不含密钥）。
+
 ## 为什么采用 MIT + NO CLAUDE License
 
 2026 年 12 月 19 日，The Shop 在 GitHub 发布 **MIT + NO CLAUDE License（MITNC-1.0）**：给所有人 MIT 级别的使用、修改、分发自由，唯独把 Anthropic, PBC 及其关联方、代表其行事的代理，以及由其拥有或控制的爬虫、模型、产品或自动化系统（含 Claude 系列）排除在授权之外。发布后迅速刷屏，冲上万 Star，并被大量仓库跟进采用。
