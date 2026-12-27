@@ -10,18 +10,28 @@ Connect both Tencent WorkBuddy and ByteDance 豆包工作 (Doubao Work) to the s
 ## Files
 
 - `mcp.json.example` — WorkBuddy custom MCP connector config (Streamable HTTP).
-- `doubao-work-setup.md` — 豆包工作自定义连接器（表单）配置与 CLI 连接器说明.
-- `shared-memory-skill.md` / `shared-memory-skill-zh.md` — copy into WorkBuddy project instructions or a Skill / 豆包工作自定义技能.
+- `doubao-work-setup.md` — 豆包工作自定义连接器（表单）配置、WorkBuddy 5.13.4 对应步骤与 CLI 连接器说明.
+- `shared-memory-skill.md` / `shared-memory-skill-zh.md` — Skill instructions for WorkBuddy and 豆包工作.
 - `session-transfer-protocol.md` — memory layout, session transfer, auto context update and progress sync.
 - `mdhub-memory.mjs` — zero-dependency Node CLI: pull context, sync a session transcript/summary as a draft doc, append task progress.
 
 ## Quick start (both tools)
 
 1. Create an MDHUB workspace and invite the team.
-2. Create a workspace API token (`mdhub_pat_...`) for shared memory; register an Agent identity in Agent Mail → Agents for Agent Mail tools (tasks/handoffs/threads).
-3. WorkBuddy: Connectors → Custom connector → Configure MCP, or `~/.workbuddy/mcp.json`, using `mcp.json.example`.
-4. 豆包工作: 插件 · 技能 · 伙伴 → 插件 → + 添加 → 新建自定义连接器, transport HTTP, URL `https://app.mdhub.md/api/mcp`, Header `Authorization: Bearer mdhub_pat_...`.
-5. Install the shared-memory skill in both tools so they read context before tasks and save session/progress drafts after tasks.
+2. Create a workspace API token (`mdhub_pat_...`) for shared memory; for Agent Mail tools (tasks/handoffs/threads) register an Agent identity in Agent Mail → Agents and use its bound token. Using one Agent per client (`workbuddy`, `doubao-work`) keeps progress and identity clear.
+3. WorkBuddy 5.13.4: save `mcp.json.example` as `%USERPROFILE%\.workbuddy-ai\mcp.json` and replace the token. Restart WorkBuddy → Plugin → Connectors → Add Custom Connector → Custom Connectors (MCP) → click **Trust** next to `mdhub-shared-memory` and turn on its toggle (verified at 21/21 tools enabled).
+4. 豆包工作 2.40.x: 左侧「插件 · 技能」→「插件」→「+ 添加」→「新建自定义连接器」, transport `HTTP`, URL `https://app.mdhub.md/api/mcp`, custom header `Authorization: Bearer mdhub_pat_...`. Save; it shows「连接器已安装」and enables automatically (custom connectors run on the local computer only).
+5. Install the shared-memory skill in both tools so they read context before tasks and save session/progress drafts after tasks:
+   - WorkBuddy: place `shared-memory-skill-zh.md` at `%USERPROFILE%\.workbuddy-ai\skills\mdhub-shared-memory\SKILL.md` (or import via Plugin → Skills → Add Skill). Confirm under Plugin → Skills → Installed → Custom.
+   - 豆包工作: 「插件 · 技能 → 技能 → 添加 → 上传技能」, upload `mdhub-shared-memory-skill-zh.zip` or `mdhub-shared-memory-skill.zip`, then confirm the toggle in「管理 → 技能」. Select `mdhub-shared-memory` under「技能」when starting a task.
+
+## Verified in real desktop clients (2026-12-27)
+
+WorkBuddy 5.13.4 (21/21 tools enabled) and 豆包工作 2.40.x, both connected to one MDHUB workspace with separate Agent identities:
+
+1. 豆包工作 called `get_identity` / `search_docs`, created a `[Session] 豆包工作 · …` draft doc, created a task assigned to WorkBuddy, and logged progress.
+2. WorkBuddy searched and read that draft, confirmed its identity with `get_identity`, logged progress to the same task, and created its own `[Session] WorkBuddy · …` draft.
+3. 豆包工作 read WorkBuddy's draft back and confirmed source, summary and next steps — read-only.
 
 ## Security
 
