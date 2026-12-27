@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://mdhub.md/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MDHUB — 不懂 Git，也可以拥有版本管理">
+<meta property="og:image:alt" content="MDHUB — 不用学 Git，也能做好版本管理">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="入口与私有化部署 · MDHUB">
 <meta name="twitter:description" content="MDHUB Web 工作台已上线，打开 app.mdhub.md/workspace/ 注册即用；支持 Docker、Node.js 24 与 SQLite 私有化部署，零外部 npm 依赖。另提供免注册在线 Demo，桌面同步客户端规划中。">
@@ -74,7 +74,7 @@
     <div class="grid g3">
       <article class="card reveal"><div class="icon-box">W</div><h3>Web 工作台</h3><p>主入口。Chrome / Edge / Safari / Firefox 现代浏览器打开即用：注册登录、写文档、提审阅、看版本、问 AI 都在这里。也可以先到在线 Demo 试玩。</p><div style="margin-top:16px"><span class="chip">已上线</span></div><a class="btn btn-primary btn-sm" style="margin-top:16px" href="https://app.mdhub.md/workspace/?mode=register">打开工作台 / 注册</a></article>
       <article class="card reveal"><div class="icon-box alt">D</div><h3>桌面同步客户端</h3><p>给需要离线编辑或批量处理的人准备。规划支持 Windows / macOS / Linux，装不装都不影响用 Web 版。</p><div style="margin-top:16px"><span class="chip gray">规划中</span></div><a class="btn btn-ghost btn-sm" style="margin-top:16px" href="mailto:e@awareness.market?subject=MDHUB%20%E5%86%85%E6%B5%8B%E9%A2%84%E7%BA%A6">登记内测意向</a></article>
-      <article class="card reveal"><div class="icon-box gold">M</div><h3>移动浏览器</h3><p>手机或平板直接开 Web 工作台，看文档、评论和审阅状态没问题；原生 App 暂时没有，近期也不打算做。</p><div style="margin-top:16px"><span class="chip">随 Web 版提供</span></div><a class="btn btn-ghost btn-sm" style="margin-top:16px" href="docs.html">查看使用指南</a></article>
+      <article class="card reveal"><div class="icon-box gold">M</div><h3>移动浏览器</h3><p>手机或平板直接打开 Web 工作台，看文档、评论和审阅状态都没问题；原生 App 暂未提供，先用浏览器访问即可。</p><div style="margin-top:16px"><span class="chip">随 Web 版提供</span></div><a class="btn btn-ghost btn-sm" style="margin-top:16px" href="docs.html">查看使用指南</a></article>
     </div>
     <div class="card" style="margin-top:22px"><h3>当前能用到什么程度？</h3><p style="margin-top:8px">正式工作台已上线：<a href="https://app.mdhub.md/workspace/">app.mdhub.md/workspace/</a> 可直接注册、邀请成员和使用 AI（回答带引用，默认本地检索，不用配 Key）。官网还保留免注册的纯前端在线 Demo（数据存浏览器 localStorage）。自托管或私有化部署方式：</p>
       <pre class="terminal"><code><span class="t-prompt">$</span> docker compose up -d --build
@@ -112,7 +112,7 @@ mdhub  →  http://localhost:8080
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="35" height="35" rx="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M11 27.5V14.5l9 7.6 9-7.6v13" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.4" cy="11.8" r="2.9" fill="#2F7BFF"/></svg><span>MDHUB</span><span class="brand-sub">× 版本管理</span></a>
-        <p>给没有 GitHub 账号的团队用的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答必须带原文出处。</p>
+        <p>给业务团队的 AI 知识库：像在线文档一样写，版本、审阅、发布有迹可循，AI 回答会标明原文出处。</p>
         <p style="margin-top:8px;font-size:11.5px;color:#8e959f">Awareness 出品的轻量化知识库产品 · <a href="https://awareness.market" target="_blank" rel="noopener noreferrer" style="color:#8ab4ff">awareness.market</a></p>
       </div>
       <div class="footer-col">
@@ -162,7 +162,7 @@ mdhub  →  http://localhost:8080
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> MDHUB · MIT + NO CLAUDE License (MITNC-1.0) · <a href="license.html">许可说明</a></span>
-      <span>本站为产品预览站，不加载第三方统计或追踪脚本。</span>
+      <span>本站不加载第三方统计或追踪脚本。</span>
     </div>
   </div>
 </footer>
