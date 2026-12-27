@@ -1,3 +1,8 @@
+---
+name: mdhub-shared-memory
+description: 通过 MCP 把 MDHUB 作为 WorkBuddy、豆包工作和其他 AI Agent 的共享记忆：任务前读取上下文，会话结束保存 [Session] 草稿，并用 Agent Mail 同步工作进展。
+---
+
 # WorkBuddy / 豆包工作使用 MDHUB 共享记忆
 
 把 `mdhub-shared-memory` MCP 连接器作为团队共享记忆，覆盖 WorkBuddy、豆包工作（豆包办公）、多个任务、成员、Agent 和电脑。

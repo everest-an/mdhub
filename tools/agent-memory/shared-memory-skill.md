@@ -1,3 +1,8 @@
+---
+name: mdhub-shared-memory
+description: Use MDHUB as shared memory across WorkBuddy, Doubao Work (豆包工作) and other AI agents via MCP. Read shared context before tasks, save [Session] drafts after sessions, and sync work progress through Agent Mail.
+---
+
 # MDHUB Shared Memory for WorkBuddy & 豆包工作
 
 Use the `mdhub-shared-memory` MCP connector as the team's shared memory across WorkBuddy, 豆包工作 (Doubao Work), tasks, people, agents, and computers.

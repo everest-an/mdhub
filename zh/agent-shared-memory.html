@@ -122,6 +122,7 @@
       </article>
     </div>
     <p class="small muted" style="margin-top:12px">自建 MDHUB 时，把 URL 换成你的 HTTPS 域名（<code>https://&lt;your-host&gt;/api/mcp</code>）。同一份配置可在每台电脑上使用；令牌不会与人共享，请按人/工具/电脑分别创建并保管。</p>
+    <p class="small muted" style="margin-top:6px">兼容性：MCP 端点已用官方 MCP TypeScript SDK 的 Streamable HTTP 客户端验证 <code>initialize</code> → <code>tools/list</code> → <code>tools/call</code>，并支持 CORS 预检与标准 <code>Authorization: Bearer</code> Header。</p>
   </div>
 </section>
 <section class="section" style="padding-top:10px">
@@ -164,6 +165,8 @@
         <li><a href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">mcp.json.example</a> — WorkBuddy MCP 配置模板</li>
         <li><a href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">doubao-work-setup.md</a> — 豆包工作自定义连接器与 CLI 连接器</li>
         <li><a href="/tools/agent-memory/shared-memory-skill-zh.md" target="_blank" rel="noopener noreferrer">shared-memory-skill-zh.md</a> / <a href="/tools/agent-memory/shared-memory-skill.md" target="_blank" rel="noopener noreferrer">English</a> — 共享记忆技能说明</li>
+        <li><a href="/downloads/mdhub-shared-memory-skill-zh.zip" target="_blank" rel="noopener noreferrer">mdhub-shared-memory-skill-zh.zip</a> — 可直接导入 WorkBuddy / 豆包工作的中文 SKILL.md 技能包</li>
+        <li><a href="/downloads/mdhub-shared-memory-skill.zip" target="_blank" rel="noopener noreferrer">mdhub-shared-memory-skill.zip</a> — English SKILL.md package</li>
         <li><a href="/tools/agent-memory/session-transfer-protocol.md" target="_blank" rel="noopener noreferrer">session-transfer-protocol.md</a> — 会话传输与进展同步协议</li>
       </ul></article>
       <article class="card"><h3>会话同步命令行（零依赖 Node）</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px"># 拉取项目共享上下文

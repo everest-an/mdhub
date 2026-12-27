@@ -123,6 +123,7 @@
       </article>
     </div>
     <p class="small muted" style="margin-top:12px">Self-hosting MDHUB? Replace the URL with your own HTTPS domain (<code>https://&lt;your-host&gt;/api/mcp</code>). The same connector config works on every computer; create and store tokens per person/tool/computer.</p>
+    <p class="small muted" style="margin-top:6px">Compatibility: the MCP endpoint is verified with the official MCP TypeScript SDK Streamable HTTP client (<code>initialize</code> → <code>tools/list</code> → <code>tools/call</code>) and supports CORS preflight plus standard <code>Authorization: Bearer</code> headers.</p>
   </div>
 </section>
 <section class="section" style="padding-top:10px">
@@ -165,6 +166,8 @@
         <li><a href="/tools/agent-memory/mcp.json.example" target="_blank" rel="noopener noreferrer">mcp.json.example</a> — WorkBuddy MCP config template</li>
         <li><a href="/tools/agent-memory/doubao-work-setup.md" target="_blank" rel="noopener noreferrer">doubao-work-setup.md</a> — 豆包工作 connector and CLI setup</li>
         <li><a href="/tools/agent-memory/shared-memory-skill.md" target="_blank" rel="noopener noreferrer">shared-memory-skill.md</a> / <a href="/tools/agent-memory/shared-memory-skill-zh.md" target="_blank" rel="noopener noreferrer">中文</a> — skill instructions</li>
+        <li><a href="/downloads/mdhub-shared-memory-skill.zip" target="_blank" rel="noopener noreferrer">mdhub-shared-memory-skill.zip</a> — importable English SKILL.md package</li>
+        <li><a href="/downloads/mdhub-shared-memory-skill-zh.zip" target="_blank" rel="noopener noreferrer">mdhub-shared-memory-skill-zh.zip</a> — importable Chinese SKILL.md package</li>
         <li><a href="/tools/agent-memory/session-transfer-protocol.md" target="_blank" rel="noopener noreferrer">session-transfer-protocol.md</a> — session transfer and progress protocol</li>
       </ul></article>
       <article class="card"><h3>Session sync CLI (zero-dependency Node)</h3><pre class="terminal" style="white-space:pre-wrap;word-break:break-word;font:11px/1.6 var(--font-mono);padding:12px;margin-top:10px"># Pull shared context for a project
